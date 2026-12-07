@@ -69,11 +69,11 @@ def signal_card():
 
 
 @st.cache_data(show_spinner=False)
-def assess_stress(returns, volatility, correlation, target, reserve, baseline, current, assets, value):
+def assess_stress(returns, volatility, correlation, target, reserve, baseline, current, assets, value, *, candidate_cap=None):
     rows = run_scenarios(
         scenarios(returns, volatility, correlation, target, reserve),
         baseline, returns, correlation * volatility[:, None] * volatility[None, :],
-        current, assets, value,
+        current, assets, value, candidate_cap=candidate_cap,
     )
     return rows, instability_reasons(rows)
 

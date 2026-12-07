@@ -1,0 +1,62 @@
+{
+  "DE25": {
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465925116130/de-20251126xex99d1.htm",
+    "published": "2025-11-26",
+    "period": "FY2025",
+    "location": "Consolidated statements; Note 2; Note 4 supplemental data"
+  },
+  "DE26": {
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926098904/de-20260820xex99d1.htm",
+    "published": "2026-08-20",
+    "period": "9M / quarter ended 2026-08-02",
+    "location": "Consolidated balance sheets, income and cash flows; Note 4"
+  },
+  "GUIDE": {
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926098904/de-20260820xex99d2.htm",
+    "published": "2026-08-20",
+    "period": "FY2026 outlook",
+    "location": "Slides 7, 8, 11, 12, 13"
+  },
+  "CNH25": {
+    "url": "https://investors.cnh.com/news/news-details/2026/CNH-Industrial-N-V--Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx",
+    "published": "2026-02-17",
+    "period": "FY2025",
+    "location": "FY table and supplemental industrial statement"
+  },
+  "CNH26": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1567094/000156709426000015/ex991q226.htm",
+    "published": "2026-08-03",
+    "period": "6M ended 2026-06-30",
+    "location": "Shares; supplemental BS; net debt reconciliation"
+  },
+  "AGCO25": {
+    "url": "https://www.sec.gov/Archives/edgar/data/880266/000088026626000008/a2025earningsrelease-q4.htm",
+    "published": "2026-02-05",
+    "period": "FY2025",
+    "location": "Annual statement; reported-to-adjusted reconciliation"
+  },
+  "AGCO26": {
+    "url": "https://www.sec.gov/Archives/edgar/data/880266/000088026626000066/a2026earningsreleaseq2.htm",
+    "published": "2026-07-30",
+    "period": "6M ended 2026-06-30",
+    "location": "Balance sheet; diluted shares; affiliate sale disclosure"
+  },
+  "DE_PRICE": {
+    "url": "https://ca.finance.yahoo.com/quote/DE/history/",
+    "published": "2026-09-01",
+    "period": "2026-09-01 close",
+    "location": "Close, not Adj Close"
+  },
+  "CNH_PRICE": {
+    "url": "https://finance.yahoo.com/quote/CNH/history/",
+    "published": "2026-09-01",
+    "period": "2026-09-01 close",
+    "location": "Close, not Adj Close"
+  },
+  "AGCO_PRICE": {
+    "url": "https://finance.yahoo.com/quote/AGCO/history/",
+    "published": "2026-09-01",
+    "period": "2026-09-01 close",
+    "location": "Close, not Adj Close"
+  }
+}

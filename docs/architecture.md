@@ -1,9 +1,8 @@
-# Phase 1 architecture
+# Phase 2 architecture
 
-- `app.py` remains the Streamlit entry point. It contains the default asset-class assumptions and portfolio displays.
-- `analytics.py` computes portfolio return, volatility, mandate verdicts, and constrained minimum-volatility weights. `stress.py` evaluates scenarios, portfolio turnover, and modeled trading costs. `committee.py` applies the existing portfolio recommendation rules.
-- `signal_data.py` checks publication and revision timestamps on optional source-attested uploads. `part_two.py` renders the signal, stress, and committee components.
-- `corporate/deere_project.py` forecasts Deere's statements, discounts Equipment Operations FCFF, values Financial Services using a price-to-book assumption, and bridges to equity value per share. JSON assumptions and peers and source documentation accompany it.
-- `tests/` contains the inherited Meridian tests. `corporate/test_model.py` contains the inherited Deere regression cases. The CLI writes audit outputs to an explicit directory. `docs/reference/` holds historical material and `docs/transcripts/` is reserved for future capstone transcripts.
+1. `corporate/historical.py` loads the bundled dated inputs. It checks source publication dates and calls Deere's original input validation, forecast, reconciliation, WACC, DCF, and equity bridge for all three scenarios. No saved outputs enter the calculation.
+2. `integration.py` evaluates price, scenario order, dates, validation status, margin of safety, downside loss and compatible investment risk. It returns the maximum direct Deere weight and reasons. The stock is the final portfolio candidate. Missing risk uses inert numerical placeholders bounded to zero. The display marks those data as unavailable.
+3. `analytics.optimize()` minimizes variance with a bounded Deere weight and rechecks the active mandate. The maximum-return feasibility check uses the same cap before calling SLSQP. `stress.py` and `part_two.py` pass that cap through scenario optimization. `committee.py` still serves the inherited portfolio stress diagnostics.
+4. `app.py` displays the integrated investment recommendation and the separate system governance recommendation above the inherited portfolio analysis. The optional point-in-time upload stays a diagnostic. `tests/test_integration.py` covers synthetic eligibility, shared-input failures, and the historical numerical baseline.
 
-The dashboard and Deere engine run independently in Phase 1. Phase 2 should first define which dated Deere outputs are relevant to allocation, how Deere exposure maps into the supported asset universe, and how portfolio constraints apply to a proposed position. The AI reviewer and two-part capstone recommendation are later work.
+The app's decision date is the system date. The bundled valuation represents September 1, 2026. The portfolio decision covers one year and uses annual educational sleeve assumptions. Phase 2 implements no external model or market data calls in the application.

@@ -1,0 +1,310 @@
+{
+  "valuation_date": "2026-09-01",
+  "currency": "USD",
+  "units": "millions except per-share values",
+  "security": "NYSE: DE common stock",
+  "intended_user": "Buy-side investment committee; no existing position",
+  "decision_horizon": "3 years (proposed analyst judgment)",
+  "share_basis": "270.7m latest quarter diluted weighted-average shares; proxy, not exact date outstanding",
+  "shares": 270.7,
+  "market_price": 676.08,
+  "years": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ],
+  "year_ends": [
+    "2026-11-01",
+    "2027-10-31",
+    "2028-10-29",
+    "2029-10-28",
+    "2030-11-03",
+    "2031-11-02"
+  ],
+  "base": {
+    "cash": 8276,
+    "securities": 1411,
+    "trade_receivables": 5317,
+    "loans": 51406,
+    "lease_assets": 7600,
+    "inventory": 7406,
+    "ppe": 8079,
+    "other_receivables": 2403,
+    "goodwill": 4188,
+    "intangibles": 892,
+    "pension_assets": 3273,
+    "tax_assets": 2284,
+    "other_assets": 3461,
+    "debt": 63936,
+    "payables_accruals": 13909,
+    "tax_liabilities": 434,
+    "pension_other_liabilities": 1710,
+    "redeemable_nci": 51,
+    "nci": 6,
+    "equity": 25950
+  },
+  "latest": {
+    "cash": 8928,
+    "securities": 1350,
+    "trade_receivables": 7723,
+    "loans": 49176,
+    "lease_assets": 7400,
+    "inventory": 7811,
+    "ppe": 8006,
+    "other_receivables": 2466,
+    "goodwill": 4466,
+    "intangibles": 940,
+    "pension_assets": 3541,
+    "tax_assets": 2343,
+    "other_assets": 3457,
+    "debt": 63836,
+    "payables_accruals": 13668,
+    "tax_liabilities": 411,
+    "pension_other_liabilities": 1651,
+    "redeemable_nci": 44,
+    "nci": 7,
+    "equity": 27990
+  },
+  "latest_date": "2026-08-02",
+  "base_total_assets": 105996,
+  "latest_total_assets": 107607,
+  "base_segment_sales": {
+    "PPA": 17311,
+    "SAT": 10224,
+    "CF": 11382
+  },
+  "base_segment_ebit": {
+    "PPA": 2671,
+    "SAT": 1207,
+    "CF": 1028
+  },
+  "ytd_sales": {
+    "PPA": 11664,
+    "SAT": 9036,
+    "CF": 10079
+  },
+  "ytd_ebit": {
+    "PPA": 1372,
+    "SAT": 1538,
+    "CF": 1134
+  },
+  "growth": {
+    "PPA": [
+      -0.1,
+      0.12,
+      0.09,
+      0.06,
+      0.04,
+      0.04
+    ],
+    "SAT": [
+      0.15,
+      0.06,
+      0.05,
+      0.04,
+      0.035,
+      0.035
+    ],
+    "CF": [
+      0.2,
+      0.05,
+      0.04,
+      0.04,
+      0.035,
+      0.035
+    ]
+  },
+  "margin": {
+    "PPA": [
+      0.115,
+      0.14,
+      0.16,
+      0.172,
+      0.18,
+      0.18
+    ],
+    "SAT": [
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15,
+      0.15
+    ],
+    "CF": [
+      0.11,
+      0.12,
+      0.13,
+      0.137,
+      0.14,
+      0.14
+    ]
+  },
+  "corporate_cost": [
+    150,
+    170,
+    190,
+    210,
+    230,
+    230
+  ],
+  "tax_rate": 0.25,
+  "equipment_external_interest": [
+    224,
+    224,
+    224,
+    224,
+    224,
+    224
+  ],
+  "equipment_da_rate": 0.03385425127522012,
+  "equipment_amortization": 70,
+  "capex_rate": [
+    0.031710488121982926,
+    0.033,
+    0.032,
+    0.031,
+    0.03,
+    0.03
+  ],
+  "fs_net_income": [
+    870,
+    900,
+    930,
+    960,
+    990,
+    990
+  ],
+  "finance_income": [
+    5400,
+    5550,
+    5750,
+    5950,
+    6150,
+    6150
+  ],
+  "other_income_rate": 0.025959257935605447,
+  "finance_loan_growth": 0.02,
+  "loan_loss_rate": 0.004,
+  "lease_growth": 0.01,
+  "lease_depreciation_rate": 0.14,
+  "debt_growth": 0.015,
+  "dividend_cash": [
+    1755,
+    1800,
+    1850,
+    1900,
+    1950,
+    1950
+  ],
+  "buybacks": [
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1300
+  ],
+  "consolidated_receivable_ratio": 0.13662409743813758,
+  "inventory_ratio": 0.19030243852301051,
+  "payables_ratio": 0.357401649664671,
+  "equipment_ar_ratio": 0.03381555618367294,
+  "equipment_inventory_ratio": 0.19030243852301051,
+  "equipment_payables_ratio": 0.3278001901482643,
+  "equipment_payables_operating_share": 0.6,
+  "equipment_nwc_open_q3": 1605.4000000000005,
+  "equipment_cash_q3": 6607,
+  "equipment_securities_q3": 155,
+  "equipment_debt_q3": 9325,
+  "fs_book_q3": 6953,
+  "intercompany_receivable_q3": 5364,
+  "other_claims_q3": 51,
+  "fs_dividend_payout": 0.8,
+  "cash_floor": 5000,
+  "wacc_inputs": {
+    "risk_free": 0.0479,
+    "beta": 1.1,
+    "erp": 0.05,
+    "cost_debt": 0.0546,
+    "debt_weight": 0.1
+  },
+  "wacc_basis": "Analyst scenario inputs, not empirically estimated market observations. Component stress tested; replace with dated estimates if required.",
+  "g": 0.025,
+  "reinvestment_terminal": "NOPAT*(1-g/ROIC); maintenance capex equals D&A; incremental net investment g/ROIC of NOPAT",
+  "scenarios": {
+    "downside": {
+      "growth_shift": -0.03,
+      "margin_shift": -0.025,
+      "inventory_factor": 1.15,
+      "fs_earnings_factor": 0.8,
+      "fs_pb": 1,
+      "terminal_roic": 0.1
+    },
+    "base": {
+      "growth_shift": 0,
+      "margin_shift": 0,
+      "inventory_factor": 1,
+      "fs_earnings_factor": 1,
+      "fs_pb": 1.4,
+      "terminal_roic": 0.12
+    },
+    "upside": {
+      "growth_shift": 0.02,
+      "margin_shift": 0.015,
+      "inventory_factor": 0.95,
+      "fs_earnings_factor": 1.1,
+      "fs_pb": 1.6,
+      "terminal_roic": 0.14
+    }
+  },
+  "ytd": {
+    "net_income": 3802,
+    "net_income_parent": 3808,
+    "cfo": 3250,
+    "cfi": -825,
+    "cff": -1828,
+    "fx": 20,
+    "restricted_begin": 257,
+    "restricted_end": 222,
+    "depreciation": 1787,
+    "loan_losses": 205,
+    "capex": 716,
+    "dividends": 1316,
+    "buybacks": 697,
+    "fs_net_income": 653
+  },
+  "normalization": {
+    "reported_parent_net_income": 5027,
+    "litigation_addback_aftertax": 75,
+    "impairment_addback_aftertax": 49,
+    "discrete_tax_benefit_remove": -163,
+    "bjd_gain_remove": -32,
+    "reported_eps": 18.5,
+    "reported_diluted_shares": 271.7
+  },
+  "unresolved": [
+    "Human AI-off prediction and authentic precommit; partner credit; Brightspace company-switch approval/receipt.",
+    "WACC components and future scenarios are explicit analyst assumptions, not independently observed market facts.",
+    "Q4 cash flows allocated evenly by calendar day from Aug 2 to Nov 1; seasonality changes the stub/bridge.",
+    "Intercompany receivable valued at face; test recovery and funding dependence. Loan/lease schedules simplified; forecast other noncash balances held flat.",
+    "60% of equipment accrued payables treated as operating; remaining 40% excluded from FCFF NWC. Sensitivity required; filing does not identify this allocation.",
+    "Published course known-answer sheet not available; training example transcribed from prior conversation only.",
+    "Exact valuation-date diluted shares unavailable; use latest quarterly weighted-average proxy and sensitivity.",
+    "Peer finance/affiliate equity uses book-value proxy; EV/EBIT qualified. Raw GAAP P/E is diagnostic because AGCO includes large tax and affiliate gains.",
+    "Videos, corrected transcripts, official submission checklist and receipt must be supplied by student.",
+    "FY2031 assumptions hold FY2030 inputs constant, including nominal earnings/distributions: AI-proposed provisional extension, not guidance.",
+    "Additional lease/pension/contingent claims and required operating cash default to zero pending account-by-account review; zero does not establish absence.",
+    "Future dilution and repurchase share effects remain unmodeled; fixed shares are a valuation proxy.",
+    "Credit provision stress now affects earnings incrementally versus a fixed reference rate; FS earnings baseline remains exogenous and FS price/book value is not fully earnings-driven."
+  ],
+  "credit_loss_reference_rate": 0.004,
+  "additional_claims": 0,
+  "minimum_operating_cash": 0,
+  "decision_policy": {
+    "analyst_action": null,
+    "rationale": "Student must enter and defend the committee action. No action is inferred from a single point estimate."
+  }
+}

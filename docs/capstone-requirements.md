@@ -1,25 +1,23 @@
 # Capstone requirements tracker
 
-The official seven-item assignment wording and identifiers were unavailable in the supplied materials. The seven rows below are provisional tracking topics derived from the project brief. Reconcile them to the official handout before assessing compliance.
-
-| # | Provisional assignment topic | Status and evidence |
+| # | Official assignment requirement | Phase 2 evidence and status |
 |---|---|---|
-| 1 | Define the decision problem and committee audience | Partial. The README identifies the decision and audience. Student decision policies remain pending. |
-| 2 | Reuse and extend corporate valuation and portfolio tools | Partial. Both existing tools run independently. Integration and interactive corporate controls are pending. |
-| 3 | Document data and make inputs traceable | Partial. Source maps and reuse hashes are available. Filing checks, point-in-time evidence, and publication rights are pending. |
-| 4 | Connect valuation, portfolio optimization, and scenario risk | Pending. The inherited optimizer and stress scenarios are available. The financial bridge is pending. |
-| 5 | Implement guarded generative AI | Pending. Guard design, implementation, and evaluation remain open. |
-| 6 | Validate and document reproducibility and sensitivity | Partial. Phase 1 baseline evidence is recorded. The capstone Locked Changed-Input record, student AI-off prediction, partner review, and cold run remain pending. |
-| 7 | Communicate a two-part recommendation and provide submission evidence | Pending. Student decisions, final communication, recordings, transcripts, and required submission links remain open. |
+| 1 | A Python web application that a stranger can start from the README and operate independently. | Implemented and locally exercised. A project-file-only reproduction check is documented in Phase 2 validation. Independent stranger run pending. |
+| 2 | At least one corporate-finance component and one investment component must pass at least one material input between them. Reuse and repair previous project work rather than building a third system from scratch. | Implemented. The Deere DCF feeds a hard allocation bound into the existing portfolio optimizer and stress engine. A synthetic test shows the same target changes from infeasible to feasible when the cap changes. |
+| 3 | At least one load-bearing generative-AI component with guarded output and a documented instance of challenging or correcting the AI. Use Purdue GenAI Studio API or the documented manual fallback protocol. | Pending. |
+| 4 | One Locked Changed-Input Record containing a human-authored AI-off prediction committed to GitHub before the experiment is run, followed by actual results and decision implications. | Pending. |
+| 5 | At least one cross-component test involving a contradiction or shared-input failure. | Implemented. Attractive Deere valuation cannot override an infeasible portfolio mandate. Missing and inconsistent shared evidence also blocks the direct candidate. |
+| 6 | A two-part recommendation covering the investment action and whether the committee should approve, revise, defer, or reject the system for decision use. Include limitations and reversal triggers. | Phase 2 model recommendation is implemented. Student review and final committee memo pending. |
+| 7 | The README, decision memo, each video, and launch-post draft must begin with AI-use disclosure and a statement that the analysis and decision are the student's own, for education and not investment advice. | README disclosures present. Final decision memo, videos, and launch-post draft pending. |
 
 ## Rubric
 
-| Category | Points | Phase 1 status |
+| Category | Points | Phase 2 status |
 |---|---:|---|
-| Problem definition and decision usefulness | 60 | Partial. Intended committee decisions defined. Workflow and decision thresholds pending. |
-| Data integrity and traceability | 60 | Partial. Source metadata inherited and files hashed. Independent verification and distribution review pending. |
-| Financial soundness and judgment | 80 | Partial. Existing valuation and portfolio calculations preserved. Suitability of assumptions and student judgments pending. |
-| Technical execution and usability | 60 | Partial. Separate repository, environment, and inherited dashboard established. Integrated workflow and AI safeguards pending. |
-| Validation, sensitivity, and reproducibility | 100 | Partial. Fresh baseline verification recorded. Integration validation, capstone sensitivity evidence, and independent cold run pending. |
-| Professional communication | 40 | Partial. README, disclosures, and reference structure present. Capstone decision memo and presentation evidence pending. |
-| **Total available** | **400** | **Phase 1 evidence only.** |
+| Problem definition and decision usefulness | 60 | One-year direct position decision and separate governance action defined. Final student judgment pending. |
+| Data integrity and traceability | 60 | Source links, dates, assumptions and evidence gates documented. Independent source and risk review pending. |
+| Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Compatible empirical Deere inputs and investment judgment pending. |
+| Technical execution and usability | 60 | Integrated Streamlit workflow and local standalone verification. Guarded AI and independent usability review pending. |
+| Validation, sensitivity, and reproducibility | 100 | Baseline and integration regressions executed. Locked experiment and external cold run pending. |
+| Professional communication | 40 | Documentation and disclosures in place for this phase. Final memo, launch draft, and videos pending. |
+| **Available** | **400** | No grade estimated. |

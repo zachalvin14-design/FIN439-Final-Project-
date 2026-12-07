@@ -33,13 +33,7 @@ credentials.json
 secrets.json
 
 # Local baseline fixtures and historical records pending redistribution review
-/app.py
 /tests/test_portfolio.py
 /tests/test_signal_and_decision.py
-/corporate/deere_project.py
-/corporate/inputs.json
-/corporate/peers.json
-/corporate/source_map.csv
-/corporate/sources.json
 /docs/reference/deere-v4/
 /docs/reference/meridian/

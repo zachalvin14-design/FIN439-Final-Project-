@@ -62,14 +62,15 @@ def transaction_cost(weights, reference, bps):
     return one_way_turnover(weights, reference) * bps / 10_000
 
 
-def run_scenarios(cases, baseline, baseline_returns, baseline_covariance, current, assets, value):
+def run_scenarios(cases, baseline, baseline_returns, baseline_covariance, current, assets, value, *, candidate_cap=None):
     if baseline is not None:
         base_return = portfolio_return(baseline, baseline_returns)
         base_volatility = portfolio_volatility(baseline, baseline_covariance)
 
     rows = []
     for scenario in cases:
-        result = optimize(scenario.returns, scenario.covariance, scenario.target, scenario.reserve)
+        result = optimize(scenario.returns, scenario.covariance, scenario.target, scenario.reserve,
+                          candidate_cap=candidate_cap)
         weights = result.weights
         row = {
             "Scenario": scenario.name, "Group": scenario.group,

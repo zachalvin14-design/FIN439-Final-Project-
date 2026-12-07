@@ -1,0 +1,69 @@
+input,value,units,period,source_id,exact_location,classification,status
+base.cash,8276,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.securities,1411,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.trade_receivables,5317,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.loans,51406,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.lease_assets,7600,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.inventory,7406,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.ppe,8079,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.other_receivables,2403,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.goodwill,4188,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.intangibles,892,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.pension_assets,3273,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.tax_assets,2284,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.other_assets,3461,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.debt,63936,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.payables_accruals,13909,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.tax_liabilities,434,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.pension_other_liabilities,1710,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.redeemable_nci,51,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.nci,6,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base.equity,25950,USD million,2025-11-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.cash,8928,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.securities,1350,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.trade_receivables,7723,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.loans,49176,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.lease_assets,7400,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.inventory,7811,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.ppe,8006,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.other_receivables,2466,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.goodwill,4466,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.intangibles,940,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.pension_assets,3541,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.tax_assets,2343,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.other_assets,3457,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.debt,63836,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.payables_accruals,13668,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.tax_liabilities,411,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.pension_other_liabilities,1651,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.redeemable_nci,44,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.nci,7,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+latest.equity,27990,USD million,2026-08-02,DE26,Consolidated balance sheets; loans sum regular and securitized,reported / grouped only for loans or total debt,transcribed and arithmetic checked
+base_segment_sales.PPA,17311,USD million,FY2025,DE25,Segment table,reported,checked
+FY2026 growth.PPA,-0.1,decimal,FY2026,GUIDE,"Slides 7,8,11",management outlook,checked
+FY2026 margin.PPA,0.115,decimal,FY2026,GUIDE,"Slides 7,8,11",midpoint of management range,checked
+base_segment_sales.SAT,10224,USD million,FY2025,DE25,Segment table,reported,checked
+FY2026 growth.SAT,0.15,decimal,FY2026,GUIDE,"Slides 7,8,11",management outlook,checked
+FY2026 margin.SAT,0.15,decimal,FY2026,GUIDE,"Slides 7,8,11",midpoint of management range,checked
+base_segment_sales.CF,11382,USD million,FY2025,DE25,Segment table,reported,checked
+FY2026 growth.CF,0.2,decimal,FY2026,GUIDE,"Slides 7,8,11",management outlook,checked
+FY2026 margin.CF,0.11,decimal,FY2026,GUIDE,"Slides 7,8,11",midpoint of management range,checked
+equipment_cash_q3,6607,USD million,2026-08-02,DE26,Note 4 supplemental balance sheets,reported / debt sum,checked
+equipment_securities_q3,155,USD million,2026-08-02,DE26,Note 4 supplemental balance sheets,reported / debt sum,checked
+equipment_debt_q3,9325,USD million,2026-08-02,DE26,Note 4 supplemental balance sheets,reported / debt sum,checked
+fs_book_q3,6953,USD million,2026-08-02,DE26,Note 4 supplemental balance sheets,reported / debt sum,checked
+intercompany_receivable_q3,5364,USD million,2026-08-02,DE26,Note 4 supplemental balance sheets,reported / debt sum,checked
+CNH.price,12.5,USD/share or USD million; see key,2026-09-01,CNH_PRICE,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.eps,0.41,USD/share or USD million; see key,FY2025 reported,CNH25,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.shares,1241,USD/share or USD million; see key,2026-06-30,CNH26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.industrial_debt,4304,USD/share or USD million; see key,2026-06-30,CNH26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.industrial_cash,1294,USD/share or USD million; see key,2026-06-30,CNH26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.fs_book,2923,USD/share or USD million; see key,2026-06-30,CNH26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+CNH.industrial_ebit,326,USD/share or USD million; see key,FY2025 reported,CNH25,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.price,122.32,USD/share or USD million; see key,2026-09-01,AGCO_PRICE,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.eps,9.75,USD/share or USD million; see key,FY2025 reported,AGCO25,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.shares,71.2,USD/share or USD million; see key,2026-06-30,AGCO26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.industrial_debt,2727.0,USD/share or USD million; see key,2026-06-30,AGCO26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.industrial_cash,573.4,USD/share or USD million; see key,2026-06-30,AGCO26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.fs_book,490.6,USD/share or USD million; see key,2026-06-30,AGCO26,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
+AGCO.industrial_ebit,595.7,USD/share or USD million; see key,FY2025 reported,AGCO25,See sources.json locations,reported / industrial EBIT derived,checked; qualification in peer policy
