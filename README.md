@@ -6,11 +6,11 @@ The analysis and final decisions are the student's responsibility. This project 
 
 **Zachary Alvin** · FIN 439 · Purdue University, Mitchell E. Daniels School of Business
 
-The capstone will help an investment committee decide whether to initiate, defer, or decline a Deere position and whether and how to size a portfolio allocation under its mandate. Phase 2 connects the Deere valuation model to a direct-position cap in the portfolio optimizer. The dashboard shows a one-year investment assessment and a separate system governance recommendation. Guarded AI and independent decision validation remain pending.
+Meridian helps an investment committee assess a direct Deere position within a one-year, long-only portfolio. The historical Deere DCF determines an eligibility gate and a maximum direct allocation. The dashboard reports the investment action and system governance recommendation separately.
 
 ## Run locally
 
-Phase 1 used Python 3.9.6 on macOS arm64. From this repository root:
+The documented environment uses Python 3.9.6 on macOS arm64. From this repository root:
 
 ```sh
 python3 -m venv .venv
@@ -19,14 +19,24 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-The dashboard uses bundled historical Deere inputs and independently constructed educational portfolio assumptions. It requires no credentials, live data, or copies of previous projects. Open the local URL printed by Streamlit. Review the historical valuation and direct Deere decision, then use the sidebar to change return, reserve, and direct-position policy thresholds. Portfolio comparisons and stress tests appear below the decision. The Deere model runs separately and directs generated reports to the ignored artifacts directory.
+The dashboard uses bundled historical Deere inputs and independently constructed educational portfolio assumptions. It requires no credentials, live data, or copies of previous projects. Open the local URL printed by Streamlit. Use the sidebar to select a section and change policy thresholds. The policy stays active when you switch sections. The Deere model runs separately and directs generated reports to the ignored artifacts directory.
 
 ```sh
-.venv/bin/python -m pytest -q tests/test_dashboard.py tests/test_integration.py
-.venv/bin/python -m unittest -v corporate.test_model
+.venv/bin/python -m pytest -q
 .venv/bin/python -m corporate.deere_project --out artifacts/deere-baseline
 ```
 
+## Dashboard sections
+
+| Section | What to review |
+|---|---|
+| Executive Command Center | Investment action, governance status, historical valuation, allocation cap, and modeled mandate metrics. |
+| Corporate Valuation | Scenario values versus the historical close, enterprise-to-equity bridge, economic price ceiling, and WACC/terminal-growth sensitivity. |
+| Portfolio Construction | Optimized weights, risk and return, active mandate, benchmark comparisons, and CSV downloads. |
+| Integrated Scenario Analysis | Valuation-to-allocation constraints, documented synthetic tests, active portfolio stress tests, and optional signal evidence. |
+| AI Committee Review | Scope and safeguards for the planned guarded review. The interface currently runs no AI. |
+| Validation and Governance | Current internal checks, source references, independent validation gaps, and decision-use approval conditions. |
+
 [Provenance](docs/reuse-and-provenance.md) · [Baseline validation](docs/baseline-validation.md) · [Requirements](docs/capstone-requirements.md) · [Architecture](docs/architecture.md)
 
-[Financial integration](docs/financial-integration.md) · [Assumptions](docs/financial-assumptions.md) · [Data dictionary](docs/data-dictionary.md) · [Phase 2 validation](docs/phase-2-validation.md)
+[Financial integration](docs/financial-integration.md) · [Assumptions](docs/financial-assumptions.md) · [Data dictionary](docs/data-dictionary.md) · [Phase 2 validation](docs/phase-2-validation.md) · [Phase 3 validation](docs/phase-3-validation.md)

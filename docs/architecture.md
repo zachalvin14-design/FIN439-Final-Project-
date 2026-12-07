@@ -1,8 +1,10 @@
-# Phase 2 architecture
+# Application architecture
 
 1. `corporate/historical.py` loads the bundled dated inputs. It checks source publication dates and calls Deere's original input validation, forecast, reconciliation, WACC, DCF, and equity bridge for all three scenarios. No saved outputs enter the calculation.
 2. `integration.py` evaluates price, scenario order, dates, validation status, margin of safety, downside loss and compatible investment risk. It returns the maximum direct Deere weight and reasons. The stock is the final portfolio candidate. Missing risk uses inert numerical placeholders bounded to zero. The display marks those data as unavailable.
 3. `analytics.optimize()` minimizes variance with a bounded Deere weight and rechecks the active mandate. The maximum-return feasibility check uses the same cap before calling SLSQP. `stress.py` and `part_two.py` pass that cap through scenario optimization. `committee.py` still serves the inherited portfolio stress diagnostics.
-4. `app.py` displays the integrated investment recommendation and the separate system governance recommendation above the inherited portfolio analysis. The optional point-in-time upload stays a diagnostic. `tests/test_integration.py` covers synthetic eligibility, shared-input failures, and the historical numerical baseline.
+4. `app.py` owns the sidebar navigation, policy state, and one-year educational sleeve assumptions. It routes a shared assessment to six views in `dashboard.py`. `dashboard_style.py` and `.streamlit/config.toml` supply the theme and Plotly defaults.
+5. The corporate view requests supporting bridge values and sensitivity from `corporate/historical.py`, which calls the same Deere valuation engine as the assessment. The portfolio and scenario views reuse the same weights, caps, returns, and covariance.
+6. The optional point-in-time upload stays a diagnostic. `tests/test_integration.py` covers synthetic contradictions and the historical numerical baseline. `tests/test_dashboard.py` verifies navigation, matching financial metrics, policy updates across views, and safe failure behavior.
 
-The app's decision date is the system date. The bundled valuation represents September 1, 2026. The portfolio decision covers one year and uses annual educational sleeve assumptions. Phase 2 implements no external model or market data calls in the application.
+The app's decision date is the system date. The bundled valuation represents September 1, 2026. The portfolio decision covers one year and uses annual educational sleeve assumptions. The application uses bundled financial inputs and has no external model or market data calls. The AI Committee Review section describes planned functionality.

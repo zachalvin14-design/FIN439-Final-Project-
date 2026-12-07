@@ -7,7 +7,7 @@ from corporate import deere_project
 from integration import Valuation
 
 
-def load_historical_valuation():
+def _historical_inputs():
     root = Path(__file__).resolve().parent
     inputs = json.loads((root / "inputs.json").read_text())
     sources = json.loads((root / "sources.json").read_text())
@@ -15,6 +15,11 @@ def load_historical_valuation():
     as_of = date.fromisoformat(inputs["valuation_date"])
     for source in sources.values():
         deere_project.require(date.fromisoformat(source["published"]) <= as_of, "Source after valuation date")
+    return inputs, sources, as_of
+
+
+def load_historical_valuation():
+    inputs, sources, as_of = _historical_inputs()
     checks = deere_project.tests(inputs)
     results = {}
     for case in ("downside", "base", "upside"):
@@ -39,3 +44,18 @@ def load_historical_valuation():
         model_validated=checks["status"] == "PASS",
     )
     return value
+
+
+def historical_valuation_details():
+    """Report supporting base case and the inherited WACC/g sensitivity grid."""
+    inputs, _, _ = _historical_inputs()
+    rows = deere_project.forecast(inputs)
+    deere_project.validate(inputs, rows)
+    base = deere_project.valuation(inputs, rows)
+    rates = sorted({0.08, base["wacc"], 0.10})
+    growth_rates = (0.02, 0.025, 0.03)
+    sensitivity = [
+        (rate, growth, deere_project.valuation(inputs, rows, rate=rate, g=growth)["per_share"])
+        for rate in rates for growth in growth_rates
+    ]
+    return base, sensitivity

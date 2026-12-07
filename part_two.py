@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from dashboard_style import SERIES, plot
+
 from analytics import ORIGINAL_RESERVE, ORIGINAL_TARGET, mandate_failures
 from committee import recommend
 from signal_data import Signal, evaluate_signal, fingerprint
@@ -17,7 +19,7 @@ from stress import (
 def signal_card():
     with st.expander("Point-in-time signal data card"):
         st.caption(
-            "Lab 13 provides the base training assumptions. The optional signal uses "
+            "The optional signal uses "
             "historical observations supplied with original source and vintage evidence."
         )
         decision_at = st.text_input(
@@ -52,12 +54,12 @@ def signal_card():
         st.write(f"Signal status: {signal.status}. {signal.detail}")
         st.caption(
             "Take the two latest eligible observation dates and the latest available vintage "
-            "for each. A higher index level adds 0.50 pp to the modeled global equity "
-            "return. A lower level subtracts 0.50 pp. A flat level leaves it unchanged."
+            "for each. The diagnostic computes an adjustment of +0.50 pp for a higher index level, "
+            "−0.50 pp for a lower level, and 0 pp for a flat level. The portfolio uses separate illustrative inputs."
         )
         st.caption(
             f"Records excluded by the cutoff: {signal.excluded}. "
-            f"Applied global equity return adjustment: {100 * signal.adjustment:+.2f} pp."
+            f"Diagnostic global equity adjustment: {100 * signal.adjustment:+.2f} pp."
         )
         if signal.observations is not None and not signal.observations.empty:
             st.dataframe(signal.observations, hide_index=True)
@@ -79,12 +81,12 @@ def assess_stress(returns, volatility, correlation, target, reserve, baseline, c
 
 
 def stress_dashboard(rows, assets):
-    st.header("8. Stress Testing")
+    st.subheader("Portfolio stress testing")
     if not rows:
         st.info("Stress assessment has not run for the active inputs.")
         return
     if not st.toggle("Show stress scenario details", value=True):
-        st.caption("The committee decision still uses the complete stress assessment.")
+        st.caption("The portfolio readiness diagnostics still use the complete stress assessment.")
         return
     st.caption(
         "Changes and allocation turnover use the optimized portfolio for the active sidebar settings as the baseline. "
@@ -95,13 +97,13 @@ def stress_dashboard(rows, assets):
         "Correlation scenarios blend the baseline matrix 75/25 with either an identity "
         "matrix or an all-ones matrix. Both blends preserve positive semidefiniteness. "
         "Transaction-cost tests keep the optimizer's gross target and charge a one-time cost "
-        "on one-way turnover from the app's 40% investment-grade bond / 60% global equity benchmark."
+        "on one-way turnover from the app's illustrative reference portfolio."
     )
     st.caption("Alternative mandate settings test policy sensitivity. The prototype includes them in its funding gate.")
     st.info(
         "Estimation-window test unavailable. The course's ETF snapshot has a different "
         "asset universe and unverified historical adjustment vintages. A dated, source-verified "
-        "return history mapped to these four Lab 13 sleeves is required."
+        "return history mapped to the active sleeves is required."
     )
     frame = pd.DataFrame(rows)
     groups = list(frame["Group"].unique())
@@ -162,21 +164,21 @@ def stress_dashboard(rows, assets):
                     "First-year net return": ":.2%", "Treasury reserve": ":.2%",
                 },
                 labels={"Expected return": "Gross expected annual return"},
-                title="Scenario risk and expected return",
+                title="Scenario risk and expected return", color_discrete_sequence=SERIES,
             )
             comparison.update_layout(xaxis_tickformat=".1%", yaxis_tickformat=".1%")
-            st.plotly_chart(comparison)
+            plot(comparison)
             weights = modeled.melt(id_vars=["Scenario"], value_vars=assets, var_name="Asset", value_name="Weight")
             allocation = px.bar(
                 weights, x="Scenario", y="Weight", color="Asset", title="Scenario allocations",
-                hover_data={"Weight": ":.2%"},
+                hover_data={"Weight": ":.2%"}, color_discrete_sequence=SERIES,
             )
             allocation.update_layout(yaxis_tickformat=".0%")
-            st.plotly_chart(allocation)
+            plot(allocation)
 
 
 def committee_dashboard(baseline, returns, signal, rows, instability, target, reserve):
-    st.header("1. Investment Committee Recommendation")
+    st.subheader("Inherited portfolio process assessment")
     failures = (
         mandate_failures(baseline.weights, returns, ORIGINAL_TARGET, ORIGINAL_RESERVE)
         if baseline.weights is not None else []
