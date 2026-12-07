@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import analytics
+from ai_review_dashboard import investment_action
 from corporate.historical import historical_valuation_details
 from dashboard_style import GOLD, NAVY, SERIES, metrics, plot
 from part_two import assess_stress, committee_dashboard, signal_card, stress_dashboard
@@ -76,13 +77,13 @@ def history_caption(corporate):
     )
 
 
-def executive(corporate, assessment, policy):
+def executive(corporate, assessment, policy, review_gate):
     st.header("Executive Command Center")
     st.caption("One-year portfolio decision · Historical corporate evidence · Illustrative portfolio assumptions")
     left, right = st.columns(2)
     with left.container(border=True):
         st.caption("INVESTMENT ACTION")
-        st.subheader(assessment.investment_action)
+        st.subheader(investment_action(assessment, review_gate))
         st.write(f"Direct Deere eligibility **{assessment.gate.status}**")
     with right.container(border=True):
         st.caption("SYSTEM GOVERNANCE")
@@ -103,6 +104,7 @@ def executive(corporate, assessment, policy):
             ("Treasury Reserve", f"{row['Treasury Reserve']:.2%}" if row else "Unavailable"),
             ("Portfolio mandate", row["Active Mandate Verdict (Gross)"] if row else assessment.portfolio.status))
     portfolio_warning(assessment)
+    st.caption(f"Qualitative advancement · {review_gate.status}. {review_gate.reason}")
     st.subheader("Decision rationale")
     for reason in assessment.reasons:
         st.write(reason)
@@ -254,7 +256,7 @@ def portfolio_page(assessment, policy, assets, risk_free, portfolio_value):
                            "portfolio_allocations.csv", "text/csv", on_click="ignore")
 
 
-def scenario_page(assessment, policy, assets, portfolio_value):
+def scenario_page(assessment, policy, assets, portfolio_value, review_gate):
     st.header("Integrated Scenario Analysis")
     st.markdown(
         "**Corporate valuation → Eligibility assessment → Deere allocation constraint → "
@@ -262,7 +264,7 @@ def scenario_page(assessment, policy, assets, portfolio_value):
     )
     deere_metrics(assessment)
     st.write(f"Portfolio optimization **{assessment.portfolio.status}** · "
-             f"Investment action **{assessment.investment_action}**")
+             f"Investment action **{investment_action(assessment, review_gate)}**")
     st.caption("Use the sidebar policy controls to reassess the active mandate. "
                "Changing policy thresholds alone cannot clear missing Deere evidence.")
     st.subheader("Synthetic cross-component validation")
@@ -287,22 +289,6 @@ def scenario_page(assessment, policy, assets, portfolio_value):
     stress_dashboard(rows, assets)
     with st.expander("Portfolio stress readiness diagnostics"):
         committee_dashboard(assessment.portfolio, assessment.returns, signal, rows, instability, policy.target, policy.reserve)
-
-
-def ai_review():
-    st.header("AI Committee Review")
-    st.info("Implementation and validation pending. This interface does not run an AI review.")
-    st.markdown(
-        """
-        The planned guarded review will assess qualitative evidence independently of the financial calculations.
-
-        - Identify unsupported assumptions and incomplete source evidence.
-        - Surface contradictions between narrative claims and validated model outputs.
-        - Tie material risks to documented evidence and flag uncertainty for review.
-        - Require human review of the output before it informs the committee.
-        """
-    )
-    st.caption("Purdue GenAI Studio integration is scheduled for Phase 4. The current dashboard recommendations come from the financial decision engine.")
 
 
 def validation_page(corporate, assessment, policy):
@@ -332,7 +318,7 @@ def validation_page(corporate, assessment, policy):
         - Verify corporate source inputs and obtain dated, compatible price, return, and risk evidence.
         - Complete independent benchmark validation and a partner cold run.
         - Record the student's AI-off prediction on GitHub before executing the formal Locked Changed-Input test.
-        - Implement and independently validate guarded AI review. Obtain human committee approval.
+        - Verify a genuine guarded AI review and record the student’s independent challenge. Obtain human committee approval.
         """
     )
     for title, file in (

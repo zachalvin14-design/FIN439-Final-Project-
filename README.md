@@ -6,7 +6,7 @@ The analysis and final decisions are the student's responsibility. This project 
 
 **Zachary Alvin** · FIN 439 · Purdue University, Mitchell E. Daniels School of Business
 
-Meridian helps an investment committee assess a direct Deere position within a one-year, long-only portfolio. The historical Deere DCF determines an eligibility gate and a maximum direct allocation. The dashboard reports the investment action and system governance recommendation separately.
+Meridian helps an investment committee assess a direct Deere position within a one-year, long-only portfolio. The historical Deere DCF determines an eligibility gate and a maximum direct allocation. The dashboard reports the investment action and system governance recommendation separately. A favorable, source-checked qualitative review is required before a financially eligible direct position can advance to committee consideration.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-The dashboard uses bundled historical Deere inputs and independently constructed educational portfolio assumptions. It requires no credentials, live data, or copies of previous projects. Open the local URL printed by Streamlit. Use the sidebar to select a section and change policy thresholds. The policy stays active when you switch sections. The Deere model runs separately and directs generated reports to the ignored artifacts directory.
+The dashboard uses bundled historical Deere inputs and independently constructed educational portfolio assumptions. The financial dashboard requires no credentials, live data, or copies of previous projects. The optional Purdue API route requires a personal GenAI Studio key. Open the local URL printed by Streamlit. Use the sidebar to select a section and change policy thresholds. The policy stays active when you switch sections. The Deere model runs separately and directs generated reports to the ignored artifacts directory.
 
 ```sh
 .venv/bin/python -m pytest -q
@@ -34,9 +34,11 @@ The dashboard uses bundled historical Deere inputs and independently constructed
 | Corporate Valuation | Scenario values versus the historical close, enterprise-to-equity bridge, economic price ceiling, and WACC/terminal-growth sensitivity. |
 | Portfolio Construction | Optimized weights, risk and return, active mandate, benchmark comparisons, and CSV downloads. |
 | Integrated Scenario Analysis | Valuation-to-allocation constraints, documented synthetic tests, active portfolio stress tests, and optional signal evidence. |
-| AI Committee Review | Scope and safeguards for the planned guarded review. The interface currently runs no AI. |
+| AI Committee Review | Run an evidence-bound review through Purdue GenAI Studio, or validate the actual response from the manual fallback. Check source claims and download the audit record. |
 | Validation and Governance | Current internal checks, source references, independent validation gaps, and decision-use approval conditions. |
 
 [Provenance](docs/reuse-and-provenance.md) · [Baseline validation](docs/baseline-validation.md) · [Requirements](docs/capstone-requirements.md) · [Architecture](docs/architecture.md)
 
 [Financial integration](docs/financial-integration.md) · [Assumptions](docs/financial-assumptions.md) · [Data dictionary](docs/data-dictionary.md) · [Phase 2 validation](docs/phase-2-validation.md) · [Phase 3 validation](docs/phase-3-validation.md)
+
+[AI reviewer setup and manual fallback](docs/ai-component.md) · [Phase 4 validation](docs/phase-4-validation.md) · [Independent AI challenge template](docs/validation-and-ai-use.md)

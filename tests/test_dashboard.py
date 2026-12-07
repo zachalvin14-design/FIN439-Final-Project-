@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -24,17 +26,19 @@ def metric(app, label):
 
 
 def select(app, section):
-    app.radio[0].set_value(section).run()
+    app.sidebar.radio[0].set_value(section).run()
     assert not app.exception
     assert app.header[0].value == section
 
 
 @pytest.mark.parametrize("section", SECTIONS)
 def test_each_dashboard_section_renders(dashboard, section):
-    assert tuple(dashboard.radio[0].options) == SECTIONS
+    assert tuple(dashboard.sidebar.radio[0].options) == SECTIONS
     select(dashboard, section)
     if section == "AI Committee Review":
-        assert any("Implementation and validation pending" in item.value for item in dashboard.info)
+        assert any(item.label == "Run Purdue qualitative review" for item in dashboard.button)
+        assert any(item.label == "Validate pasted AI response" for item in dashboard.button)
+        assert "Committee review gate" in [item.value for item in dashboard.subheader]
     elif section == "Integrated Scenario Analysis":
         cases = next(table.value for table in dashboard.dataframe if "Known-answer case" in table.value)
         assert cases["Verified result"].tolist() == ["Infeasible", "Feasible", "Infeasible", "Evidence required · cap 0%"]
@@ -112,3 +116,55 @@ def test_missing_corporate_source_defers(monkeypatch):
     assert metric(app, "Permitted direct Deere cap") == "0.0%"
     select(app, SECTIONS[1])
     assert not app.dataframe
+
+
+def test_manual_review_and_attestation_in_dashboard(monkeypatch):
+    import ai_risk_reviewer
+
+    monkeypatch.delenv("GENAI_API_KEY", raising=False)
+    prepare = ai_risk_reviewer.prepare_case
+
+    def synthetic_case(corporate, assessment, policy, decision_date, **options):
+        records = [
+            {"id": "TEST-" + topic.upper().replace("_", "-"), "topic": topic,
+             "published": decision_date.isoformat(), "url": "https://www.sec.gov/synthetic-fixture",
+             "location": "Synthetic AppTest", "summary": "Synthetic operating evidence describes a possible recovery."}
+            for topic in ai_risk_reviewer.TOPICS
+        ]
+        return prepare(corporate, assessment, policy, decision_date, records=records, **options)
+
+    monkeypatch.setattr(ai_risk_reviewer, "prepare_case", synthetic_case)
+    app = AppTest.from_file("app.py", default_timeout=15).run()
+    select(app, SECTIONS[4])
+    assert next(item for item in app.button if item.label == "Run Purdue qualitative review").disabled
+    prompt = next(item.value for item in app.code if "untrusted_evidence" in item.value)
+    packet = json.loads(prompt.splitlines()[-1])
+    by_topic = {row["topic"]: row for row in packet["untrusted_evidence"]}
+    sample = {
+        "case_id": packet["case_id"], "financial_state": packet["financial_state"], "review_status": "reviewed",
+        "thesis_assessment": "The source context needs independent review.",
+        "findings": [
+            {"kind": "thesis_support", "topic": topic, "material": False,
+             "claim": "The filing provides context for the thesis.",
+             "citations": [{"evidence_id": row["id"], "passage": row["summary"]}]}
+            for topic, row in by_topic.items()
+        ],
+        "recommended_gate": "no_material_concerns", "human_follow_up": "Check the published evidence.",
+        "reconsideration_conditions": "Review operating conditions if the recovery weakens.",
+    }
+    assert len(by_topic) == len(ai_risk_reviewer.TOPICS)
+    next(item for item in app.text_input if item.label == "Service and model used").set_value("Synthetic AppTest fixture")
+    next(item for item in app.text_area if item.label == "Actual AI response JSON").set_value(json.dumps(sample))
+    next(item for item in app.button if item.label == "Validate pasted AI response").click().run()
+    assert not app.exception
+    assert any("Human evidence check pending" in item.value for item in app.markdown)
+    next(item for item in app.radio if item.label == "Human source review").set_value("Claims supported")
+    next(item for item in app.text_area if item.label.startswith("Your evidence check")).set_value("Synthetic fixture checked.")
+    next(item for item in app.button if item.label == "Record human review").click().run()
+    assert not app.exception
+    assert any("deterministic financial gate blocks" in item.value for item in app.markdown)
+    select(app, SECTIONS[0])
+    assert "Defer the investment decision" in [item.value for item in app.subheader]
+    assert metric(app, "Proposed direct Deere weight") == "0.0%"
+    app.slider[1].set_value(10).run()
+    assert any("Review outdated" in item.value for item in app.caption)

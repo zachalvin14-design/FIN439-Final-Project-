@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | A Python web application that a stranger can start from the README and operate independently. | Implemented and locally exercised. Six views and a publication-files-only reproduction check are documented in Phase 3 validation. Independent stranger run pending. |
 | 2 | At least one corporate-finance component and one investment component must pass at least one material input between them. Reuse and repair previous project work rather than building a third system from scratch. | Implemented. The Deere DCF feeds a hard allocation bound into the existing portfolio optimizer and stress engine. A synthetic test shows the same target changes from infeasible to feasible when the cap changes. |
-| 3 | At least one load-bearing generative-AI component with guarded output and a documented instance of challenging or correcting the AI. Use Purdue GenAI Studio API or the documented manual fallback protocol. | Pending. The dashboard explains the intended review and its safeguards. |
+| 3 | At least one load-bearing generative-AI component with guarded output and a documented instance of challenging or correcting the AI. Use Purdue GenAI Studio API or the documented manual fallback protocol. | Guarded Purdue and manual routes implemented. Synthetic tests verify that the qualitative gate controls progression to committee consideration. A genuine provider run and student-authored challenge remain pending. |
 | 4 | One Locked Changed-Input Record containing a human-authored AI-off prediction committed to GitHub before the experiment is run, followed by actual results and decision implications. | Pending. |
 | 5 | At least one cross-component test involving a contradiction or shared-input failure. | Implemented. Attractive Deere valuation cannot override an infeasible portfolio mandate. Missing and inconsistent shared evidence also blocks the direct candidate. |
 | 6 | A two-part recommendation covering the investment action and whether the committee should approve, revise, defer, or reject the system for decision use. Include limitations and reversal triggers. | Phase 2 model recommendation is implemented. Student review and final committee memo pending. |
@@ -17,7 +17,7 @@
 | Problem definition and decision usefulness | 60 | One-year direct position decision and separate governance action defined. Final student judgment pending. |
 | Data integrity and traceability | 60 | Source links, dates, assumptions and evidence gates documented. Independent source and risk review pending. |
 | Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Compatible empirical Deere inputs and investment judgment pending. |
-| Technical execution and usability | 60 | Integrated six-view Streamlit workflow, interactive charts, navigation tests, and local standalone verification. Guarded AI and independent usability review pending. |
+| Technical execution and usability | 60 | Integrated six-view Streamlit workflow, interactive charts, navigation tests, and local standalone verification. Guarded qualitative review implemented with mocked verification. Live API and independent usability review pending. |
 | Validation, sensitivity, and reproducibility | 100 | Baseline and integration regressions executed. Locked experiment and external cold run pending. |
 | Professional communication | 40 | Documentation and disclosures in place for this phase. Final memo, launch draft, and videos pending. |
 | **Available** | **400** | No grade estimated. |

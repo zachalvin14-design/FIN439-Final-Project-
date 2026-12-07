@@ -1,0 +1,42 @@
+[
+  {
+    "id": "DE-OPS",
+    "topic": "operations",
+    "published": "2026-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm",
+    "location": "Production & Precision Agriculture, fourth-quarter results",
+    "summary": "Deere attributed lower large-agriculture segment sales to fewer shipments. Volume and mix weighed on operating profit despite offsets from costs and currency."
+  },
+  {
+    "id": "DE-FINANCE",
+    "topic": "financial_services",
+    "published": "2026-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm",
+    "location": "Financial Services, fourth-quarter results",
+    "summary": "Management attributed the quarter's decline in financing earnings to narrower spreads, a smaller average portfolio, and greater provisioning for credit losses."
+  },
+  {
+    "id": "DE-OUTLOOK",
+    "topic": "management_assumptions",
+    "published": "2026-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm",
+    "location": "Company Outlook and Summary",
+    "summary": "Management described early signs of improvement in large agriculture led by North America and used a wider outlook range given continued uncertainty in key markets."
+  },
+  {
+    "id": "DE-CYCLE",
+    "topic": "cycle",
+    "published": "2026-08-27",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926102213/de-20260802x10q.htm",
+    "location": "Form 10-Q, MD&A, Agriculture and Turf Industry Outlook",
+    "summary": "Deere's August filing tied weak North American demand for large farm equipment to costly farm inputs, volatile commodity markets, and uncertainty."
+  },
+  {
+    "id": "DE-CYCLE-UPDATE",
+    "topic": "cycle",
+    "published": "2026-11-25",
+    "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-ex99d1.htm",
+    "location": "Industry Outlook and Forward-Looking Statements",
+    "summary": "Deere projected growth for large agricultural equipment in the United States and Canada while noting that farm income, input costs, and commodity prices can make demand cyclical."
+  }
+]

@@ -1,0 +1,24 @@
+OpenAI ChatGPT and Codex assisted with implementation, debugging, tests, and documentation. The analysis and final decisions are the student's own. This project is for educational purposes and is not investment advice.
+
+# AI verification and independent challenge record
+
+## Current evidence
+
+Phase 4 implements the Purdue route and manual fallback. Automated tests use synthetic responses and mocked transport. No live credentials, genuine provider response, or student-authored challenge were available during Phase 4. The challenge requirement remains pending.
+
+When you run a genuine review, download the audit JSON from the AI Committee Review page. That record includes the exact prompt, raw response, route, model label, timestamps, validation outcome, snapshot, and a place to capture human notes. Keep raw evidence in a permission-appropriate location such as the ignored `artifacts/` directory. Submit the record without secrets or private account details.
+
+## Student-authored challenge template
+
+| Evidence to record | Student entry |
+|---|---|
+| Review date, route, service, model, evidence version and case ID | Pending |
+| Exact prompt location | Pending |
+| Actual original response location and problematic claim verbatim | Pending |
+| Original source and passage demonstrating the issue | Pending |
+| Your independent challenge and reasoning | Pending |
+| Your revised interpretation, or actual corrected response | Pending |
+| First and revised validation outcomes | Pending |
+| Effect on the qualitative gate and committee action | Pending |
+
+Use **Challenge raised** in the review form to keep a disputed response blocked. If you request a revised response, preserve the original export first. Compare the new response with the source and revalidate it under the current case. A guardrail test fixture does not count as the required genuine challenge. This review record is separate from the Locked Changed-Input Record.

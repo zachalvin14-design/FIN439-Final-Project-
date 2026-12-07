@@ -1,4 +1,5 @@
 """Adapt the bundled Deere research model to the investment gate."""
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
@@ -59,3 +60,13 @@ def historical_valuation_details():
         for rate in rates for growth in growth_rates
     ]
     return base, sensitivity
+
+
+def historical_input_revision():
+    """Fingerprint source metadata and model inputs for review invalidation."""
+    root = Path(__file__).resolve().parent
+    try:
+        return ":".join(hashlib.sha256((root / name).read_bytes()).hexdigest()
+                        for name in ("inputs.json", "sources.json", "deere_project.py"))
+    except OSError:
+        return "historical input files unavailable"

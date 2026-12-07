@@ -12,3 +12,7 @@ The optimizer minimizes `wᵀΣw` with nonnegative weights, `sum(w)=1`, `wᵀμ 
 - **System governance — revise.** Advance the prototype for supervised educational use and source review. Approval for decision use requires fresh, traceable financial and risk inputs, independent model and benchmark validation, a tested guarded AI step, and explicit committee approval.
 
 Revisit the direct position after refreshing price, valuation, and risk evidence, passing both valuation thresholds, and confirming a feasible allocation under the active mandate. At the inherited DCF values, the two valuation thresholds imply a historical qualifying price ceiling of approximately $241.34, before evidence and feasibility checks. That figure moves with the assumptions. A verified eligible asset may receive zero if the minimum-risk portfolio has a better alternative. A later breach of data freshness, either valuation threshold, the direct weight cap, or the portfolio mandate would block or reverse the modeled initiation.
+
+## Qualitative progression gate
+
+For a financially eligible, positive optimized position, the displayed action depends on a current guarded qualitative review and the human source check. A material concern, missing evidence, invalid or unavailable review, or unresolved human challenge holds the proposal. An accepted clearance advances it to human committee consideration. The quantitative model and allocation limit remain authoritative. The historical default still defers on financial and evidence grounds. See the [AI reviewer](ai-component.md).
