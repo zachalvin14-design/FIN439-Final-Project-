@@ -4,7 +4,7 @@
 |---|---|---|
 | 1 | A Python web application that a stranger can start from the README and operate independently. | Implemented and locally exercised. All six views and Phase 6B startup were checked. The README documents credential-free startup and 112 public tests. Independent cold run and browser usability review remain pending. [Phase 6B validation](phase-6b-validation.md) |
 | 2 | At least one corporate-finance component and one investment component must pass at least one material input between them. Reuse and repair previous project work rather than building a third system from scratch. | Implemented. The Deere DCF feeds a hard allocation bound into the existing portfolio optimizer and stress engine. A synthetic test shows the same target changes from infeasible to feasible when the cap changes. |
-| 3 | At least one load-bearing generative-AI component with guarded output and a documented instance of challenging or correcting the AI. Use Purdue GenAI Studio API or the documented manual fallback protocol. | A genuine Purdue correction passed contract v2 validation and derived material concerns. The app recorded a ChatGPT-assisted human chronology challenge and blocked advancement. Independent student source verification and challenge resolution remain pending. |
+| 3 | At least one load-bearing generative-AI component with guarded output and a documented instance of challenging or correcting the AI. Use Purdue GenAI Studio API or the documented manual fallback protocol. | A genuine Purdue correction passed contract v2 validation and derived material concerns. The app recorded a ChatGPT-assisted human chronology challenge and blocked advancement. Original August and November publications are compared in the student worksheet. Independent student source verification and challenge resolution remain pending. [Chronology worksheet](ai-challenge-review-worksheet.md) |
 | 4 | One Locked Changed-Input Record containing a human-authored AI-off prediction committed to GitHub before the experiment is run, followed by actual results and decision implications. | Student personally attested and signed a prediction prepared with disclosed AI assistance under the documented instructor exception. The prediction was publicly locked before execution. The deterministic AI-off run and results analysis are complete and public. The signed record documents the student’s confirmation of the instructor exception. The original approval record remains pending. [Results and decision implications](experiments/reference-price-results/ANALYSIS.md) |
 | 5 | At least one cross-component test involving a contradiction or shared-input failure. | Implemented. Attractive Deere valuation cannot override an infeasible portfolio mandate. Missing and inconsistent shared evidence also blocks the direct candidate. |
 | 6 | A two-part recommendation covering the investment action and whether the committee should approve, revise, defer, or reject the system for decision use. Include limitations and reversal triggers. | Phase 2 model recommendation is implemented. Student review and final committee memo pending. |
@@ -15,13 +15,15 @@
 | Category | Points | Current status |
 |---|---:|---|
 | Problem definition and decision usefulness | 60 | One-year direct position decision and separate governance action defined. Final student judgment pending. |
-| Data integrity and traceability | 60 | Source links, dates, assumptions and evidence gates documented. Independent source and risk review pending. |
-| Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Compatible empirical Deere inputs and investment judgment pending. |
+| Data integrity and traceability | 60 | Original filing figures and the reference close were reconciled with AI assistance. The amortization scope and other bridge assumptions are flagged. Independent source and risk review remain pending. [Source reconciliation](financial-source-verification.md) |
+| Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Phase 6C documents WACC support, forecast assumptions, terminal concentration and portfolio limits. Independent model review, compatible empirical Deere inputs and student judgment remain pending. [Model assumption review](model-assumption-review.md) |
 | Technical execution and usability | 60 | Integrated six-view Streamlit workflow, interactive charts, navigation tests, and local standalone verification. Genuine Purdue connectivity, validation after a bounded correction, and the challenge workflow are documented. Independent usability review remains pending. |
 | Validation, sensitivity, and reproducibility | 100 | Public prediction lock verified before the formal AI-off run. Exact outputs, comparison and reproducibility evidence recorded. The sensitivity yielded no binding allocation change. The results commit is publicly available. The external cold run remains pending. [Results and validation](experiments/reference-price-results/ANALYSIS.md) |
 | Professional communication | 40 | Documentation and disclosures in place for this phase. Final memo, launch draft, and videos pending. |
 | **Available** | **400** | No grade estimated. |
 
+
+[Phase 6C validation and preservation record](phase-6c-validation.md)
 
 ## Outstanding submission and independent evidence
 
