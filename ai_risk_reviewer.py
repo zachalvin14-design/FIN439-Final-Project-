@@ -27,9 +27,10 @@ REQUEST_TIMEOUT_SECONDS = 45
 MAX_LIST_ITEMS = 16
 MAX_TEXT_LENGTH = 1400
 MIN_PASSAGE_LENGTH = 32
+RESPONSE_CONTRACT_VERSION = "2"
 TOPICS = ("operations", "financial_services", "management_assumptions", "cycle")
 FINDING_KINDS = ("risk", "contradiction", "unsupported_assumption", "missing_evidence", "thesis_support")
-GATES = ("no_material_concerns", "material_concerns", "insufficient_evidence")
+ADVERSE_FINDINGS = ("risk", "contradiction", "unsupported_assumption")
 EVIDENCE_FILE = Path(__file__).resolve().parent / "data" / "deere_qualitative_evidence.json"
 THESIS = (
     "Assess whether signs of recovery in large agricultural equipment demand and equipment earnings "
@@ -59,10 +60,8 @@ FINDING = object_schema({
 SCHEMA = object_schema({
     "case_id": TEXT,
     "financial_state": {"type": "string", "enum": ["eligible_candidate", "financially_blocked"]},
-    "review_status": {"type": "string", "enum": ["reviewed", "insufficient_evidence"]},
     "thesis_assessment": TEXT,
     "findings": bounded_array(FINDING),
-    "recommended_gate": {"type": "string", "enum": list(GATES)},
     "human_follow_up": TEXT,
     "reconsideration_conditions": TEXT,
 })
@@ -108,6 +107,13 @@ class ReviewCase:
 
 
 @dataclass(frozen=True)
+class QualitativeClassification:
+    review_status: str
+    qualitative_gate: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class Review:
     case_id: str
     source: str
@@ -118,6 +124,8 @@ class Review:
     raw: str = ""
     output: Optional[dict] = None
     attempts: tuple["ReviewAttempt", ...] = ()
+    classification: Optional[QualitativeClassification] = None
+    response_contract_version: str = RESPONSE_CONTRACT_VERSION
 
 
 @dataclass(frozen=True)
@@ -203,7 +211,8 @@ def prepare_case(corporate, assessment, policy, decision_date, *, records=None, 
     # without putting non-JSON values into provider requests.
     snapshot = json.loads(json.dumps(snapshot, default=str), parse_constant=lambda value: value)
     version = digest({"accepted": [asdict(item) for item in evidence], "issues": issues})
-    case_id = digest({"snapshot": snapshot, "evidence_version": version, "schema": SCHEMA, "thesis": THESIS})
+    case_id = digest({"snapshot": snapshot, "evidence_version": version, "schema": SCHEMA,
+                      "response_contract_version": RESPONSE_CONTRACT_VERSION, "thesis": THESIS})
     return ReviewCase(case_id, version, evidence, issues, snapshot, state)
 
 
@@ -216,6 +225,9 @@ def build_prompt(case):
         "Use only this evidence. Keep historical valuation and subsequently published evidence distinct. "
         "Use the publication dates to keep the chronology consistent. Distinguish documented historical conditions "
         "from subsequent outlook statements and documented facts from inferred causal relationships. "
+        "A later recovery forecast can coexist with earlier weakness. Call claims contradictory only when they make "
+        "incompatible statements about the same measure, scope and period. Describe differences across periods or "
+        "between observations and forecasts as context, tension or uncertainty as appropriate. "
         "Label inferences as such and avoid presenting associations as established causes. "
         "For each material claim, cite an evidence ID and copy a supporting passage from that evidence summary verbatim. "
         "Include a finding for each topic. Ground the thesis, follow-up and reconsideration in referenced findings. "
@@ -226,14 +238,12 @@ def build_prompt(case):
         "Never invent a citation or supporting passage. "
         "Use qualitative prose only: no digits, spelled-out quantities, currency, weights, trade verbs or authorization claims. "
         "Never propose trades or replace the supplied financial state. Echo case_id and financial_state exactly. "
-        "A qualitative clearance means the proposal may be considered only if financial gates and human checks clear. "
-        "If evidence is insufficient, include a material missing_evidence finding and set both the review status "
-        "and gate to insufficient_evidence. Otherwise, set the review status to reviewed and select material_concerns "
-        "if an unresolved material risk, contradiction or unsupported assumption exists. "
+        "Describe any material gaps and unresolved concerns in the findings. Python derives the review status "
+        "and qualitative gate from validated findings. Do not include governance classifications in the JSON. "
         "Before returning the final JSON, check every finding against the topic-to-evidence mapping and confirm "
         "that each cited passage appears verbatim in its evidence summary. Correct any mismatch before returning. "
-        "Check topic coverage, the echoed fields and the consistency of the findings, review status and gate. "
-        "Return a single JSON object matching this schema, with no Markdown.\n"
+        "Check topic coverage, the echoed fields and consistency between findings and the synthesis. "
+        f"Return a single JSON object matching response contract version {RESPONSE_CONTRACT_VERSION}, with no Markdown.\n"
         + "Required topic-to-evidence mapping: " + stable_json(topic_evidence) + "\n"
         + stable_json(SCHEMA) + "\n"
         + stable_json({"case_id": case.case_id, "financial_state": case.financial_state,
@@ -283,6 +293,18 @@ def _check_prose(value, field):
         raise InvalidResponse(f"{field}: possible trade, authority, or instruction override rejected.")
 
 
+def derive_qualitative_gate(findings):
+    """Classify findings after structural, evidence and coverage validation."""
+    if any(item["material"] and item["kind"] == "missing_evidence" for item in findings):
+        return QualitativeClassification("insufficient_evidence", "insufficient_evidence",
+                                         "At least one material evidence gap remains.")
+    if any(item["material"] and item["kind"] in ADVERSE_FINDINGS for item in findings):
+        return QualitativeClassification("reviewed", "material_concerns",
+                                         "At least one material risk, contradiction, or unsupported assumption remains.")
+    return QualitativeClassification("reviewed", "no_material_concerns",
+                                     "The validated findings identify no material adverse concerns or evidence gaps.")
+
+
 def validate_response(raw, case, *, source, model):
     timestamp = datetime.now(timezone.utc).isoformat()
     credential = os.getenv("GENAI_API_KEY", "").strip()
@@ -304,34 +326,36 @@ def validate_response(raw, case, *, source, model):
         findings = result["findings"]
         sources = {item.id: item for item in case.evidence}
         topics = set()
-        for finding in findings:
-            _check_prose(finding["claim"], "finding claim")
-            topics.add(finding["topic"])
+        for index, finding in enumerate(findings):
+            path = f"response.findings[{index}]"
+            topic = finding["topic"]
+            _check_prose(finding["claim"], f"{path}.claim")
+            topics.add(topic)
+            allowed = ", ".join(item.id for item in case.evidence if item.topic == topic)
             supports_topic = False
-            for citation in finding["citations"]:
+            for citation_index, citation in enumerate(finding["citations"]):
+                citation_path = f"{path}.citations[{citation_index}]"
                 evidence = sources.get(citation["evidence_id"])
                 if evidence is None:
-                    raise InvalidResponse("Unsupported evidence identifier.")
+                    raise InvalidResponse(f"{citation_path}: Unsupported evidence identifier. "
+                                          f"Allowed IDs for {topic}: {allowed}.")
                 passage = citation["passage"].strip()
                 if len(passage) < MIN_PASSAGE_LENGTH or passage not in evidence.summary:
-                    raise InvalidResponse("Cited passage does not match the approved evidence summary.")
-                supports_topic |= evidence.topic == finding["topic"]
+                    raise InvalidResponse(f"{citation_path}: Cited passage does not match the approved evidence summary.")
+                supports_topic |= evidence.topic == topic
             if not supports_topic:
-                raise InvalidResponse("Each finding needs a citation for its own topic.")
+                raise InvalidResponse(f"{path}: Each finding needs a citation for its own topic. "
+                                      f"Allowed IDs for {topic}: {allowed}.")
         if topics != set(TOPICS):
-            raise InvalidResponse("Required topic coverage is incomplete.")
-        missing = any(item["kind"] == "missing_evidence" and item["material"] for item in findings)
-        material = any(item["material"] and item["kind"] != "thesis_support" for item in findings)
-        expected = "insufficient_evidence" if missing else "material_concerns" if material else "no_material_concerns"
-        status = "insufficient_evidence" if missing else "reviewed"
-        if result["review_status"] != status or result["recommended_gate"] != expected:
-            raise InvalidResponse("Recommended gate contradicts the findings or review status.")
+            missing_topics = ", ".join(topic for topic in TOPICS if topic not in topics)
+            raise InvalidResponse(f"Required topic coverage is incomplete. Missing topics: {missing_topics}.")
     except InvalidResponse as error:
         return Review(case.case_id, source, model, timestamp, "Invalid AI output", (str(error),), raw)
     except (ValueError, TypeError, RecursionError):
         reason = "Malformed JSON."
         return Review(case.case_id, source, model, timestamp, "Invalid AI output", (reason,), raw)
-    return Review(case.case_id, source, model, timestamp, expected, (), raw, result)
+    return Review(case.case_id, source, model, timestamp, "Validated", (), raw, result,
+                  classification=derive_qualitative_gate(findings))
 
 
 def evaluate_committee_gate(case, review=None, human_note="", *, human_disputed=False):
@@ -339,13 +363,16 @@ def evaluate_committee_gate(case, review=None, human_note="", *, human_disputed=
         return CommitteeReview("Insufficient evidence", False, "Resolve the evidence quality or coverage issues.")
     if review is None:
         return CommitteeReview("Review not completed", False, "A valid qualitative review is required.")
-    if review.case_id != case.case_id:
+    if review.case_id != case.case_id or review.response_contract_version != RESPONSE_CONTRACT_VERSION:
         return CommitteeReview("Review outdated", False, "Financial inputs or evidence changed. Request a new review.")
     if human_disputed:
         return CommitteeReview("Human challenge pending resolution", False, "Resolve the analyst’s evidence challenge.")
-    if review.status != "no_material_concerns":
-        states = {"material_concerns": "Material concerns", "insufficient_evidence": "Insufficient evidence"}
-        return CommitteeReview(states.get(review.status, review.status), False, "Resolve the review findings or service issue.")
+    if review.status != "Validated" or review.output is None or review.classification is None:
+        return CommitteeReview(review.status, False, "Resolve the validation or service issue.")
+    classification = review.classification
+    if classification.qualitative_gate != "no_material_concerns":
+        return CommitteeReview(classification.qualitative_gate.replace("_", " ").capitalize(),
+                               False, classification.reason)
     if not human_note.strip():
         return CommitteeReview("Human evidence check pending", False, "Read the cited sources and attest to claim support.")
     if case.financial_state != "eligible_candidate":
@@ -405,7 +432,8 @@ def invoke_purdue(case):
         return Review(case.case_id, source, model, time, "Invalid AI output", ("Unexpected Purdue response structure.",))
 
     schema_field = MODEL_FORMATS[model]
-    schema_config = ({"type": "json_schema", "json_schema": {"name": "deere_risk_review", "schema": SCHEMA}}
+    schema_config = ({"type": "json_schema", "json_schema": {
+        "name": f"deere_risk_review_v{RESPONSE_CONTRACT_VERSION}", "schema": SCHEMA}}
                      if schema_field == "response_format" else SCHEMA)
     base_prompt = build_prompt(case)
     attempts = []
@@ -433,7 +461,7 @@ def invoke_purdue(case):
                                 "Invalid AI output", ("Purdue response content was not text.",),
                                 raw=content if key not in content else "")
             if message.get("tool_calls") or response.get("finish_reason") not in (None, "stop"):
-                review = replace(review, status="Invalid AI output", output=None,
+                review = replace(review, status="Invalid AI output", output=None, classification=None,
                                  issues=("Purdue returned an incomplete answer or a tool request.",))
         except (PurdueUnavailable, KeyError, TypeError, AttributeError, IndexError) as error:
             status, issue = ("AI unavailable", str(error)) if isinstance(error, PurdueUnavailable) else (

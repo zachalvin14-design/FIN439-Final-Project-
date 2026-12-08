@@ -6,7 +6,7 @@ import streamlit as st
 
 from ai_risk_reviewer import (
     DEFAULT_MODEL, MAX_COMPLETION_ATTEMPTS, MODEL_FORMATS, REQUEST_TIMEOUT_SECONDS,
-    build_prompt, evaluate_committee_gate, invoke_purdue,
+    RESPONSE_CONTRACT_VERSION, build_prompt, evaluate_committee_gate, invoke_purdue,
     stable_json, validate_response,
 )
 
@@ -33,12 +33,18 @@ def _store_review(case, review):
     previous = st.session_state.get("qualitative_review")
     if previous:
         history = st.session_state.setdefault("qualitative_review_history", [])
-        history.append(_audit_record(previous, current_review_gate(case)))
+        history.append(_audit_record(previous, previous["gate"]))
     st.session_state["qualitative_review"] = {
         "review": review, "prompt": review.attempts[0].prompt if review.attempts else build_prompt(case),
         "submitted_case": asdict(case),
         "human_note": "", "human_disputed": False,
     }
+
+
+def _human_verification(record):
+    if record is None or not record["human_note"]:
+        return "Pending"
+    return "Challenge raised" if record["human_disputed"] else "Claims supported"
 
 
 def _audit_record(record, gate):
@@ -48,6 +54,9 @@ def _audit_record(record, gate):
         attempt["review"].pop("attempts")
     return {
         "submitted_case": record["submitted_case"], "exact_prompt": record["prompt"],
+        "response_contract_version": final_review["response_contract_version"],
+        "financial_eligibility_state": record["submitted_case"]["financial_state"],
+        "human_verification_state": _human_verification(record),
         "original_review": attempts[0]["review"] if attempts else final_review,
         "final_review": final_review, "attempts": attempts, "human_note": record["human_note"],
         "human_disputed": record["human_disputed"], "current_gate": asdict(gate),
@@ -68,6 +77,11 @@ def render_ai_review(case):
         f"(one initial request and up to two corrections). Network timeout: {REQUEST_TIMEOUT_SECONDS} seconds per request."
     )
     st.caption(f"Evidence version · {case.evidence_version[:12]} · Case · {case.case_id[:12]}")
+    financial_status = {
+        "eligible_candidate": "Eligible financial candidate",
+        "financially_blocked": "Financially blocked",
+    }[case.financial_state]
+    st.write(f"Financial eligibility: {financial_status}")
     st.write(
         "The reviewer interprets operating and financing risks, tests the recovery thesis against company disclosures, "
         "and identifies unsupported assumptions. This review cannot change financial inputs, mandate constraints, or position size."
@@ -105,13 +119,21 @@ def render_ai_review(case):
     record = st.session_state.get("qualitative_review")
     if record:
         review = record["review"]
-        st.subheader("Review results")
-        st.caption(f"{review.source} · {review.model} · received {review.timestamp}")
+        st.subheader("AI-generated qualitative analysis")
+        st.caption(f"{review.source} · {review.model} · received {review.timestamp} "
+                   f"· response contract v{review.response_contract_version}")
         st.write(f"Automated validation status: {review.status.replace('_', ' ')}")
         if review.source == "Purdue GenAI Studio API":
             st.write(f"Purdue completion attempts: {len(review.attempts)} of {MAX_COMPLETION_ATTEMPTS}")
         for issue in review.issues:
-            st.warning(issue)
+            st.text(issue)
+        if review.classification:
+            classification = review.classification
+            st.write(f"Python-derived review status: {classification.review_status.replace('_', ' ').capitalize()}")
+            st.write(f"Python-derived qualitative gate: {classification.qualitative_gate.replace('_', ' ').capitalize()}")
+            st.write(classification.reason)
+        else:
+            st.write("Python-derived qualitative gate: Not available")
         if review.output:
             output = review.output
             st.text(output["thesis_assessment"])
@@ -129,7 +151,8 @@ def render_ai_review(case):
             with st.expander("Purdue attempt history"):
                 for index, attempt in enumerate(review.attempts, start=1):
                     result = attempt.review
-                    st.text(f"Attempt {index} · {result.model} · {result.timestamp} · {result.status}")
+                    st.text(f"Attempt {index} · {result.model} · {result.timestamp} · {result.status}"
+                            f" · contract v{result.response_contract_version}")
                     for issue in result.issues:
                         st.text(issue)
                     if result.raw:
@@ -137,7 +160,8 @@ def render_ai_review(case):
         elif review.raw:
             with st.expander("Original AI response"):
                 st.code(review.raw, language="json")
-        if review.case_id == case.case_id and review.raw:
+        if (review.case_id == case.case_id and review.response_contract_version == RESPONSE_CONTRACT_VERSION
+                and review.raw):
             with st.form(f"evidence_check_{review.timestamp}", clear_on_submit=True):
                 note = st.text_area("Your evidence check or independent challenge", max_chars=3000)
                 outcome = st.radio("Human source review", ["Pending", "Claims supported", "Challenge raised"])
@@ -145,7 +169,7 @@ def render_ai_review(case):
                     secret = os.getenv("GENAI_API_KEY", "").strip()
                     if outcome == "Pending" or not note.strip() or (secret and secret in note):
                         st.error("Select an outcome and explain your source check without including credentials.")
-                    elif outcome == "Claims supported" and review.output is None:
+                    elif outcome == "Claims supported" and review.status != "Validated":
                         st.error("Resolve the automated validation errors before confirming claim support.")
                     else:
                         record["human_note"] = note.strip()
@@ -154,6 +178,7 @@ def render_ai_review(case):
                 st.caption("Recorded analyst challenge" if record["human_disputed"] else "Recorded human evidence check")
                 st.text(record["human_note"])
         result = current_review_gate(case)
+        record["gate"] = result
         audit = _audit_record(record, result)
         audit["prior_reviews"] = st.session_state.get("qualitative_review_history", [])
         st.download_button(
@@ -163,6 +188,11 @@ def render_ai_review(case):
         )
     else:
         result = current_review_gate(case)
+    source_review = _human_verification(record)
+    if record and record["review"].case_id != case.case_id:
+        source_review = "Pending for the current case"
+    st.write(f"Independent human verification: {source_review}")
     st.subheader("Committee review gate")
     st.write(f"**{result.status}** · {result.reason}")
-    st.caption("An evidence ID and a matching passage establish traceability. The analyst checks whether the source supports the claim in context.")
+    st.write("Committee advancement: " + ("Eligible for human committee consideration" if result.can_advance else "Blocked"))
+    st.caption("A matching passage establishes citation traceability. Independent source verification checks factual accuracy, chronology and whether the source supports the claim.")

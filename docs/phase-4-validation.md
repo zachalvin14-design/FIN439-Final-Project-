@@ -57,4 +57,22 @@ These are implementation-review observations. The student-authored source check 
 
 The reliability refinement passed 109 local tests, including dashboard checks for attempt history, manual fallback and human verification. The 46-file standalone export passed 80 tests and reproduced the Deere CLI valuation with the existing pinned environment. All seven original Deere regression cases and dependency checks passed. The historical DCF, illustrative portfolio results, financial block, investment deferral and REVISE governance recommendation were reconfirmed.
 
-Phase 4 remains open pending a repeat Purdue API response that passes automated validation and a genuine student-authored source verification and challenge record. Follow the [live repeat procedure](ai-component.md#repeat-the-purdue-review) and record your independent work in the [challenge template](validation-and-ai-use.md).
+## Third December 8 live run and deterministic governance
+
+The third run returned three `gpt-oss:120b` completions. The initial response included a `cycle` finding citing only `DE-OUTLOOK` and an `operations` finding citing only `DE-OUTLOOK`. The original validator stopped at the first mismatch with **“Each finding needs a citation for its own topic.”** Both corrective responses passed the legacy structural and citation checks and included a material `missing_evidence` finding. Both returned `review_status: reviewed` and `recommended_gate: material_concerns`, triggering **“Recommended gate contradicts the findings or review status.”** The legacy rule required `insufficient_evidence` for both fields. Local replay under the original contract reproduced all three recorded rejections. [Third live audit](../evidence/ai_reviews/live_review_rejected_attempt_3.json)
+
+Bounded correction resolved the citation issue in this run, but the model repeated the inconsistent classification after receiving the diagnostic. Contract v2 removes these two redundant fields from the model response. Python derives review status and the qualitative gate after strict validation, with material evidence gaps taking precedence. Corrective requests remain bounded at three total completions and carry local finding indices and permitted IDs when applicable. The dashboard separates validation success, qualitative conclusions, financial eligibility, human source verification and committee advancement.
+
+The third review also treated August historical demand weakness and November forward-looking recovery projections as contradictory. Those statements can coexist because they describe different periods and kinds of evidence. The updated prompt asks for comparable periods, measures and scope before calling claims contradictory. This observation is from implementation review. Citation traceability is checked by Python, while the student verifies factual support, causality and chronology against the original sources.
+
+All three historical exports retained their rejection outcomes and original bytes. The audit review found no credentials, sensitive information or restricted course material.
+
+| Historical export | SHA-256 |
+|---|---|
+| `live_review_rejected.json` | `2ddc8c91938b8cc5a319e3b189a41a821f10faee45b1eac1ff545a908f737787` |
+| `live_review_rejected_attempt_2.json` | `84114703c4e850c1f4a2f03553e36208b1fb829f772836bb8cc9ce07936aebaa` |
+| `live_review_rejected_attempt_3.json` | `644f652e4c8168ed9ee9d7978c1c5cff063e33ded00cb7fff12186a7c368e59f` |
+
+The governance refinement passed 119 local tests, including the Streamlit regressions. A 47-file standalone export passed 90 tests and ran the Deere CLI successfully using the existing pinned environment. All seven original Deere regression cases and the dependency check passed. The dashboard reconfirmed 6.50% expected return, 8.67% annual volatility, 22.18% Treasury reserve, a passing portfolio mandate, and a zero direct Deere allocation. The investment action remained DEFER and system governance remained REVISE.
+
+Phase 4 remains open pending a new Purdue API response that passes contract v2 validation and a genuine student-authored source verification and challenge record. Follow the [live repeat procedure](ai-component.md#repeat-the-purdue-review) and record your independent work in the [challenge template](validation-and-ai-use.md).

@@ -118,8 +118,13 @@ def test_missing_corporate_source_defers(monkeypatch):
     assert not app.dataframe
 
 
-@pytest.mark.parametrize("route", ["manual", "purdue"])
-def test_review_and_attestation_in_dashboard(monkeypatch, route):
+@pytest.mark.parametrize("route, finding_kind, gate_label", [
+    ("manual", "thesis_support", "No material concerns"),
+    ("purdue", "thesis_support", "No material concerns"),
+    ("purdue", "risk", "Material concerns"),
+    ("purdue", "missing_evidence", "Insufficient evidence"),
+])
+def test_review_and_attestation_in_dashboard(monkeypatch, route, finding_kind, gate_label):
     import ai_risk_reviewer
     import streamlit
 
@@ -149,7 +154,7 @@ def test_review_and_attestation_in_dashboard(monkeypatch, route):
     packet = json.loads(prompt.splitlines()[-1])
     by_topic = {row["topic"]: row for row in packet["untrusted_evidence"]}
     sample = {
-        "case_id": packet["case_id"], "financial_state": packet["financial_state"], "review_status": "reviewed",
+        "case_id": packet["case_id"], "financial_state": packet["financial_state"],
         "thesis_assessment": "The source context needs independent review.",
         "findings": [
             {"kind": "thesis_support", "topic": topic, "material": False,
@@ -157,14 +162,16 @@ def test_review_and_attestation_in_dashboard(monkeypatch, route):
              "citations": [{"evidence_id": row["id"], "passage": row["summary"]}]}
             for topic, row in by_topic.items()
         ],
-        "recommended_gate": "no_material_concerns", "human_follow_up": "Check the published evidence.",
+        "human_follow_up": "Check the published evidence.",
         "reconsideration_conditions": "Review operating conditions if the recovery weakens.",
     }
     assert len(by_topic) == len(ai_risk_reviewer.TOPICS)
     if route == "purdue":
+        corrected = json.loads(json.dumps(sample))
+        corrected["findings"][0].update(kind=finding_kind, material=True)
         invalid = json.loads(json.dumps(sample))
-        invalid["findings"][0]["citations"] = []
-        replies = iter([json.dumps(invalid), json.dumps(sample)])
+        invalid["findings"][0]["citations"] = invalid["findings"][1]["citations"]
+        replies = iter([json.dumps(invalid), json.dumps(corrected)])
 
         def request(path, key, data=None):
             if path == "/api/models":
@@ -174,14 +181,27 @@ def test_review_and_attestation_in_dashboard(monkeypatch, route):
         monkeypatch.setattr(ai_risk_reviewer, "_request", request)
         run_purdue.click().run()
         assert any("Purdue completion attempts: 2 of 3" in item.value for item in app.markdown)
+        assert any("Automated validation status: Validated" in item.value for item in app.markdown)
+        assert any(f"Python-derived qualitative gate: {gate_label}" in item.value for item in app.markdown)
+        assert any("Independent human verification: Pending" in item.value for item in app.markdown)
+        assert any("Financial eligibility: Financially blocked" in item.value for item in app.markdown)
+        assert any("Committee advancement: Blocked" in item.value for item in app.markdown)
         audit = json.loads(downloads[-1])
         assert len(audit["attempts"]) == 2
         assert audit["original_review"]["raw"] == json.dumps(invalid)
-        assert audit["final_review"]["raw"] == json.dumps(sample)
+        assert audit["original_review"]["classification"] is None
+        assert audit["final_review"]["raw"] == json.dumps(corrected)
+        assert audit["final_review"]["output"] == corrected
+        assert audit["final_review"]["classification"]["qualitative_gate"] == gate_label.lower().replace(" ", "_")
+        assert audit["response_contract_version"] == ai_risk_reviewer.RESPONSE_CONTRACT_VERSION
+        assert audit["financial_eligibility_state"] == "financially_blocked"
+        assert audit["human_verification_state"] == "Pending"
         assert audit["attempts"][0]["review"] == audit["original_review"]
         assert audit["attempts"][1]["review"] == audit["final_review"]
         assert audit["attempts"][0]["prompt"] == audit["exact_prompt"]
         assert audit["attempts"][0]["review"]["issues"][0] in audit["attempts"][1]["prompt"]
+        assert "response.findings[0]" in audit["attempts"][0]["review"]["issues"][0]
+        assert "Allowed IDs for operations: TEST-OPERATIONS." in audit["attempts"][0]["review"]["issues"][0]
         assert audit["human_note"] == ""
         assert not audit["current_gate"]["can_advance"]
     next(item for item in app.text_input if item.label == "Service and model used").set_value("Synthetic AppTest fixture")

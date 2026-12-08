@@ -34,7 +34,7 @@ The dashboard uses bundled historical Deere inputs and independently constructed
 | Corporate Valuation | Scenario values versus the historical close, enterprise-to-equity bridge, economic price ceiling, and WACC/terminal-growth sensitivity. |
 | Portfolio Construction | Optimized weights, risk and return, active mandate, benchmark comparisons, and CSV downloads. |
 | Integrated Scenario Analysis | Valuation-to-allocation constraints, documented synthetic tests, active portfolio stress tests, and optional signal evidence. |
-| AI Committee Review | Run an evidence-bound review through Purdue GenAI Studio, or validate the actual response from the manual fallback. Check source claims and download the audit record. |
+| AI Committee Review | Run evidence-bound research through Purdue GenAI Studio or the manual fallback. Review automated validation, the Python-derived gate, financial eligibility, and human source verification separately. Download the audit with every attempt. |
 | Validation and Governance | Current internal checks, source references, independent validation gaps, and decision-use approval conditions. |
 
 [Provenance](docs/reuse-and-provenance.md) · [Baseline validation](docs/baseline-validation.md) · [Requirements](docs/capstone-requirements.md) · [Architecture](docs/architecture.md)
