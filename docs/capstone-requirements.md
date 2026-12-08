@@ -19,15 +19,19 @@
 | Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Phase 6C documents WACC support, forecast assumptions, terminal concentration and portfolio limits. Independent model review, compatible empirical Deere inputs and student judgment remain pending. [Model assumption review](model-assumption-review.md) |
 | Technical execution and usability | 60 | Integrated six-view Streamlit workflow, interactive charts, navigation tests, and local standalone verification. Genuine Purdue connectivity, validation after a bounded correction, and the challenge workflow are documented. Independent usability review remains pending. |
 | Validation, sensitivity, and reproducibility | 100 | Public prediction lock verified before the formal AI-off run. Exact outputs, comparison and reproducibility evidence recorded. The sensitivity yielded no binding allocation change. The results commit is publicly available. An AI-assisted fresh checkout passed. The independent human cold run remains pending. [Results and validation](experiments/reference-price-results/ANALYSIS.md) |
-| Professional communication | 40 | Committee memorandum and executive brief drafted with disclosures. Student acceptance, final memo, launch draft, and videos remain pending. |
+| Professional communication | 40 | Committee memorandum and executive brief drafted with disclosures. Evidence index and working manifest prepared. Student acceptance, final memo, launch draft, videos and transcripts remain pending. |
 | **Available** | **400** | No grade estimated. |
 
 
 [Phase 6C validation and preservation record](phase-6c-validation.md) · [Phase 6D validation and review readiness](phase-6d-validation.md)
+
+## Submission organization
+
+The [evidence index](evidence-index.md), [working manifest](submission-manifest.md), and [student checklist](final-student-checklist.md) are prepared. The [edition comparison](edition-comparison.md) and [rubric crosswalk](rubric-evidence-crosswalk.md) are provisional pending the original instructions and scoring descriptors. Neither independent Edition A authorship nor approval of the Costco-to-Deere transition has been established by the available records.
 
 ## Outstanding submission and independent evidence
 
 - Obtain the original assignment and rubric, confirm the intended Edition A and Edition B comparison, and retain the original instructor exception documentation.
 - Complete independent source verification and model review. Record the student’s independent chronology challenge disposition and acceptance.
 - Obtain an external cold-run report and confirm desktop, narrow-screen, and keyboard usability.
-- Review and accept or revise the draft memorandum and brief. Complete videos and corrected transcripts, launch-post draft, and final submission manifest. Record the committee’s disposition separately.
+- Review and accept or revise the draft memorandum and brief. Complete videos and corrected transcripts, the launch-post draft, final submission links and the Brightspace checklist. Record the committee’s disposition separately.

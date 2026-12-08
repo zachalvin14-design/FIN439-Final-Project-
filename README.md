@@ -42,6 +42,14 @@ Start with only the public repository URL and the revision to review. Record the
 
 The corporate snapshot is historical and its sources and material assumptions still need independent review. The four sleeves use educational return and covariance assumptions. Compatible Deere risk inputs are unavailable, and policy reserve eligibility includes a Treasury note sleeve with duration exposure. A feasible illustrative portfolio does not authorize an investment. The archived AI chronology challenge remains unresolved.
 
+## Submission navigation
+
+- **Run and verify** · [Startup and public tests](#run-locally) · [Clean-checkout validation](docs/clean-checkout-validation.md) · [Known limitations](#known-limitations)
+- **Committee materials** · [Decision memorandum](docs/committee-decision-memorandum.md) · [Executive brief](docs/executive-decision-brief.md)
+- **Financial and AI evidence** · [Source reconciliation](docs/financial-source-verification.md) · [Model assumptions](docs/model-assumption-review.md) · [Guarded AI evidence](evidence/ai_reviews/README.md)
+- **Locked experiment** · [Permanent prediction](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc) · [Published results](docs/experiments/reference-price-results/ANALYSIS.md)
+- **Submission package** · [Evidence index](docs/evidence-index.md) · [Working manifest](docs/submission-manifest.md) · [Provisional rubric crosswalk](docs/rubric-evidence-crosswalk.md) · [Student checklist](docs/final-student-checklist.md)
+
 ## Dashboard sections
 
 | Section | What to review |
