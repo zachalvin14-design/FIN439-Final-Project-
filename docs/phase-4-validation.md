@@ -24,3 +24,22 @@ Purdue documentation confirms the fixed chat completions and model-discovery end
 The unchanged historical baseline is $676.08 close, 9.6705% WACC, $198.964133 downside, $283.933593 base, and $345.505870 upside per share. The illustrative portfolio retains 6.50% expected annual return, 8.67% annual volatility, 22.18% Treasury reserve, and 0% permitted and proposed direct Deere. The investment action remains defer and system governance remains REVISE.
 
 The publication scan found no credential-pattern matches or restricted source-project folders in the proposed files. The evidence pack contains project-authored paraphrases of public filings. Original Project 2 remained clean at `b1e5b403030c392579014af3559a70e517b27eec` and all nine recorded Project 1 hashes matched. Source entailment, live API verification, independent validation, and the [student-authored challenge](validation-and-ai-use.md) remain pending. The formal Locked Changed-Input experiment was untouched.
+
+## December 8 live API validation and prompt refinement
+
+Purdue GenAI Studio returned a genuine response from `gpt-oss:120b` at 17:13 UTC. The [original audit export](../evidence/ai_reviews/live_review_rejected.json) preserves the exact prompt, model response, financial snapshot and governance outcome. The export was checked for credentials, sensitive information and restricted course material before inclusion. The original bytes were preserved.
+
+The successful API connection produced a response, and automated output validation rejected it with **“Each finding needs a citation for its own topic.”**
+
+| Finding topic and kind | Citations returned | Missing topic citation |
+|---|---|---|
+| `management_assumptions` · `unsupported_assumption` | `DE-OPS`, `DE-FINANCE` | `DE-OUTLOOK` |
+| `operations` · `missing_evidence` | `DE-OUTLOOK` | `DE-OPS` |
+
+The cited passages appeared in the supplied summaries. The validator applies the topic rule to each finding individually and stops at the first failure. Inspection of the full response identified both mismatches. The committee gate recorded `Invalid AI output` and `can_advance: false`. The historical proposal was also financially blocked, with a zero direct Deere cap and weight.
+
+The shared API and manual prompt now derives the topic-to-evidence mapping from the submitted evidence, states the per-finding citation rule, and asks the model to check its citations, passages, coverage, echoed fields, and gate consistency before returning JSON. The validator and committee rules remain in force. Synthetic regression cases cover both reported mismatches and confirm that each response passes automated validation once the required same-topic citation is added, while the unresolved concerns still hold advancement. The financial-block regression confirms that favorable qualitative output and a synthetic human attestation leave a financially blocked proposal blocked. These tests and the replay of the exported response are local checks.
+
+The refinement passed all 103 local tests and all seven original Deere regression cases. Dependency checks passed. A 45-file standalone export passed 74 tests and ran the Deere CLI successfully with the existing pinned environment. The dashboard baseline assertions reconfirmed the three scenario values, the zero direct Deere cap and weight, the passing portfolio mandate, the defer decision, and the REVISE governance recommendation.
+
+Phase 4 remains open pending a repeat Purdue API response that passes automated validation and a genuine student-authored source verification and challenge record. Follow the [live repeat procedure](ai-component.md#repeat-the-purdue-review) and record your independent work in the [challenge template](validation-and-ai-use.md).

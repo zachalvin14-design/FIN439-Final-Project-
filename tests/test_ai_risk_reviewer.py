@@ -71,11 +71,61 @@ def test_fixed_finances_different_valid_qualitative_reviews():
 
 def test_favorable_review_cannot_change_financial_gate():
     case, financial = setup_case(finance_ok=False)
+    assert case.financial_state == "financially_blocked"
     favorable = validate(case, response_for(case))
     assert favorable.status == "no_material_concerns"
     assert not ai.evaluate_committee_gate(case, favorable, NOTE).can_advance
     assert investment_action(financial, ai.evaluate_committee_gate(case, favorable, NOTE)) == financial.investment_action
     assert financial.proposed_weight == financial.gate.cap == 0
+
+
+def test_prompt_maps_topics_to_submitted_evidence():
+    evidence = json.loads(ai.EVIDENCE_FILE.read_text(encoding="utf-8"))
+    case, _ = setup_case(evidence=evidence)
+    prefix = "Required topic-to-evidence mapping: "
+    mapping = ai.build_prompt(case).partition(prefix)[2].splitlines()[0]
+    assert json.loads(mapping) == {
+        "operations": ["DE-OPS"],
+        "financial_services": ["DE-FINANCE"],
+        "management_assumptions": ["DE-OUTLOOK"],
+        "cycle": ["DE-CYCLE", "DE-CYCLE-UPDATE"],
+    }
+    next(row for row in evidence if row["id"] == "DE-OPS")["id"] = "REPLACEMENT-OPS"
+    changed_case, _ = setup_case(evidence=evidence)
+    changed_mapping = ai.build_prompt(changed_case).partition(prefix)[2].splitlines()[0]
+    assert json.loads(changed_mapping)["operations"] == ["REPLACEMENT-OPS"]
+
+
+@pytest.mark.parametrize("topic, kind, other_topics, own_id, gate", [
+    ("management_assumptions", "unsupported_assumption", ("operations", "financial_services"),
+     "DE-OUTLOOK", "material_concerns"),
+    ("operations", "missing_evidence", ("management_assumptions",),
+     "DE-OPS", "insufficient_evidence"),
+], ids=["outlook-missing", "operations-missing"])
+def test_live_citation_mismatch_pattern(topic, kind, other_topics, own_id, gate):
+    evidence = json.loads(ai.EVIDENCE_FILE.read_text(encoding="utf-8"))
+    case, _ = setup_case(evidence=evidence)
+    payload = response_for(case)
+    findings = {finding["topic"]: finding for finding in payload["findings"]}
+    finding = findings[topic]
+    own_citation, = finding["citations"]
+    assert own_citation["evidence_id"] == own_id
+    finding.update(kind=kind, material=True, citations=[
+        findings[other_topic]["citations"][0] for other_topic in other_topics
+    ])
+    payload["recommended_gate"] = gate
+    if kind == "missing_evidence":
+        payload["review_status"] = "insufficient_evidence"
+    rejected = validate(case, payload)
+    assert rejected.status == "Invalid AI output"
+    assert rejected.issues == ("Each finding needs a citation for its own topic.",)
+    assert not ai.evaluate_committee_gate(case, rejected, NOTE).can_advance
+
+    finding["citations"].append(own_citation)
+    accepted = validate(case, payload)
+    assert accepted.status == gate
+    assert accepted.output == payload
+    assert not ai.evaluate_committee_gate(case, accepted, NOTE).can_advance
 
 
 @pytest.mark.parametrize("mutate, reason", [

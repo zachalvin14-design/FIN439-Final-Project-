@@ -26,6 +26,13 @@ Advancement requires a financially eligible, verified, positive direct position 
 
 The fixed HTTPS origin uses bearer authentication for `GET /api/models` and `POST /api/chat/completions`. The completion sends non-streaming OpenAI-compatible `messages`, with `response_format` for supported vLLM models and `format` for the supported Ollama model. The client rejects redirects and tool calls, limits response size, and handles authentication errors, unavailable models, and timeouts without exposing server error bodies or credentials. Model availability is account-specific. No paid external service or extra Python dependency is required. [Purdue API documentation](https://docs.rcac.purdue.edu/services/genai/api/) · [Hosted model documentation](https://docs.rcac.purdue.edu/services/genai/models/)
 
+### Repeat the Purdue review
+
+1. From the repository root, use the zsh setup above to enter your key without echo, select `gpt-oss:120b`, and start Streamlit. Open the local URL it prints.
+2. Select **AI Committee Review**. Check the submitted evidence and resolve any freshness or coverage warnings using current public-source evidence. Leave the financial inputs and policy at the baseline settings when repeating the historical case.
+3. Select **Run Purdue qualitative review**. Check the model label, receipt time and **Automated validation status**. Download the **review audit record** to a new file under `artifacts/` so you can retain each attempt and preserve the original December 8 export.
+4. For a validated response, independently compare every finding and the synthesis with the original filings. Write your own reasoning under **Your evidence check or independent challenge**, select **Claims supported** or **Challenge raised**, and click **Record human review**. Download the updated audit to a separate file. Use the student challenge template to document the original issue and any corrected interpretation or response. [Challenge template](validation-and-ai-use.md)
+
 ## Manual fallback
 
 1. Open **Manual fallback** and copy the exact prompt including case ID, output schema, and evidence.
@@ -36,5 +43,7 @@ The fixed HTTPS origin uses bearer authentication for `GET /api/models` and `POS
 ## Schema and controls
 
 The JSON object requires a case ID, an echo of the authoritative financial state, review status, thesis assessment, findings, recommended gate, human follow-up, and reconsideration conditions. Each finding specifies a topic, a kind, a materiality flag, a qualitative claim, and citations containing an approved ID and a verbatim supporting passage from the supplied summary. The validator enforces topic coverage, allowed values, exact field sets, a conclusion consistent with the findings, and restrictions on numeric claims and trade or authority language. Malformed JSON, duplicate keys, unsupported IDs, or mismatched passages are rejected. Evidence is passed as quoted data and obvious instruction attempts are quarantined. The app sends no tools and does not execute returned text.
+
+The prompt derives the eligible IDs for each topic from the submitted evidence. The bundled mapping is `operations` → `DE-OPS`, `financial_services` → `DE-FINANCE`, `management_assumptions` → `DE-OUTLOOK`, and `cycle` → `DE-CYCLE` or `DE-CYCLE-UPDATE`. Every finding requires at least one citation for its own topic. Cross-topic citations can supplement that citation. The prompt asks the model to check each finding before returning JSON, and the local validator enforces the requirement for both review routes.
 
 Rules for quantities, trade language, and injection patterns are conservative heuristics. A matching citation does not prove the claim is true or complete. Human confirmation must cover the argument as well as its sources. An analyst challenge blocks advancement. A fingerprint binds review to financial inputs, engine revision, date, evidence and schema. The UI records the exact prompt, raw model content, timestamp and origin, validation outcome, and any human input. The record is session-local until exported. Do not treat synthetic records as live evidence.
