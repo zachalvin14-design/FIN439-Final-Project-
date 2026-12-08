@@ -50,7 +50,7 @@ All eight grouped predictions were confirmed. The base valuation gap moved from 
 
 Invoke Purdue in ai risk reviewer dot py is the live entry. Prepare case binds the financial and evidence snapshot. Build prompt creates the exact prompt, and validate response checks JSON structure, matched citations, same-topic support and the financial-state echo. Python derives the qualitative status. It allows an initial completion and up to two corrections. If access fails, the documented manual route captures the exact prompt and pasted actual output and uses the same validation.
 
-Render AI review in ai review dashboard dot py displays the case, attempts and human source-check record. Evaluate committee gate holds a stale, invalid, or disputed review. Passing the schema and citation checks does not settle source interpretation. The archived review had material concerns, and the chronology dispute remains unresolved. The AI does not change financial inputs or weights.
+Render AI review in ai review dashboard dot py displays the case, attempts and human source-check record. Evaluate committee gate holds a stale, invalid, or disputed review. Passing the schema and citation checks does not settle source interpretation. The archived review had material concerns and remains blocked. I separately verified the chronology sources and signed the corrected interpretation. The AI does not change financial inputs or weights.
 
 ## 6:55–8:35 · Validation and Governance
 

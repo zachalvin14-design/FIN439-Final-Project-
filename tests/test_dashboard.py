@@ -293,6 +293,9 @@ def test_governance_evidence_status_and_links(dashboard):
     evidence = dashboard.dataframe[0].value.set_index("Activity")
     assert evidence.loc["Official assignment, rubric and student checklist", "Status"] == "Obtained and reconciled in Phase 7D"
     assert evidence.loc["Original instructor exception evidence", "Status"] == "Pending"
+    assert evidence.loc["AI chronology challenge", "Status"] == "Student source verification signed"
+    assert evidence.loc["AI chronology challenge", "Date"] == "2026-12-08"
+    assert evidence.loc["Independent sources and model", "Status"] == "Pending"
     assert evidence.loc["Automated validation", "Status"] == "Phase 7D · 141 local / 112 public passed"
     assert evidence.loc["Dashboard presentation", "Status"] == "Six views inspected via AI-assisted screenshots"
     assert evidence["Evidence"].str.startswith("https://github.com/").all()

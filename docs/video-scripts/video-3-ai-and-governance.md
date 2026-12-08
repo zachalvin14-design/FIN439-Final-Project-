@@ -44,13 +44,13 @@ Separate synthetic cases demonstrate that the financial handoff can change portf
 
 I recommend DEFER until the market price and valuation are current and independently verified. Require at least 15 percent base margin of safety and no more than 30 percent modeled downside loss. Recalculate the economic price ceiling under the updated valuation. Then require compatible verified one-year Deere expected return, annualized volatility and sleeve covariances. A qualifying portfolio must be feasible and actually select a positive Deere weight within the effective cap.
 
-I would also require a favorable, guarded qualitative review with a human source check. The archived August fiscal 2026 weakness and November fiscal 2027 growth forecasts compare different years. They can coexist, and the unresolved chronology challenge calls for my independent disposition. Any decision to trade would require separate explicit human approval.
+I would also require a favorable, guarded qualitative review with a human source check. The archived August fiscal 2026 weakness and November fiscal 2027 growth forecasts compare different years. I verified the original passages and signed the correction. The forecasts can coexist, and my disposition identifies recovery uncertainty. The archived gate remains blocked. Any decision to trade would require separate explicit human approval.
 
 ## 6:05–6:55 · Close with the two decisions
 
 > **Screen cue.** Return to the live Executive Command Center. Keep the two decision cards and your face visible for the close.
 
-For governance, I recommend REVISE. The system reproduced in a fresh environment, but the evidence is historical and the portfolio estimates are illustrative. Independent financial review, a human cold run, browser acceptance and challenge disposition are still open. I’m asking the academic committee to evaluate the proposed decisions and reversal conditions. This presentation does not confer live investment authorization.
+For governance, I recommend REVISE. The system reproduced in a fresh environment, but the evidence is historical and the portfolio estimates are illustrative. Independent financial review, a human cold run, and browser acceptance are still open. I’m asking the academic committee to evaluate the proposed decisions and reversal conditions. This presentation does not confer live investment authorization.
 
 The conclusion is to defer the direct position and keep Meridian in supervised educational use while those checks are completed. A better valuation can improve the investment case. A position still has to earn its place in the portfolio under verified evidence and an approved mandate.
 

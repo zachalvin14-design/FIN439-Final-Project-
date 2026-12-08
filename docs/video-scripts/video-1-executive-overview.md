@@ -34,7 +34,7 @@ A useful correction came from testing how we displayed the result. An infeasible
 
 Purdue GenAI Studio does qualitative work on questions such as whether management’s commentary supports a recovery thesis. Python still owns the financial calculations. I wanted the reviewer’s output to be traceable, so the app checks its structure, financial case identity, and citations. It can ask for a limited correction when validation fails. It keeps the attempt history so a reviewer can see what was rejected.
 
-A corrected archived output passed the automated checks and still contained a claim worth challenging. It treated weaker demand in the August fiscal 2026 outlook and later fiscal 2027 growth as a contradiction. Those statements use different comparison periods. The challenge was drafted with ChatGPT assistance and is preserved as unresolved. I still need to verify the sources independently and document my own disposition. Passing the validator addresses traceability and structure. It leaves judgment about the claim to the reviewer.
+A corrected archived output passed the automated checks and still contained a claim worth challenging. It treated weaker demand in the August fiscal 2026 outlook and later fiscal 2027 growth as a contradiction. Those statements use different comparison periods. ChatGPT and Codex assisted with the comparison and drafting. I verified the passages and signed my corrected interpretation on December 8, 2026. The archived gate remains blocked. Passing the validator addresses traceability and structure. It leaves judgment about the claim to the reviewer.
 
 ## 3:55–5:15 · Evidence and responsibility
 

@@ -44,7 +44,7 @@ Start with only the public repository URL and the revision to review. Record the
 
 ### Known limitations
 
-The corporate snapshot is historical and its sources and material assumptions still need independent review. The four sleeves use educational return and covariance assumptions. Compatible Deere risk inputs are unavailable, and policy reserve eligibility includes a Treasury note sleeve with duration exposure. A feasible illustrative portfolio does not authorize an investment. The archived AI chronology challenge remains unresolved.
+The corporate snapshot is historical and its sources and material assumptions still need independent review. The four sleeves use educational return and covariance assumptions. Compatible Deere risk inputs are unavailable, and policy reserve eligibility includes a Treasury note sleeve with duration exposure. A feasible illustrative portfolio does not authorize an investment. The student verified and signed the chronology correction on December 8, 2026. The archived advancement gate remains blocked. [Chronology worksheet](docs/ai-challenge-review-worksheet.md)
 
 ## Submission navigation
 

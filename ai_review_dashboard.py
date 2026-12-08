@@ -84,11 +84,14 @@ def render_ai_review(case):
             "- **17:38–17:39 UTC** · Rejected initial response and two corrections.\n"
             "- **17:49–17:50 UTC** · Quantitative-claim rejection followed by a validated correction. "
             "Python derived Material concerns.\n"
-            "- **Human challenge** · Chronology disputed. Independent student verification and resolution remain open. "
-            "The archived export has no separate challenge timestamp."
+            "- **Historical challenge** · The archive records blocked advancement and has no separate challenge timestamp.\n"
+            "- **Student follow-up** · Zachary Alvin verified the sources and signed the correction on December 8, 2026. "
+            "The archived gate remains blocked. Independent financial verification remains open."
         )
         st.markdown("[Archived Phase 4 review evidence](https://github.com/zachalvin14-design/"
-                    "FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md)")
+                    "FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md) · "
+                    "[Signed chronology worksheet](https://github.com/zachalvin14-design/"
+                    "FIN439-Final-Project-/blob/main/docs/ai-challenge-review-worksheet.md)")
     st.caption(f"Assessment date · {case.financial_snapshot['decision_date']}")
     st.caption(f"Evidence version · {case.evidence_version[:12]} · Case · {case.case_id[:12]}")
     financial_status = {

@@ -39,7 +39,7 @@ Use “percentage points” for changes between percentage metrics, “modeled g
 ## Evidence tabs to stage before recording
 
 - [Audited public application revision](https://github.com/zachalvin14-design/FIN439-Final-Project-/tree/e477f89d41d97722855918f07fab418c4267294d) · [Permanent prediction lock](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc) · [Permanent results commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622)
-- [Archived AI evidence](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md) · [Chronology worksheet](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/66f4bb450dd2edef6cae2efe3cd043bb6df35278/docs/ai-challenge-review-worksheet.md)
+- [Archived AI evidence](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md) · [Chronology worksheet](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/ai-challenge-review-worksheet.md)
 - [Clean-checkout validation](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/66f4bb450dd2edef6cae2efe3cd043bb6df35278/docs/clean-checkout-validation.md) · [Executive brief](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/executive-decision-brief.md)
 
 ## After recording

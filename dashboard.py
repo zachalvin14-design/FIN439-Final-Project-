@@ -20,7 +20,7 @@ RESULTS_SHA = "dc6ae4616ea48546716fbdf4d938e4d8069b3622"
 PREDICTION_URL = f"{REPOSITORY}/commit/{PREDICTION_SHA}"
 RESULTS_URL = f"{REPOSITORY}/commit/{RESULTS_SHA}"
 ANALYSIS_URL = f"{REPOSITORY}/blob/{RESULTS_SHA}/docs/experiments/reference-price-results/ANALYSIS.md"
-AI_EVIDENCE_URL = f"{REPOSITORY}/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md"
+CHRONOLOGY_WORKSHEET_URL = f"{REPOSITORY}/blob/main/docs/ai-challenge-review-worksheet.md"
 REFERENCE_WEIGHTS = np.array([0.10, 0.10, 0.30, 0.50, 0.0])
 REFERENCE_WEIGHTS.setflags(write=False)
 
@@ -407,8 +407,8 @@ def validation_page(corporate, assessment, policy):
          f"{REPOSITORY}/blob/main/docs/student-dashboard-acceptance.md"),
         ("Formal experiment", "Completed and published", "Student and development", "2026-12-08",
          "Retain the locked record", ANALYSIS_URL),
-        ("AI chronology challenge", "Unresolved", "Student", "—",
-         "Verify the source passages and record disposition", AI_EVIDENCE_URL),
+        ("AI chronology challenge", "Student source verification signed", "Student", "2026-12-08",
+         "Archived advancement remains blocked; independent financial review is separate", CHRONOLOGY_WORKSHEET_URL),
         ("Independent sources and model", "Pending", "Independent reviewer", "—",
          "Tie out filings and price; review assumptions and benchmark optimization",
          f"{REPOSITORY}/blob/{RESULTS_SHA}/docs/financial-assumptions.md"),
