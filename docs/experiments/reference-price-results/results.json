@@ -1,0 +1,175 @@
+{
+  "experiment": "Meridian historical reference-price sensitivity",
+  "started_at_utc": "2026-12-08T19:32:22.121464+00:00",
+  "code_revision": "aa1d8d3a890403522d68c405855706cc14be82dc",
+  "infrastructure_revision": "424be7e03e433eecc4a6706b091506914ad87d21",
+  "model_base_revision": "65a84f50e862f82bd8c99e4ec9498073901d94ec",
+  "prediction_commit_sha": "aa1d8d3a890403522d68c405855706cc14be82dc",
+  "verified_github_ref": "refs/heads/main",
+  "decision_date": "2026-09-01",
+  "ai_enabled": false,
+  "historical_input_revision": "29df8acf4f6ae7a31c5d4e6514cb5a1b69c64870e830ec9a20372ede50baa070:46667f0719b28e9bad87c4ef933b8707ac491ffad2f81a0a82c40e8c177a3cad:376eff7253eff468d68fecf0a56f50cb6963e692929201898eb9b4b43c678664",
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1"
+  },
+  "policy": {
+    "margin_of_safety": 0.15,
+    "downside_limit": 0.3,
+    "deere_cap": 0.05,
+    "reserve": 0.03,
+    "target": 0.065,
+    "max_age_days": 7
+  },
+  "deere_risk_data_available": false,
+  "portfolio_sleeve_order": [
+    "Treasury Bills",
+    "Treasury 10-Year Note",
+    "Investment Grade Bonds",
+    "Global Equity"
+  ],
+  "sleeve_returns": [
+    0.025,
+    0.04,
+    0.055,
+    0.095
+  ],
+  "sleeve_covariance": [
+    [
+      0.0001,
+      9.750000000000002e-06,
+      2.3375000000000006e-05,
+      6.299999999999999e-05
+    ],
+    [
+      9.750000000000002e-06,
+      0.0042250000000000005,
+      0.0009116250000000001,
+      0.002457
+    ],
+    [
+      2.3375000000000006e-05,
+      0.0009116250000000001,
+      0.007225000000000001,
+      0.005890500000000001
+    ],
+    [
+      6.299999999999999e-05,
+      0.002457,
+      0.005890500000000001,
+      0.0324
+    ]
+  ],
+  "baseline": {
+    "reference_price_type": "Archived historical reference close",
+    "reference_price_usd_per_share": 676.08,
+    "valuation_date": "2026-09-01",
+    "reference_price_date": "2026-09-01",
+    "source_verified": false,
+    "model_validated": true,
+    "wacc": 0.09670500000000001,
+    "intrinsic_value_usd_per_share": {
+      "downside": 198.9641326675958,
+      "base": 283.93359327431307,
+      "upside": 345.5058703858095
+    },
+    "scenario_valuation_gap": {
+      "downside": -0.7057091872742933,
+      "base": -0.5800295922460167,
+      "upside": -0.4889571198884607
+    },
+    "margin_of_safety": -1.3811201492696488,
+    "modeled_downside_loss": 0.7057091872742933,
+    "policy_price_ceiling_usd_per_share": 241.3435542831661,
+    "financial_eligibility": "Evidence required",
+    "financial_eligibility_reasons": [
+      "Verify price and valuation sources and independently validate material model assumptions.",
+      "Base margin of safety is below policy.",
+      "Modeled downside loss exceeds policy."
+    ],
+    "maximum_permitted_deere_weight": 0,
+    "actual_optimized_deere_weight": 0.0,
+    "portfolio_weights": {
+      "Treasury Bills": 3.1362824799209246e-17,
+      "Treasury 10-Year Note": 0.2218456388527894,
+      "Investment Grade Bonds": 0.44496224657741434,
+      "Global Equity": 0.3331921145697962,
+      "John Deere (direct)": 0.0
+    },
+    "expected_annual_return": 0.065,
+    "annual_volatility": 0.08674795472939131,
+    "treasury_reserve": 0.22184563885278943,
+    "portfolio_status": "Verified",
+    "solver_succeeded": true,
+    "solver_details": "",
+    "mandate_status": "PASS",
+    "mandate_failures": [],
+    "investment_action": "Defer the investment decision",
+    "system_governance_recommendation": "REVISE",
+    "decision_reasons": [
+      "Verify price and valuation sources and independently validate material model assumptions.",
+      "Base margin of safety is below policy.",
+      "Modeled downside loss exceeds policy.",
+      "Compatible, verified one-year Deere expected return, volatility and sleeve covariances are required.",
+      "System approval requires independent data and model review, guarded AI validation and committee authorization."
+    ],
+    "qualitative_review_status": "AI off; no qualitative clearance carried into this run."
+  },
+  "hypothetical": {
+    "reference_price_type": "Hypothetical sensitivity input",
+    "reference_price_usd_per_share": 540.86,
+    "valuation_date": "2026-09-01",
+    "reference_price_date": "2026-09-01",
+    "source_verified": false,
+    "model_validated": true,
+    "wacc": 0.09670500000000001,
+    "intrinsic_value_usd_per_share": {
+      "downside": 198.9641326675958,
+      "base": 283.93359327431307,
+      "upside": 345.5058703858095
+    },
+    "scenario_valuation_gap": {
+      "downside": -0.6321337635107129,
+      "base": -0.47503310787576625,
+      "upside": -0.3611916755060284
+    },
+    "margin_of_safety": -0.9048820316145754,
+    "modeled_downside_loss": 0.6321337635107129,
+    "policy_price_ceiling_usd_per_share": 241.3435542831661,
+    "financial_eligibility": "Evidence required",
+    "financial_eligibility_reasons": [
+      "Verify price and valuation sources and independently validate material model assumptions.",
+      "Base margin of safety is below policy.",
+      "Modeled downside loss exceeds policy."
+    ],
+    "maximum_permitted_deere_weight": 0,
+    "actual_optimized_deere_weight": 0.0,
+    "portfolio_weights": {
+      "Treasury Bills": 3.1362824799209246e-17,
+      "Treasury 10-Year Note": 0.2218456388527894,
+      "Investment Grade Bonds": 0.44496224657741434,
+      "Global Equity": 0.3331921145697962,
+      "John Deere (direct)": 0.0
+    },
+    "expected_annual_return": 0.065,
+    "annual_volatility": 0.08674795472939131,
+    "treasury_reserve": 0.22184563885278943,
+    "portfolio_status": "Verified",
+    "solver_succeeded": true,
+    "solver_details": "",
+    "mandate_status": "PASS",
+    "mandate_failures": [],
+    "investment_action": "Defer the investment decision",
+    "system_governance_recommendation": "REVISE",
+    "decision_reasons": [
+      "Verify price and valuation sources and independently validate material model assumptions.",
+      "Base margin of safety is below policy.",
+      "Modeled downside loss exceeds policy.",
+      "Compatible, verified one-year Deere expected return, volatility and sleeve covariances are required.",
+      "System approval requires independent data and model review, guarded AI validation and committee authorization."
+    ],
+    "qualitative_review_status": "AI off; no qualitative clearance carried into this run."
+  }
+}
