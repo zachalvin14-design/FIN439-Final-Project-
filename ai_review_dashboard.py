@@ -5,7 +5,8 @@ from dataclasses import asdict
 import streamlit as st
 
 from ai_risk_reviewer import (
-    DEFAULT_MODEL, MODEL_FORMATS, build_prompt, evaluate_committee_gate, invoke_purdue,
+    DEFAULT_MODEL, MAX_COMPLETION_ATTEMPTS, MODEL_FORMATS, REQUEST_TIMEOUT_SECONDS,
+    build_prompt, evaluate_committee_gate, invoke_purdue,
     stable_json, validate_response,
 )
 
@@ -29,9 +30,27 @@ def investment_action(assessment, committee_review):
 
 
 def _store_review(case, review):
+    previous = st.session_state.get("qualitative_review")
+    if previous:
+        history = st.session_state.setdefault("qualitative_review_history", [])
+        history.append(_audit_record(previous, current_review_gate(case)))
     st.session_state["qualitative_review"] = {
-        "review": review, "prompt": build_prompt(case), "submitted_case": asdict(case),
+        "review": review, "prompt": review.attempts[0].prompt if review.attempts else build_prompt(case),
+        "submitted_case": asdict(case),
         "human_note": "", "human_disputed": False,
+    }
+
+
+def _audit_record(record, gate):
+    final_review = asdict(record["review"])
+    attempts = final_review.pop("attempts")
+    for attempt in attempts:
+        attempt["review"].pop("attempts")
+    return {
+        "submitted_case": record["submitted_case"], "exact_prompt": record["prompt"],
+        "original_review": attempts[0]["review"] if attempts else final_review,
+        "final_review": final_review, "attempts": attempts, "human_note": record["human_note"],
+        "human_disputed": record["human_disputed"], "current_gate": asdict(gate),
     }
 
 
@@ -44,6 +63,10 @@ def render_ai_review(case):
         st.caption(f"Purdue configuration present · {configured_model} · account access checked when requested")
     else:
         st.info("Purdue API access is not configured for this session. The manual review workflow is available.")
+    st.caption(
+        f"Purdue runs one model-access check and up to {MAX_COMPLETION_ATTEMPTS} completion requests "
+        f"(one initial request and up to two corrections). Network timeout: {REQUEST_TIMEOUT_SECONDS} seconds per request."
+    )
     st.caption(f"Evidence version · {case.evidence_version[:12]} · Case · {case.case_id[:12]}")
     st.write(
         "The reviewer interprets operating and financing risks, tests the recovery thesis against company disclosures, "
@@ -59,7 +82,7 @@ def render_ai_review(case):
         st.json(case.financial_snapshot, expanded=False)
 
     if st.button("Run Purdue qualitative review", disabled=not configured or bool(case.issues), type="primary"):
-        with st.spinner("Checking Purdue model access and reviewing evidence…"):
+        with st.spinner("Checking Purdue model access, reviewing evidence, and correcting invalid output if needed…"):
             _store_review(case, invoke_purdue(case))
 
     with st.expander("Manual fallback"):
@@ -85,6 +108,8 @@ def render_ai_review(case):
         st.subheader("Review results")
         st.caption(f"{review.source} · {review.model} · received {review.timestamp}")
         st.write(f"Automated validation status: {review.status.replace('_', ' ')}")
+        if review.source == "Purdue GenAI Studio API":
+            st.write(f"Purdue completion attempts: {len(review.attempts)} of {MAX_COMPLETION_ATTEMPTS}")
         for issue in review.issues:
             st.warning(issue)
         if review.output:
@@ -100,7 +125,16 @@ def render_ai_review(case):
             st.text(output["human_follow_up"])
             st.write("**Conditions for reconsideration**")
             st.text(output["reconsideration_conditions"])
-        if review.raw:
+        if review.attempts:
+            with st.expander("Purdue attempt history"):
+                for index, attempt in enumerate(review.attempts, start=1):
+                    result = attempt.review
+                    st.text(f"Attempt {index} · {result.model} · {result.timestamp} · {result.status}")
+                    for issue in result.issues:
+                        st.text(issue)
+                    if result.raw:
+                        st.code(result.raw, language="json")
+        elif review.raw:
             with st.expander("Original AI response"):
                 st.code(review.raw, language="json")
         if review.case_id == case.case_id and review.raw:
@@ -120,11 +154,11 @@ def render_ai_review(case):
                 st.caption("Recorded analyst challenge" if record["human_disputed"] else "Recorded human evidence check")
                 st.text(record["human_note"])
         result = current_review_gate(case)
+        audit = _audit_record(record, result)
+        audit["prior_reviews"] = st.session_state.get("qualitative_review_history", [])
         st.download_button(
             "Download review audit record",
-            stable_json({"submitted_case": record["submitted_case"], "exact_prompt": record["prompt"],
-                         "original_review": asdict(review), "human_note": record["human_note"],
-                         "human_disputed": record["human_disputed"], "current_gate": asdict(result)}),
+            stable_json(audit),
             "meridian-ai-review.json", "application/json", on_click="ignore",
         )
     else:

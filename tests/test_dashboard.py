@@ -118,10 +118,17 @@ def test_missing_corporate_source_defers(monkeypatch):
     assert not app.dataframe
 
 
-def test_manual_review_and_attestation_in_dashboard(monkeypatch):
+@pytest.mark.parametrize("route", ["manual", "purdue"])
+def test_review_and_attestation_in_dashboard(monkeypatch, route):
     import ai_risk_reviewer
+    import streamlit
 
     monkeypatch.delenv("GENAI_API_KEY", raising=False)
+    if route == "purdue":
+        monkeypatch.setenv("GENAI_API_KEY", "synthetic-apptest-key")
+        monkeypatch.setenv("GENAI_MODEL", ai_risk_reviewer.DEFAULT_MODEL)
+    downloads = []
+    monkeypatch.setattr(streamlit, "download_button", lambda label, data, *args, **kwargs: downloads.append(data))
     prepare = ai_risk_reviewer.prepare_case
 
     def synthetic_case(corporate, assessment, policy, decision_date, **options):
@@ -136,7 +143,8 @@ def test_manual_review_and_attestation_in_dashboard(monkeypatch):
     monkeypatch.setattr(ai_risk_reviewer, "prepare_case", synthetic_case)
     app = AppTest.from_file("app.py", default_timeout=15).run()
     select(app, SECTIONS[4])
-    assert next(item for item in app.button if item.label == "Run Purdue qualitative review").disabled
+    run_purdue = next(item for item in app.button if item.label == "Run Purdue qualitative review")
+    assert run_purdue.disabled == (route == "manual")
     prompt = next(item.value for item in app.code if "untrusted_evidence" in item.value)
     packet = json.loads(prompt.splitlines()[-1])
     by_topic = {row["topic"]: row for row in packet["untrusted_evidence"]}
@@ -153,9 +161,34 @@ def test_manual_review_and_attestation_in_dashboard(monkeypatch):
         "reconsideration_conditions": "Review operating conditions if the recovery weakens.",
     }
     assert len(by_topic) == len(ai_risk_reviewer.TOPICS)
+    if route == "purdue":
+        invalid = json.loads(json.dumps(sample))
+        invalid["findings"][0]["citations"] = []
+        replies = iter([json.dumps(invalid), json.dumps(sample)])
+
+        def request(path, key, data=None):
+            if path == "/api/models":
+                return {"data": [{"id": ai_risk_reviewer.DEFAULT_MODEL}]}
+            return {"choices": [{"message": {"content": next(replies)}}]}
+
+        monkeypatch.setattr(ai_risk_reviewer, "_request", request)
+        run_purdue.click().run()
+        assert any("Purdue completion attempts: 2 of 3" in item.value for item in app.markdown)
+        audit = json.loads(downloads[-1])
+        assert len(audit["attempts"]) == 2
+        assert audit["original_review"]["raw"] == json.dumps(invalid)
+        assert audit["final_review"]["raw"] == json.dumps(sample)
+        assert audit["attempts"][0]["review"] == audit["original_review"]
+        assert audit["attempts"][1]["review"] == audit["final_review"]
+        assert audit["attempts"][0]["prompt"] == audit["exact_prompt"]
+        assert audit["attempts"][0]["review"]["issues"][0] in audit["attempts"][1]["prompt"]
+        assert audit["human_note"] == ""
+        assert not audit["current_gate"]["can_advance"]
     next(item for item in app.text_input if item.label == "Service and model used").set_value("Synthetic AppTest fixture")
     next(item for item in app.text_area if item.label == "Actual AI response JSON").set_value(json.dumps(sample))
     next(item for item in app.button if item.label == "Validate pasted AI response").click().run()
+    if route == "purdue":
+        assert json.loads(downloads[-1])["prior_reviews"][0]["attempts"] == audit["attempts"]
     assert not app.exception
     assert any("Human evidence check pending" in item.value for item in app.markdown)
     next(item for item in app.radio if item.label == "Human source review").set_value("Claims supported")

@@ -42,4 +42,19 @@ The shared API and manual prompt now derives the topic-to-evidence mapping from 
 
 The refinement passed all 103 local tests and all seven original Deere regression cases. Dependency checks passed. A 45-file standalone export passed 74 tests and ran the Deere CLI successfully with the existing pinned environment. The dashboard baseline assertions reconfirmed the three scenario values, the zero direct Deere cap and weight, the passing portfolio mandate, the defer decision, and the REVISE governance recommendation.
 
+## Second December 8 live response and bounded correction
+
+A second genuine Purdue `gpt-oss:120b` completion arrived at 17:27 UTC. Its first six findings each had a same-topic citation. The seventh finding, `cycle` · `missing_evidence`, had an empty `citations` array. Local replay reproduced **“response.findings[6].citations: expected a nonempty bounded list.”** The export records a blocked committee gate. Both original exports were checked for credentials, sensitive information and restricted course material, and their bytes were preserved. [Second live audit](../evidence/ai_reviews/live_review_rejected_attempt_2.json)
+
+The empty array motivated explicit prompt and schema requirements for every citation array and a bounded correction loop. Each API run allows one initial completion and up to two corrections after local validation failure. Corrections receive only application-generated diagnostics and the original evidence and requirements. Each result goes through the strict local validator. The run stops on the first valid result or service failure, and the committee gate remains blocked after exhausted corrections. The dashboard and download retain rejected completions and their diagnostics. The automated correction tests use mocked transport.
+
+Two observations from inspecting the second response warrant independent student verification.
+
+- The reconsideration conditions suggest that narrowing financing spreads could support reassessing recovery, although the supplied finance evidence identifies narrower spreads as contributing to weaker financing earnings.
+- A risk finding asserts that reduced equipment shipments directly shrink the financing portfolio. The cited operating and finance summaries describe co-occurring conditions and do not establish that causal relationship.
+
+These are implementation-review observations. The student-authored source check and challenge fields remain pending.
+
+The reliability refinement passed 109 local tests, including dashboard checks for attempt history, manual fallback and human verification. The 46-file standalone export passed 80 tests and reproduced the Deere CLI valuation with the existing pinned environment. All seven original Deere regression cases and dependency checks passed. The historical DCF, illustrative portfolio results, financial block, investment deferral and REVISE governance recommendation were reconfirmed.
+
 Phase 4 remains open pending a repeat Purdue API response that passes automated validation and a genuine student-authored source verification and challenge record. Follow the [live repeat procedure](ai-component.md#repeat-the-purdue-review) and record your independent work in the [challenge template](validation-and-ai-use.md).

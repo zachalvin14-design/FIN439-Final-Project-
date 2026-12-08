@@ -4,9 +4,9 @@ OpenAI ChatGPT and Codex assisted with implementation, debugging, tests, and doc
 
 ## Current evidence
 
-Phase 4 implements the Purdue route and manual fallback. Automated tests use synthetic responses and mocked transport. On December 8, 2026, Purdue GenAI Studio returned a genuine `gpt-oss:120b` response that the local validator rejected because two findings lacked citations for their own topics. The original export records a blocked gate and contains no human source review. A repeat live response that passes automated validation and the student-authored source verification and challenge remain pending. [Original audit and rejection details](phase-4-validation.md#december-8-live-api-validation-and-prompt-refinement)
+Phase 4 implements the Purdue route and manual fallback. Automated tests use synthetic responses and mocked transport. On December 8, 2026, Purdue GenAI Studio returned two genuine `gpt-oss:120b` responses. The first had two topic mismatches, and the second had an empty citation array on a missing-evidence finding. Both exports record blocked gates and no human source review. A repeat live response that passes automated validation and the student-authored source verification and challenge remain pending. [Live audits and rejection details](phase-4-validation.md#december-8-live-api-validation-and-prompt-refinement)
 
-When you run a genuine review, download the audit JSON from the AI Committee Review page. That record includes the exact prompt, raw response, route, model label, timestamps, validation outcome, snapshot, and a place to capture human notes. Keep raw evidence in a permission-appropriate location such as the ignored `artifacts/` directory. Submit the record without secrets or private account details.
+When you run a genuine review, download the audit JSON from the AI Committee Review page. That record includes the exact prompts, raw responses, route, model label, timestamps, validation outcomes, snapshot, and a place to capture human notes. Review the complete attempt history when identifying claims to challenge. Keep raw evidence in a permission-appropriate location such as the ignored `artifacts/` directory. Submit the record without secrets or private account details.
 
 ## Student-authored challenge template
 
