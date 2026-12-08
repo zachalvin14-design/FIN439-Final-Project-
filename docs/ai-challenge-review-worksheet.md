@@ -24,13 +24,16 @@ The source-supported alternative is **uncertainty about the timing, magnitude an
 
 | Field | Student entry |
 |---|---|
-| Reviewer name and review date | |
+| Student name | |
+| Student verification date | |
 | Original passages, reporting periods, geography and units checked | |
 | Does the August passage describe an outlook, a realized result, or both? Identify the exact quoted text. | |
 | Does November compare the same period and base? What supports your reading? | |
 | Are the source statements contradictory? Record reasoning, materiality and remaining uncertainty. | |
 | Proposed corrected finding or follow-up evidence request | |
-| Disposition and rationale | |
+| Student disposition | |
+| Student rationale | |
+| Student signature or confirmation | |
 | Impact on qualitative review, advancement and the separate investment action | |
 | Location of any follow-up audit export and student acceptance | |
 
