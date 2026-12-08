@@ -10,7 +10,7 @@ The academic submission requires the analyst's two-part recommendation. No live 
 |---|---|---|---|
 | 1 · Confirm exception and edition boundary | Student and instructor | Original authorization or written confirmation and official rubric treatment of the AI-assisted lock. Verify the preserved edition boundary and company-switch context where relevant. Preserve all original records. | |
 | 2 · Cold check from README | Independent classmate or external reviewer | Dated [cold-run record](independent-cold-run-guide.md) with revision, first failure or success, resolution and figures. The AI-assisted run is already documented. | |
-| 3 · Resolve the student AI chronology challenge | Student | Original passages, student reasoning, disposition, date and personal confirmation. [Worksheet](ai-challenge-review-worksheet.md) | |
+| 3 · Complete personal chronology verification | Student | Student-approved interpretation and disposition are recorded. Personally check the original passages and record confirmation, verification date, and signature. [Worksheet](ai-challenge-review-worksheet.md) | |
 | 4 · Recommended financial review | Independent reviewer | Source tie-outs, assumption and optimizer findings, and material exceptions. [Checklist](independent-financial-review-checklist.md) | |
 | 5 · Recommended manual browser acceptance | Student | Desktop and narrow-screen observations for all six views and logged-out evidence access. [Browser checklist](student-dashboard-acceptance.md) | |
 | 6 · Confirm ownership and recommendation | Student | Personally accept or revise the [decision memo](decision-memo.md), rationale, disclosure wording, and final education-use recommendation. | |
