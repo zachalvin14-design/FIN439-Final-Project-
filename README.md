@@ -1,6 +1,6 @@
 OpenAI ChatGPT and Codex assisted with project planning, code reuse, development, research, testing, prediction preparation, validation and documentation. Purdue GenAI Studio supplied the guarded qualitative review. ChatGPT assisted in drafting the archived challenge.
 
-The analysis and final decisions are the student's responsibility. This project is for education and is not investment advice. Personal acceptance of the final recommendation remains pending.
+The analysis and final decisions are the student's responsibility. This project is for education and is not investment advice. Zachary Alvin accepted the educational financial assumptions and DEFER / REVISE recommendations. Independent financial verification remains open. [Student acceptance](docs/student-financial-assumption-acceptance.md)
 
 # Meridian Integrated Financial Intelligence
 

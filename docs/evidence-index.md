@@ -41,8 +41,8 @@ Permanent links pin the audited public file version. The commit column identifie
 | [Policy and assumptions](financial-assumptions.md) · `docs/financial-assumptions.md` | Portfolio and valuation assumptions | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/financial-assumptions.md) | Policy documentation | Published | Illustrative and historical inputs |
 | [Source registry](../corporate/sources.json) · `corporate/sources.json` | Source dates and filing references | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/corporate/sources.json) | Source inventory | Published | Human source verification pending |
 | [Field-level source map](../corporate/source_map.csv) · `corporate/source_map.csv` | Historical data traceability | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/corporate/source_map.csv) | Input provenance | Published | Read with reconciliation exceptions |
-| [Financial source verification](financial-source-verification.md) · `docs/financial-source-verification.md` | Source tie-outs and forecast discrepancies | [e477f89](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e477f89d41d97722855918f07fab418c4267294d/docs/financial-source-verification.md) | AI-assisted reconciliation | Published | Independent source sign-off pending |
-| [Model assumption review](model-assumption-review.md) · `docs/model-assumption-review.md` | WACC, DCF, bridge and portfolio assumptions | [e477f89](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e477f89d41d97722855918f07fab418c4267294d/docs/model-assumption-review.md) | AI-assisted model review | Published | Amortization scope and broader model review pending |
+| [Financial source verification](financial-source-verification.md) · `docs/financial-source-verification.md` | Source tie-outs and forecast discrepancies | [e477f89](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e477f89d41d97722855918f07fab418c4267294d/docs/financial-source-verification.md) | AI-assisted reconciliation | Educational use accepted | Uncompleted personal source checks and independent sign-off pending |
+| [Model assumption review](model-assumption-review.md) · `docs/model-assumption-review.md` | WACC, DCF, bridge and portfolio assumptions | [e477f89](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e477f89d41d97722855918f07fab418c4267294d/docs/model-assumption-review.md) | AI-assisted model review | Educational assumptions accepted | Amortization scope and independent model review pending |
 
 ## 6. Guarded AI committee review
 
@@ -110,13 +110,14 @@ Permanent links pin the audited public file version. The commit column identifie
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
-| [Canonical decision memo](decision-memo.md) · `docs/decision-memo.md` | Proposed DEFER / REVISE, reasoning and reversal conditions | Pending publication | AI-assisted draft | Prepared | Personal acceptance pending. Live authorization is separate. |
+| [Canonical decision memo](decision-memo.md) · `docs/decision-memo.md` | Proposed DEFER / REVISE, reasoning and reversal conditions | Pending publication | AI-assisted draft | Prepared | Financial conclusions accepted by the student. Live authorization remains open. |
+| [Student financial acceptance](student-financial-assumption-acceptance.md) · `docs/student-financial-assumption-acceptance.md` | Educational assumptions, preserved experiment, and DEFER / REVISE rationale | Pending publication | Student-approved assessment with disclosed AI assistance | Acceptance documented | Uncompleted source checks and independent review remain open |
 
 ## 14. Executive decision brief
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
-| [Executive brief](executive-decision-brief.md) · `docs/executive-decision-brief.md` | Concise committee decision summary | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/executive-decision-brief.md) | AI-assisted draft | Published draft | Student acceptance pending |
+| [Executive brief](executive-decision-brief.md) · `docs/executive-decision-brief.md` | Concise committee decision summary | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/executive-decision-brief.md) | AI-assisted brief | Financial conclusions accepted by the student | Verify the updated version after publication |
 
 ## 15. AI-use and student-responsibility disclosures
 

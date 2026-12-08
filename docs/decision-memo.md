@@ -1,13 +1,13 @@
 OpenAI ChatGPT and Codex assisted with development, research, prediction preparation, validation, documentation, and drafting. Purdue GenAI Studio (`gpt-oss:120b`) supplied the separately archived qualitative review.
 
-**Student opening statement for personal confirmation:** “The analysis and decision are mine. This project is for education and is not investment advice.” **AI-assisted draft awaiting student acceptance.**
+Zachary Alvin reviewed and accepted the AI-assisted financial assessment and DEFER / REVISE decisions and retains responsibility for the final academic decision. This project is for education and is not investment advice. [Student acceptance and rationale](student-financial-assumption-acceptance.md)
 
 # Meridian Integrated Financial Intelligence
 ## FIN 439 committee decision memorandum
 
 **Prepared for** Investment and Model Governance Committee · **Student** Zachary Alvin
 
-## Decision requested
+## Student-approved academic recommendation
 
 **Investment — DEFER a direct Deere position.** Keep direct exposure at zero under the modeled one-year mandate. Both historical valuation thresholds fail, source verification remains open, and compatible one-year Deere risk evidence is unavailable.
 
@@ -41,7 +41,4 @@ The archive is stale for current assessment. AI-assisted source tie-outs do not 
 - **Investment:** Refresh and independently verify price and valuation date evidence. Meet the **15% minimum** base margin of safety and **30% maximum** modeled downside loss. Recalculate the price ceiling from updated intrinsic values. The historical $241.34 ceiling addresses economics only. Obtain compatible verified one-year Deere return, volatility and sleeve covariances. Require a feasible portfolio that selects a positive weight within the effective cap, a current guarded qualitative review, human source verification, and explicit authorization before live funding.
 - **Governance:** Reconsider REVISE when independent reviewers have documented source, model and optimizer findings, material exceptions have a disposition, and a cold run and browser review demonstrate usability. Use the signed student chronology disposition and review the authorization and monitoring workflow before approving any real-world scope. The academic submission calls for the analyst recommendation. No live board or scheduled defense is required.
 
-| Student review field | Entry |
-|---|---|
-| Decision, rationale and revisions | |
-| Review date and student confirmation | |
+The student accepted the methodology, assumptions, and preserved experiment for the educational case. Uncompleted personal source checks, independent model validation, and authorization for real-world use remain open. [Acceptance record](student-financial-assumption-acceptance.md)

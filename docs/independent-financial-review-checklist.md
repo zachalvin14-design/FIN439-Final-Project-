@@ -2,6 +2,8 @@
 
 **Scope** Deere historical valuation and Meridian one-year portfolio. Use the original source references and reproduce the material calculations independently. Record source page or table, scope, date, arithmetic, and consequences of differences. A successful software run establishes reproducibility. Financial judgment and authorization require separate review.
 
+The student accepted the educational assumptions and recommendations. This checklist is for a separate reviewer to check original sources, model assumptions, and calculations. Findings and sign-off fields remain blank. [Student acceptance](student-financial-assumption-acceptance.md)
+
 [Phase 6C source reconciliation](financial-source-verification.md) · [Phase 6C model assumption review](model-assumption-review.md) · [Published price sensitivity](experiments/reference-price-results/ANALYSIS.md)
 
 | Review item | Check | Reviewer findings |

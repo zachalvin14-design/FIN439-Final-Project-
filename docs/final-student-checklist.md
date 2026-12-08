@@ -11,9 +11,9 @@ The academic submission requires the analyst's two-part recommendation. No live 
 | 1 · Confirm exception and edition boundary | Student and instructor | Original authorization or written confirmation and official rubric treatment of the AI-assisted lock. Verify the preserved edition boundary and company-switch context where relevant. Preserve all original records. | |
 | 2 · Cold check from README | Independent classmate or external reviewer | Dated [cold-run record](independent-cold-run-guide.md) with revision, first failure or success, resolution and figures. The AI-assisted run is already documented. | |
 | 3 · Personal chronology verification | Student | Signed source comparison and disposition. [Worksheet](ai-challenge-review-worksheet.md) | Completed December 8, 2026 |
-| 4 · Recommended financial review | Independent reviewer | Source tie-outs, assumption and optimizer findings, and material exceptions. [Checklist](independent-financial-review-checklist.md) | |
+| 4 · Financial source checks and independent review | Student and independent reviewer | Complete any remaining personal source checks separately from third-party source tie-outs, assumption and optimizer findings, and material exceptions. [Checklist](independent-financial-review-checklist.md) | |
 | 5 · Recommended manual browser acceptance | Student | Desktop and narrow-screen observations for all six views and logged-out evidence access. [Browser checklist](student-dashboard-acceptance.md) | |
-| 6 · Confirm ownership and recommendation | Student | Personally accept or revise the [decision memo](decision-memo.md), rationale, disclosure wording, and final education-use recommendation. | |
+| 6 · Financial assumptions and academic recommendation | Student | [Student financial acceptance](student-financial-assumption-acceptance.md) documents DEFER / REVISE with disclosed AI assistance. Review final [memo](decision-memo.md) and submission wording before filing. | Financial assessment and recommendations accepted |
 
 ## Official submission steps
 

@@ -1,6 +1,6 @@
 # Deere valuation and portfolio assumption review
 
-**Scope** September 1, 2026 historical valuation and the linked one-year educational portfolio. Codex assisted with source reconciliation and mathematical checks. Independent model approval, student acceptance of the financial judgment, and committee decision-use authorization are open. The approved code, financial inputs, and locked experiment were preserved.
+**Scope** September 1, 2026 historical valuation and the linked one-year educational portfolio. Codex assisted with source reconciliation and mathematical checks. The student accepted the existing methodology, assumptions, and DEFER / REVISE rationale for educational use. Independent financial source and model review and real-world authorization remain open. [Student acceptance](student-financial-assumption-acceptance.md) The approved code, financial inputs, and locked experiment were preserved.
 
 ## WACC
 

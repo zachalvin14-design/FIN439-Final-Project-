@@ -29,4 +29,4 @@ Local materials inspected include `Project_1_Edition_A.md`, the Deere v4 working
 
 ## Student confirmation needed
 
-Confirm which genuine dated materials you retain for the edition comparison and whether your earlier company transition requires context from the instructor. Preserve the source artifacts and record any authentic clarification without retrospective reconstruction. The archived prediction exception is a separate matter. The signed chronology disposition is on record. Student acceptance of the committee memorandum remains open.
+Confirm which genuine dated materials you retain for the edition comparison and whether your earlier company transition requires context from the instructor. Preserve the source artifacts and record any authentic clarification without retrospective reconstruction. The archived prediction exception is a separate matter. The signed chronology disposition is on record. Student acceptance of the educational financial assessment and recommendations is recorded. [Student acceptance](student-financial-assumption-acceptance.md)

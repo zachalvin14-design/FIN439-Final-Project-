@@ -4,7 +4,7 @@
 
 **For the Investment and Model Governance Committee**
 
-**AI-use disclosure.** AI assisted with development, source research, prediction preparation, validation, and drafting. This brief is an AI-assisted draft pending review and acceptance by Zachary Alvin. Final analysis and decisions are the student's responsibility. The formal experiment was deterministic with AI review disabled. Independent human verification and committee authorization remain open. For education only. This is not investment advice.
+**AI-use disclosure.** AI assisted with development, source research, prediction preparation, validation, and drafting. Zachary Alvin accepted the AI-assisted financial conclusions for educational use and retains responsibility for the final academic decision. The formal experiment was deterministic with AI review disabled. Independent human verification and committee authorization remain open. For education only. This is not investment advice. [Student acceptance](student-financial-assumption-acceptance.md)
 
 ## Decision requested
 

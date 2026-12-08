@@ -8,7 +8,7 @@ The descriptors below are the official decision-ready criteria supplied for the 
 
 - **User, action, horizon, constraints, and ask.** The memo identifies the Investment and Model Governance Committee, a one-year direct Deere decision, the historical multi-year DCF, and the long-only, fully invested portfolio with return, reserve and candidate constraints. It requests DEFER and separately REVISE, with reversal conditions. The executive view exposes the computed action and governance status. [Decision memo](decision-memo.md) · [Application](../app.py) · [Policy](../integration.py)
 - **Edition boundary and decision evidence.** The preserved Costco plan is earlier work at a different scope. The Deere and portfolio reuse and AI-assisted capstone development are disclosed. The historical case constrains modeled exposure to zero; the synthetic case changes feasibility. No implemented trade or authorized real allocation is evidenced. [Edition boundary](edition-comparison.md) · [Reuse](reuse-and-provenance.md) · [Integration tests](../tests/test_integration.py)
-- **Highest-impact action.** Confirm the genuine edition boundary and accept or revise the proposed decision in the student's own words, with explicit conditions.
+- **Highest-impact action.** Confirm the genuine edition boundary. The student accepted the academic decision and reversal conditions. [Acceptance record](student-financial-assumption-acceptance.md)
 
 ## Data integrity and traceability — 60 points
 
@@ -49,6 +49,6 @@ The descriptors below are the official decision-ready criteria supplied for the 
 
 > Memo/deck, README, manifest, transcripts, and three distinct videos are accurate, concise, internally consistent, accessible, and fit their audiences.
 
-- **Memo, README and manifest.** The canonical memo states the committee ask and authority boundary. README separates startup and limitations. The manifest pins published evidence and marks Phase 7D links for post-push checks. Opening disclosures identify AI use and leave personal acceptance to the student. [Memo](decision-memo.md) · [README](../README.md) · [Manifest](submission-manifest.md)
+- **Memo, README and manifest.** The canonical memo states the committee ask and authority boundary. README separates startup and limitations. The manifest pins published evidence and marks Phase 7D links for post-push checks. Opening disclosures identify AI use. Student acceptance of the educational assessment and rationale is documented, with final submission packaging still open. [Memo](decision-memo.md) · [README](../README.md) · [Manifest](submission-manifest.md)
 - **Three distinct videos and transcripts.** Official-topic scripts, live-opening directions, timings and transcript instructions are prepared. Actual recordings, durations, timestamp indices, enabled transcripts and logged-out accessibility are unverified. [Recording guide](video-recording-guide.md) · [Transcript instructions](transcripts/README.md)
 - **Highest-impact action.** Review the proposed analysis, record the three face-on-camera videos, correct actual transcripts against playback and evidence, and verify final GitHub and YouTube links before Brightspace submission.

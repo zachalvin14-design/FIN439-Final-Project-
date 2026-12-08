@@ -2,7 +2,7 @@
 
 **Review date** December 8, 2026. **Valuation cutoff** September 1, 2026, at the historical close.
 
-Codex assisted with retrieval, transcription comparison, and arithmetic. “Matched” means the archived number agrees with a separately retrieved source at its displayed precision. It records a source tie-out, with independent human verification and student acceptance still open. “Derived” adds a calculation or scope choice. “Assumption” identifies a model choice without an equivalent reported observation. Difference is **model minus source**. Amounts are USD millions unless indicated. November publications appear only in the separate challenge worksheet.
+Codex assisted with retrieval, transcription comparison, and arithmetic. “Matched” means the archived number agrees with a separately retrieved source at its displayed precision. It records a source tie-out, with independent human verification still open. The student accepted use of these historical inputs for the educational case, subject to the documented source and scope limitations. Any uncompleted personal source checks remain outstanding. [Student acceptance](student-financial-assumption-acceptance.md) “Derived” adds a calculation or scope choice. “Assumption” identifies a model choice without an equivalent reported observation. Difference is **model minus source**. Amounts are USD millions unless indicated. November publications appear only in the separate challenge worksheet.
 
 ## Sources and reporting periods
 

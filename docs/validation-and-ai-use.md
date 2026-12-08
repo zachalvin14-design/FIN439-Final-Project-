@@ -46,6 +46,12 @@ The optional qualitative layer reads management outlooks and risk language in co
 
 The published assessment confirmed all eight grouped predictions. It documents the exact outputs and terminology, with no binding historical allocation change. [Published results commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622) · [Raw JSON](experiments/reference-price-results/results.json) · [Prediction-by-prediction comparison](experiments/reference-price-results/ANALYSIS.md)
 
+## Student financial acceptance
+
+Zachary Alvin accepted the educational financial methodology, assumptions, and DEFER / REVISE rationale with disclosed ChatGPT and Codex assistance. He also accepted the preserved locked record and its published results. Both modeled direct Deere weights remain 0.00%. Uncompleted student source checks, independent financial validation, and real-world authorization remain separate. [Student acceptance](student-financial-assumption-acceptance.md)
+
+The acceptance documentation was checked with credentials excluded. The development suite passed **142 tests** and the publicly reproducible subset passed **113 tests**. The original lock, published experiment, and archived AI exports were preserved.
+
 ## Limitations and open actions
 
 Stale archived evidence, forecast amortization scope, terminal concentration, finance bridge and share proxy, and unavailable compatible Deere risk inputs limit live decision use. Portfolio inputs are illustrative. A citation match establishes traceability. The student personally verified the chronology against the original sources and signed the AI-assisted disposition. The archived gate remains blocked. Independent financial review, an independent human cold run, and browser acceptance remain open. [Model assumptions](model-assumption-review.md) · [Independent financial checklist](independent-financial-review-checklist.md) · [Student completion checklist](final-student-checklist.md)

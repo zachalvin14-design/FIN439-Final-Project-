@@ -1,6 +1,6 @@
 # FIN 439 capstone submission manifest
 
-**Working manifest.** Publication of the canonical Phase 7D documents and student submission remain pending. Project **Meridian Integrated Financial Intelligence** · Student **Zachary Alvin** · Course **FIN 439**. The capstone-specific opening of the official checklist supersedes its generic PDF and research-evolution rows. Editions A and B stay with the student. [Official checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md)
+**Working manifest.** The canonical Phase 7D files are public. Verify the current revisions and new acceptance record after publication. Student submission remains pending. Project **Meridian Integrated Financial Intelligence** · Student **Zachary Alvin** · Course **FIN 439**. The capstone-specific opening of the official checklist supersedes its generic PDF and research-evolution rows. Editions A and B stay with the student. [Official checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md)
 
 ## Artifact locations
 
@@ -14,7 +14,8 @@ GitHub URLs on `main` for Phase 7D additions or edits require anonymous verifica
 | Dependency lock | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/requirements-lock.txt | Published |
 | Optional provider configuration example | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/.env.example | Example only |
 | Visible executed output | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/dc6ae4616ea48546716fbdf4d938e4d8069b3622/docs/experiments/reference-price-results/comparison.md | Published, with historical input, date and decision evidence |
-| Decision memo | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/decision-memo.md | Student ownership confirmation and public link verification pending |
+| Decision memo | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/decision-memo.md | Student accepted the financial assessment and academic recommendation. Verify updated content after publication. |
+| Student financial acceptance | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/student-financial-assumption-acceptance.md | Acceptance recorded. Verify public access after publication. Independent review remains open. |
 | Validation, AI use and Locked Changed-Input Record | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/validation-and-ai-use.md | Verify Phase 7D revision after publication |
 | Original prediction lock | https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc | Public before execution. Student-reported exception still requires verification. |
 | Published experiment results | https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622 | Published and preserved |
