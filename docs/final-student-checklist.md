@@ -14,9 +14,9 @@ Record evidence only after the action occurs. All completion and signature field
 | Review committee memorandum and executive brief | Student | Review disclosures, figures, financial reasoning and limitations. Record any revisions to the [memo](committee-decision-memorandum.md) and [brief](executive-decision-brief.md). | |
 | Accept or revise recommendation | Student | Student’s own investment and governance judgments, rationale, review date, and signature in the memorandum. | |
 | Record committee disposition | Committee or authorized reviewer | Decision, conditions, reviewer identity, date, and authorization if applicable. | |
-| Record required videos | Student | Original format and count confirmed, accessible recordings with opening disclosure and student responsibility statement. | |
-| Prepare and correct transcripts | Student | One corrected transcript per required recording, checked against the video and tied to its link. | |
-| Draft launch post | Student | Reviewed draft with disclosure, project link, demonstrated capabilities, and open limitations. | |
+| Record required videos | Student | Original format and count confirmed. Review the provisional scripts and [recording guide](video-recording-guide.md), then make accessible recordings with the opening disclosure. | |
+| Prepare and correct transcripts | Student | One corrected transcript per required recording, checked against playback and tied to its link. [Transcript preparation](transcripts/README.md) | |
+| Draft launch post | Student | Review and personalize the [unpublished draft](launch-post-draft.md). Confirm disclosure, public link, demonstrated capabilities, and open limitations. | |
 | Verify final submission links | Student | Check public or instructor access, pin final revision, confirm every video and transcript pair, and complete the [manifest](submission-manifest.md). | |
 | Submit in Brightspace | Student | Official checklist completed, links and uploads entered, receipt or timestamp retained. | |
 

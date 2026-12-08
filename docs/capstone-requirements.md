@@ -8,7 +8,7 @@
 | 4 | One Locked Changed-Input Record containing a human-authored AI-off prediction committed to GitHub before the experiment is run, followed by actual results and decision implications. | Student personally attested and signed a prediction prepared with disclosed AI assistance under the documented instructor exception. The prediction was publicly locked before execution. The deterministic AI-off run and results analysis are complete and public. The signed record documents the student’s confirmation of the instructor exception. The original approval record remains pending. [Results and decision implications](experiments/reference-price-results/ANALYSIS.md) |
 | 5 | At least one cross-component test involving a contradiction or shared-input failure. | Implemented. Attractive Deere valuation cannot override an infeasible portfolio mandate. Missing and inconsistent shared evidence also blocks the direct candidate. |
 | 6 | A two-part recommendation covering the investment action and whether the committee should approve, revise, defer, or reject the system for decision use. Include limitations and reversal triggers. | The AI-assisted committee memorandum and executive brief propose DEFER and REVISE with evidence and reversal conditions. Student acceptance and committee disposition remain pending. [Memorandum](committee-decision-memorandum.md) · [Executive brief](executive-decision-brief.md) |
-| 7 | The README, decision memo, each video, and launch-post draft must begin with AI-use disclosure and a statement that the analysis and decision are the student's own, for education and not investment advice. | README and draft decision documents include AI-use disclosures. Student acceptance, videos and transcripts, and the launch-post draft remain pending. |
+| 7 | The README, decision memo, each video, and launch-post draft must begin with AI-use disclosure and a statement that the analysis and decision are the student's own, for education and not investment advice. | README, draft decision documents, provisional presentation scripts, and launch-post draft include AI-use disclosures. Student review, official video requirements, recordings, and transcripts remain pending. |
 
 ## Rubric
 
@@ -19,7 +19,7 @@
 | Financial soundness and judgment | 80 | DCF and optimizer connected by a tested bound. Phase 6C documents WACC support, forecast assumptions, terminal concentration and portfolio limits. Independent model review, compatible empirical Deere inputs and student judgment remain pending. [Model assumption review](model-assumption-review.md) |
 | Technical execution and usability | 60 | Integrated six-view Streamlit workflow, interactive charts, navigation tests, and local standalone verification. Genuine Purdue connectivity, validation after a bounded correction, and the challenge workflow are documented. Independent usability review remains pending. |
 | Validation, sensitivity, and reproducibility | 100 | Public prediction lock verified before the formal AI-off run. Exact outputs, comparison and reproducibility evidence recorded. The sensitivity yielded no binding allocation change. The results commit is publicly available. An AI-assisted fresh checkout passed. The independent human cold run remains pending. [Results and validation](experiments/reference-price-results/ANALYSIS.md) |
-| Professional communication | 40 | Committee memorandum and executive brief drafted with disclosures. Evidence index and working manifest prepared. Student acceptance, final memo, launch draft, videos and transcripts remain pending. |
+| Professional communication | 40 | Committee memorandum and executive brief drafted with disclosures. Evidence index and working manifest prepared. Provisional scripts, recording guide and unpublished launch draft are prepared. Student acceptance, final memo, recordings and corrected transcripts remain pending. |
 | **Available** | **400** | No grade estimated. |
 
 
@@ -29,9 +29,11 @@
 
 The [evidence index](evidence-index.md), [working manifest](submission-manifest.md), and [student checklist](final-student-checklist.md) are prepared. The [edition comparison](edition-comparison.md) and [rubric crosswalk](rubric-evidence-crosswalk.md) are provisional pending the original instructions and scoring descriptors. Neither independent Edition A authorship nor approval of the Costco-to-Deere transition has been established by the available records.
 
+[Presentation and recording materials](video-recording-guide.md) and the [launch-post draft](launch-post-draft.md) are prepared for student review. The three-video structure remains provisional. Final recording links and actual transcripts are pending.
+
 ## Outstanding submission and independent evidence
 
 - Obtain the original assignment and rubric, confirm the intended Edition A and Edition B comparison, and retain the original instructor exception documentation.
 - Complete independent source verification and model review. Record the student’s independent chronology challenge disposition and acceptance.
 - Obtain an external cold-run report and confirm desktop, narrow-screen, and keyboard usability.
-- Review and accept or revise the draft memorandum and brief. Complete videos and corrected transcripts, the launch-post draft, final submission links and the Brightspace checklist. Record the committee’s disposition separately.
+- Review and accept or revise the draft memorandum and brief. Confirm official video instructions. Review the scripts and launch draft, complete recordings and corrected transcripts, and verify the final submission links and Brightspace checklist. Record the committee’s disposition separately.

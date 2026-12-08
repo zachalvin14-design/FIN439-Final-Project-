@@ -13,7 +13,7 @@ OpenAI ChatGPT and Codex assisted with planning, code reuse, implementation, res
 | Application | [app.py](../app.py) |
 | Installation and public tests | [README](../README.md#run-locally) |
 | Pinned reproduction target | [Audited Phase 6C application revision](https://github.com/zachalvin14-design/FIN439-Final-Project-/tree/e477f89d41d97722855918f07fab418c4267294d) |
-| Latest public evidence checked at assembly | [Phase 7A](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/53afbda5a12267557c26c0f4ae22d90bd31895c8) |
+| Latest public evidence checked at assembly | [Phase 7B](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/3ca7f14cc48860021f38c1959558a57d2f32460a) |
 | Final submitted revision / Brightspace receipt | |
 
 ## Deliverables and statuses
@@ -32,6 +32,9 @@ OpenAI ChatGPT and Codex assisted with planning, code reuse, implementation, res
 | Independent model and source review | [Independent financial reviewer checklist](independent-financial-review-checklist.md) | Prepared, reviewer findings and acceptance pending. |
 | Manual browser review | [Student dashboard acceptance](student-dashboard-acceptance.md) | Prepared, browser observations and acceptance pending. |
 | Navigation and requirements | [Evidence index](evidence-index.md), [provisional rubric crosswalk](rubric-evidence-crosswalk.md), [tracker](capstone-requirements.md), [student checklist](final-student-checklist.md) | Assembled, subject to original rubric and final link reconciliation. |
+| Presentation scripts | [Executive overview](video-scripts/video-1-executive-overview.md), [experiment and validation](video-scripts/video-2-experiment-and-validation.md), [AI and governance](video-scripts/video-3-ai-and-governance.md) | Provisional rehearsal drafts. Student review, official video instructions, and recording pending. |
+| Recording and transcripts | [Recording guide](video-recording-guide.md), [transcript preparation](transcripts/README.md) | Preparation complete. Actual recordings, URLs, and corrected transcripts pending. |
+| Professional launch post | [Launch-post draft](launch-post-draft.md) | Unpublished draft pending student review and official assignment reconciliation. |
 
 ## Pending submission locations
 
@@ -41,7 +44,7 @@ Record the required count, format and access rules from the original instruction
 |---|---|
 | Video link(s) | |
 | Corrected transcript for each video | |
-| Launch-post draft | |
+| Approved launch-post draft or required submission location | |
 | Original assignment, rubric, edition and exception records in an authorized location | |
 | Final public repository revision and supporting links | |
 | Brightspace submission confirmation | |
