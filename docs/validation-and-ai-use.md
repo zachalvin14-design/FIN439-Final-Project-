@@ -1,26 +1,51 @@
-OpenAI ChatGPT and Codex assisted with implementation, debugging, tests, and documentation. ChatGPT assisted in drafting the recorded human challenge, and independent student source verification remains pending. The student retains responsibility for the analysis and final decisions. This project is for educational purposes and is not investment advice.
+OpenAI ChatGPT and Codex assisted with development, source research, debugging, prediction preparation, documentation, validation and drafting. Purdue GenAI Studio supplied the historical qualitative review. The analysis and decisions remain the student's responsibility. For education, not investment advice.
 
-# AI verification and independent challenge record
+# Validation and AI use
 
-## Current evidence
+[Financial validation](#financial-and-technical-validation) · [Guarded AI review](#guarded-ai-component) · [Locked Changed-Input Record](#locked-changed-input-record) · [Open validation actions](#limitations-and-open-actions)
 
-Four December 8 live Purdue runs returned `gpt-oss:120b` responses. The first three runs exhausted their recorded attempts without a valid result. The fourth run's first v2 completion failed the quantitative-claim check. Its correction passed structural and citation validation, and Python derived `material_concerns`. The fourth run has two exports showing the same accepted response, first with verification pending and then with a recorded human challenge. [Live audit index](../evidence/ai_reviews/README.md)
+## Financial and technical validation
 
-The validated response labeled August demand weakness and November forward-looking recovery projections as a material contradiction. The recorded challenge identified the chronological interpretation problem. Earlier weakness and a later forecast can coexist, and their relationship warrants scrutiny of the timing and durability of the recovery. ChatGPT assisted in drafting this challenge. Independent student verification against the original sources remains pending, and the challenge is unresolved. The committee gate recorded **Human challenge pending resolution** and blocked advancement. [Recorded challenge audit](../evidence/ai_reviews/live_review_human_challenge.json)
+The application reuses the Project 1 Deere forecast, DCF and bridge and Project 2 portfolio optimization, stress and mandate logic. Python deterministically computes WACC, cash flows, scenario values and the effective allocation bound. The minimum-variance optimizer applies the bound with the mandate. Source reconciliation distinguishes reported, derived and assumed values, with a September 1, 2026 historical valuation cutoff. The November outlook belongs to the later qualitative case. [Provenance](reuse-and-provenance.md) · [Historical source map](../corporate/source_map.csv) · [Financial source verification](financial-source-verification.md)
 
-When you run a genuine review, download the audit JSON from the AI Committee Review page. Review the raw findings alongside the validated output, Python-derived classification and final committee gate. Compare August historical observations and November projections in their respective periods and check whether any causal claim is established by the original sources. A traceable citation can still support a narrower claim than the model makes. Keep raw evidence in a permission-appropriate location such as the ignored `artifacts/` directory.
-
-## Independent student source verification template
-
-| Evidence to record | Student entry |
+| Highest-risk claim | Test and result |
 |---|---|
-| Review date, route, service, model, evidence version and case ID | Pending |
-| Exact prompt location | Pending |
-| Actual original response location and problematic claim verbatim | Pending |
-| Original source and passage demonstrating the issue | Pending |
-| Your independent challenge and reasoning | Pending |
-| Your revised interpretation, or actual corrected response | Pending |
-| First and revised validation outcomes | Pending |
-| Effect on the qualitative gate and committee action | Pending |
+| DCF and portfolio arithmetic | Corporate tests cover forecast articulation, bridge, terminal boundaries and repeatability. A closed-form synthetic two-asset solution benchmarks the optimizer. [Corporate tests](../corporate/test_model.py) · [Known-answer tests](../tests/test_public_financial_validation.py) |
+| Unsafe input handling | Public tests exercise nonfinite valuations, invalid covariance, infeasible constraints, missing Deere risk, freshness and point-in-time vintage selection. A dashboard regression keeps a positive permitted cap visible while reporting actual weight unavailable when infeasible. [Financial tests](../tests/test_public_financial_validation.py) · [Dashboard tests](../tests/test_dashboard.py) |
+| Cross-component contradiction and binding handoff | At a synthetic 11% return floor, attractive Deere valuation still leaves the portfolio infeasible. A separate 9.2% fixture shows a qualifying valuation can change an infeasible portfolio into a feasible one with a positive Deere weight. The historical run did not produce that response. [Integration tests](../tests/test_integration.py) |
+| AI reliability and separation | Mocked tests cover wrong case, bad citations, unsupported claims, correction bounds, manual fallback, and human challenge blocking. A favorable AI review cannot clear a financial block. [AI tests](../tests/test_ai_risk_reviewer.py) |
+| Reproducibility | 141 local and 112 public tests passed. The public clone supported two fresh environments, including a cache-free install, HTTP 200 root and health checks, and six-section AppTest. These are AI-assisted technical checks. [Clean-checkout record](clean-checkout-validation.md) · [Blank independent cold-run record](independent-cold-run-guide.md) |
 
-Enter your reviewer name or identifier and a source-check note. The app records the UTC timestamp. Use **Challenge raised** and record the disposition or next action to keep a disputed response blocked. The timeline retains prior entries for the submitted review. Export the audit for a durable record. If you request a revised response, preserve the original export first. Compare the new response with the source and revalidate it under the current case. A guardrail test fixture does not count as the required genuine challenge. This review record is separate from the Locked Changed-Input Record.
+## Guarded AI component
+
+The optional qualitative layer reads management outlooks and risk language in context, proposes interpretations of evidence, and can hold an otherwise viable proposal. The deterministic engine computes financial outputs from structured inputs. It cannot interpret whether narrative evidence supports a claim. The model's output does not write financial inputs, authorize trading or change an allocation.
+
+- [`ai_risk_reviewer.py`](../ai_risk_reviewer.py) · `invoke_purdue()` uses `_request()` for model discovery and the completion request. `prepare_evidence()` checks dates, approved sources and topic coverage. `prepare_case()` binds evidence and the financial snapshot. `build_prompt()` prepares the exact request.
+- `validate_response()` checks the bounded JSON schema, duplicate fields, case ID, financial-state echo, required topics, allowed evidence IDs, same-topic citations and matching passages. Prose checks reject detectable quantitative or authority overrides. `derive_qualitative_gate()` computes the classification from validated findings. One initial response and up to two corrections are permitted, using validator diagnostics. Outputs and attempts remain auditable.
+- [`ai_review_dashboard.py`](../ai_review_dashboard.py) · `render_ai_review()` handles the provider or manual route. If the API fails, capture the exact prompt and pasted actual output and run the same validator. `evaluate_committee_gate()` in the reviewer module requires a valid current case, favorable classification and human source-check note, and blocks outstanding disputes. A positive financial candidate can at most advance for consideration. [Setup and fallback](ai-component.md)
+
+| AI tool and interaction evidence | Material use and disposition |
+|---|---|
+| OpenAI ChatGPT and Codex, documented development phases | Implementation, debugging, test design, source reconciliation, prediction assistance and writing. The repository does not record every development interaction's model version or time. [Provenance](reuse-and-provenance.md) · [Source-review record](phase-6c-validation.md) |
+| Purdue GenAI Studio, `gpt-oss:120b`, December 8, 2026 | Four live runs and seven distinct completions. The first three runs ended without valid output. The fourth correction passed contract v2 and Python derived `material_concerns`. Exact recorded response times, prompts, case details and dispositions are in the exports. [Live audit index](../evidence/ai_reviews/README.md) |
+| ChatGPT-assisted human challenge, preserved in the December review record | The accepted output treated the August FY2026 weakness and November FY2027 growth outlooks as a material contradiction. These are forecasts with different comparison years. Partial recovery can follow a decline. The archived dispute blocks advancement. The record does not give a separate challenge timestamp. Student source verification and disposition remain open. [Challenge export](../evidence/ai_reviews/live_review_human_challenge.json) · [Blank worksheet with original sources](ai-challenge-review-worksheet.md) |
+
+## Locked Changed-Input Record
+
+**Original prediction and authorship.** Read the [unaltered signed prediction](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/aa1d8d3a890403522d68c405855706cc14be82dc/docs/experiments/LOCKED_PREDICTION.md) at public lock `aa1d8d3a890403522d68c405855706cc14be82dc`. The student reviewed and signed a prediction prepared with disclosed generative AI assistance and reported an instructor exception. AI-off authorship is not established. The original instructor approval and whether the exception applies to the official requirement and rubric remain unverified. The locked wording is preserved. [Permanent lock commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc)
+
+**Sequence and treatment.** The lock was verified on public GitHub before the recorded run at 19:32:22 UTC on December 8, 2026. `Valuation.price` changed from **$676.08 to $540.86 per Deere share**. The assessment date stayed September 1, 2026. The DCF, WACC, source flags and dates, risk-data availability, portfolio, policies and solver settings were fixed. Execution was deterministic with AI off and no prior qualitative clearance. [Protocol](experiments/REFERENCE_PRICE_EXPERIMENT.md) · [Runbook](experiments/REFERENCE_PRICE_RUNBOOK.md)
+
+| Predicted effect | Actual effect |
+|---|---|
+| Intrinsic values, WACC and policy ceiling fixed | Exact equality across cases. |
+| Valuation gaps and margin improve, downside loss declines | Downside, base and upside gaps improved 7.36, 10.50 and 12.78 percentage points. Margin improved 47.62 points. Downside loss fell 7.36 points. |
+| Deere remains blocked with zero cap and actual weight | `Evidence required`, both valuation thresholds still failed, compatible risk data absent, and cap and actual weight both zero. |
+| Portfolio and mandate unchanged | All weights, modeled return, volatility, reserve and passing mandate unchanged. |
+| Decisions and qualitative status unchanged | DEFER, REVISE and AI off in both cases. |
+
+The published assessment confirmed all eight grouped predictions. It documents the exact outputs and terminology, with no binding historical allocation change. [Published results commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622) · [Raw JSON](experiments/reference-price-results/results.json) · [Prediction-by-prediction comparison](experiments/reference-price-results/ANALYSIS.md)
+
+## Limitations and open actions
+
+Stale archived evidence, forecast amortization scope, terminal concentration, finance bridge and share proxy, and unavailable compatible Deere risk inputs limit live decision use. Portfolio inputs are illustrative. A citation match establishes traceability; the student must assess the original source interpretation. Independent financial review, independent human cold run, student chronology disposition and browser acceptance remain open. [Model assumptions](model-assumption-review.md) · [Independent financial checklist](independent-financial-review-checklist.md) · [Student completion checklist](final-student-checklist.md)

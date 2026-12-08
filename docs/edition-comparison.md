@@ -1,19 +1,10 @@
 # Edition A and Edition B comparison
 
-**Provisional · Preserved artifacts and documented development history**
+**Preserved development history · Private edition retention**
 
-The available Edition A is a local **Project 1 Costco research plan**. The published capstone is a **Deere valuation integrated with a one-year portfolio and guarded AI review**. The artifacts differ in company, scope, and maturity, so this comparison documents development and reuse. It cannot isolate the effect of AI or establish compliance with an official capstone edition requirement.
+The official instructions say “Edition A and Edition B are yours to keep and compare; neither is submitted.” The capstone checklist also says to skip the generic Before AI and research-evolution submissions. That rule is separate from the explicit AI-off authorship requirement for the locked prediction. [Official checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md)
 
-## What the available records establish
-
-| Question | Evidence and determination |
-|---|---|
-| Must Edition A be independent student work? | Prior Deere working notes describe preserving the original Project 1 AI-closed submission and checking the Brightspace receipt. The preserved Costco file does not itself establish authorship conditions or receipt. The original capstone instructions and an authenticated capstone Edition A were not located. |
-| Is Edition B the AI-assisted development edition? | The integrated capstone discloses AI assistance and has a public development history. Its formal status as Edition B depends on the original instructions. |
-| Can prior-project editions be reused? | The capstone tracker calls for reuse and repair of prior **components**. The available tracker does not establish that prior **edition submissions** satisfy a capstone edition requirement. |
-| Does the Costco-to-Deere transition require documentation? | Prior Deere notes call for checking the original Brightspace checkpoint and company-switch approval. The receipt and approval are unavailable. Confirm the requirement and the permitted baseline with the instructor. |
-| Is a new capstone edition comparison required? | The available tracker and 400-point summary do not settle this. The original assignment, detailed rubric, and official submission instructions remain unavailable. |
-| What proves AI's incremental contribution? | The repository preserves concrete changes and guarded live attempts. It supports examples of the incremental qualitative review and reliability controls. A formal before/after authorship comparison would also need the original dated edition artifacts, contemporaneous assistance disclosures, and the assignment's evidence standard. |
+The available Edition A is a local **Project 1 Costco research plan**. The published capstone is a **Deere valuation integrated with a one-year portfolio and guarded AI review**. The company, scope, and maturity differ. The genuine development boundary in the available evidence is preserved earlier work and reused components, followed by disclosed AI-assisted development and a published testable system. The records do not establish a verified independent Deere Edition A or an approved Costco-to-Deere edition pair. The official criterion asks for an explicit boundary. It does not make the editions separate attachments.
 
 Local materials inspected include `Project_1_Edition_A.md`, the Deere v4 working notes and human-required checklist, and the prior Project 2 and Meridian portfolio submission documents. The Costco artifact contains a watch/defer thesis, filing references, unknowns, a partner falsification question, and a DCF/research plan. It remains a local prior-project artifact. This package does not republish it or supply a retrospective Deere Edition A. [Component provenance](reuse-and-provenance.md) · [Capstone tracker](capstone-requirements.md)
 
@@ -38,4 +29,4 @@ Local materials inspected include `Project_1_Edition_A.md`, the Deere v4 working
 
 ## Student confirmation needed
 
-Provide the original capstone prompt, edition instructions and detailed rubric, the original dated Edition A artifact and any submission receipt required to establish its provenance, and the instructor's direction on reusing prior editions and the Costco-to-Deere transition. Confirm the intended Edition B artifact and any prescribed contribution evidence. Retain the original prediction-exception record separately. If an approved comparable baseline cannot be established, ask the instructor how to present the preserved comparison and carry the limitation forward. Student financial judgment, challenge disposition and signatures remain for the student.
+Confirm which genuine dated materials you retain for the edition comparison and whether your earlier company transition requires context from the instructor. Preserve the source artifacts and record any authentic clarification without retrospective reconstruction. The archived prediction exception is a separate matter. Student financial judgment, challenge disposition and acceptance remain open.

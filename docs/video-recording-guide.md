@@ -1,16 +1,16 @@
 # Recording and rehearsal guide
 
-**Status · Preparation only.** The three-video plan and 3–5 minute windows are provisional. Confirm the official count, duration, format, disclosure, and submission requirements before recording. Review the wording in your own voice and retain any open verification or decision status.
+**Status · Official topics and limits.** Keep your face visible on camera. Start each video with the spoken AI-use and student-ownership statements. Personally confirm the ownership wording first. Upload actual recordings to YouTube as Unlisted or Public, enable transcripts, and verify playback while logged out. Use the checklist's capstone instructions. [Official student checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md)
 
 ## Suggested recording sequence
 
-| Video | Prepare these views | Finish on |
-|---|---|---|
-| [1. Executive overview](video-scripts/video-1-executive-overview.md) | Executive Command Center → Corporate Valuation → Portfolio Construction | Executive Command Center and the two proposed decisions |
-| [2. Experiment and validation](video-scripts/video-2-experiment-and-validation.md) | Public lock → published result table → Integrated Scenario Analysis | Validation and Governance and the clean-checkout report |
-| [3. AI and governance](video-scripts/video-3-ai-and-governance.md) | AI Committee Review archive → published AI evidence → chronology worksheet | Executive brief and reversal conditions |
+| Video | Official maximum | Rehearsal finish | Prepare these views |
+|---|---:|---:|---|
+| [1. How I Built It With AI](video-scripts/video-1-executive-overview.md) | 6:00 | 5:15 | Executive → edition and reuse → corporate-to-portfolio handoff → AI review → public lock |
+| [2. Technical Overview](video-scripts/video-2-experiment-and-validation.md) | 10:00 | 8:35 | README → Executive → Corporate → Portfolio → Scenario → AI Review → Validation |
+| [3. Committee Presentation](video-scripts/video-3-ai-and-governance.md) | 8:00 | 6:55 | **Begin with the live app already on screen and your face visible** → financial findings → historical experiment → reversal conditions → live decision cards |
 
-Record in this order so each clip has a distinct purpose. Start every clip with its spoken AI-use and student-responsibility disclosure. Rehearse transitions and check timing with the screen navigation included.
+Record the three distinct topics. Rehearse transitions and time the full take, including the opening disclosures. Video 3 begins on the running application from the first frame. The academic submission has no live board or scheduled defense.
 
 ## Credential-free setup
 
@@ -46,9 +46,9 @@ Use “percentage points” for changes between percentage metrics, “modeled g
 
 Generate captions from the actual recording or transcribe its audio. Compare the transcript against playback, correct recognition and punctuation errors, and check company names, numerical signs, percentages, and financial terminology against the audio and evidence. If a spoken number is wrong, rerecord the segment or supply a visible correction and preserve the meaning of the recording in the transcript. Keep the opening disclosure and associate each corrected transcript with its verified recording URL. [Transcript preparation](transcripts/README.md)
 
-- [ ] Official format and duration confirmed, with the opening disclosure audible.
+- [ ] Face visible, both opening statements audible, official maxima met, and Video 3 opens live.
 - [ ] Financial figures and decision labels agree with the screens and published evidence.
 - [ ] Audio is intelligible, screen text is readable, and transitions are easy to follow.
 - [ ] Capture contains no credentials, private pages, or live provider calls.
 - [ ] Historical sensitivity, synthetic tests, and open human review are accurately distinguished.
-- [ ] Final recording and corrected transcript agree, and links work for the intended audience.
+- [ ] YouTube is Unlisted or Public with transcripts enabled. Corrected transcript, title, duration and timestamp index match actual playback. Logged-out access verified.

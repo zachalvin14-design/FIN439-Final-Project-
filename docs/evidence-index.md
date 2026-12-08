@@ -1,6 +1,6 @@
 # Submission evidence index
 
-Permanent links pin the audited public file version. The commit column identifies the linked version rather than necessarily the commit that first introduced the artifact. **Pending publication** identifies the current Phase 7C documents or revisions awaiting publication. Repository-relative paths are shown alongside navigable local links. Reviewer materials are blank templates.
+Permanent links pin the audited public file version. The commit column identifies the linked version rather than necessarily the commit that first introduced the artifact. **Pending publication** identifies the current Phase 7D documents or revisions awaiting publication. Repository-relative paths are shown alongside navigable local links. Reviewer materials are blank templates.
 
 ## 1. Project foundation and architecture
 
@@ -110,7 +110,7 @@ Permanent links pin the audited public file version. The commit column identifie
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
-| [Committee memorandum](committee-decision-memorandum.md) · `docs/committee-decision-memorandum.md` | Decision case, governance and reversal conditions | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/committee-decision-memorandum.md) | AI-assisted draft | Published draft | Student acceptance and committee disposition blank |
+| [Canonical decision memo](decision-memo.md) · `docs/decision-memo.md` | Proposed DEFER / REVISE, reasoning and reversal conditions | Pending publication | AI-assisted draft | Prepared | Personal acceptance pending. Live authorization is separate. |
 
 ## 14. Executive decision brief
 
@@ -122,31 +122,31 @@ Permanent links pin the audited public file version. The commit column identifie
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
-| [AI-use and challenge record](validation-and-ai-use.md) · `docs/validation-and-ai-use.md` | Roles, challenge and verification distinction | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/validation-and-ai-use.md) | Disclosure and procedure | Published | Independent student judgment pending |
+| [Validation and AI use](validation-and-ai-use.md) · `docs/validation-and-ai-use.md` | AI roles, known answers and complete navigation to locked record | Pending publication | Validation and disclosure | Prepared | Original exception and student chronology disposition open |
 | [Prediction attestation](experiments/LOCKED_PREDICTION.md) · `docs/experiments/LOCKED_PREDICTION.md` | Disclosed assistance and student-reported exception | [aa1d8d3](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/aa1d8d3a890403522d68c405855706cc14be82dc/docs/experiments/LOCKED_PREDICTION.md) | Student attestation | Signed for the prediction | Original instructor authorization record outstanding |
-| [Memorandum disclosure](committee-decision-memorandum.md) · `docs/committee-decision-memorandum.md` | AI assistance, deterministic finance and student responsibility | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/committee-decision-memorandum.md) | Draft disclosure | Published draft | Repeat appropriate disclosure in videos and launch draft |
+| [Memorandum disclosure](decision-memo.md) · `docs/decision-memo.md` | Material AI use and personal opening statement | Pending publication | Draft disclosure | Prepared | Student confirms ownership wording |
 
 ## 16. Edition comparison
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
-| [Edition comparison](edition-comparison.md) · `docs/edition-comparison.md` | Genuine earlier work, reuse and capstone development | [3ca7f14](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/3ca7f14cc48860021f38c1959558a57d2f32460a/docs/edition-comparison.md) | Provisional comparison | Published provisional | Official requirements and original edition evidence pending |
+| [Edition comparison](edition-comparison.md) · `docs/edition-comparison.md` | Genuine boundary, prior reuse and development history | Pending publication | Retained comparison | Updated | Student confirms genuine boundary. Editions stay outside attachments. |
 
 ## 17. Outstanding submission materials
 
 | Artifact and repository path | Purpose | Permanent GitHub link and SHA | Classification | Status | Remaining action or limitation |
 |---|---|---|---|---|---|
 | [Requirements tracker](capstone-requirements.md) · `docs/capstone-requirements.md` | Current evidence and open actions | Pending publication | Working tracker | Updated locally | Original assignment and detailed rubric pending |
-| [Rubric crosswalk](rubric-evidence-crosswalk.md) · `docs/rubric-evidence-crosswalk.md` | Evidence mapped to summarized rubric | [3ca7f14](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/3ca7f14cc48860021f38c1959558a57d2f32460a/docs/rubric-evidence-crosswalk.md) | Provisional crosswalk | Published provisional | Reconcile detailed descriptors |
+| [Official rubric crosswalk](rubric-evidence-crosswalk.md) · `docs/rubric-evidence-crosswalk.md` | Evidence mapped to the six official descriptors | Pending publication | Rubric evidence audit | Updated | Human evidence and final media remain open |
 | [Submission manifest](submission-manifest.md) · `docs/submission-manifest.md` | Submission package and blank final links | Pending publication | Working manifest | Prepared locally | Finalize after human and submission work |
 | [Student checklist](final-student-checklist.md) · `docs/final-student-checklist.md` | Owners and evidence for pending work | Pending publication | Completion checklist | Prepared locally | Signatures and completion fields blank |
 | [Transcript directory marker](transcripts/.gitkeep) · `docs/transcripts/.gitkeep` | Reserved location for corrected transcripts | [53afbda](https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/53afbda5a12267557c26c0f4ae22d90bd31895c8/docs/transcripts/.gitkeep) | Placeholder | Pending | No recordings or transcripts supplied |
-| [Video 1 executive overview](video-scripts/video-1-executive-overview.md) · `docs/video-scripts/video-1-executive-overview.md` | Decision problem, valuation and portfolio walkthrough | Pending publication | Provisional script | Drafted | Student review and official instructions pending |
-| [Video 2 experiment and validation](video-scripts/video-2-experiment-and-validation.md) · `docs/video-scripts/video-2-experiment-and-validation.md` | Locked results, synthetic tests and reproduction | Pending publication | Provisional script | Drafted | Student review and official instructions pending |
-| [Video 3 AI and governance](video-scripts/video-3-ai-and-governance.md) · `docs/video-scripts/video-3-ai-and-governance.md` | AI safeguards, unresolved challenge and reversal triggers | Pending publication | Provisional script | Drafted | Student review and official instructions pending |
+| [Video 1 How I Built It With AI](video-scripts/video-1-executive-overview.md) · `docs/video-scripts/video-1-executive-overview.md` | Starting point, reuse, AI process and corrections | Pending publication | Official-topic script | Drafted | Student confirmation and recording pending |
+| [Video 2 Technical Overview](video-scripts/video-2-experiment-and-validation.md) · `docs/video-scripts/video-2-experiment-and-validation.md` | Six views, exact functions, integration and validation | Pending publication | Official-topic script | Drafted | Student confirmation and recording pending |
+| [Video 3 Committee Presentation](video-scripts/video-3-ai-and-governance.md) · `docs/video-scripts/video-3-ai-and-governance.md` | Live opening, decision, financial risks and reversal triggers | Pending publication | Official-topic script | Drafted | Student confirmation and recording pending |
 | [Recording guide](video-recording-guide.md) · `docs/video-recording-guide.md` | Credential-free setup, evidence cues and quality checks | Pending publication | Recording preparation | Prepared | Actual recordings pending |
 | [Transcript preparation](transcripts/README.md) · `docs/transcripts/README.md` | Actual-video transcription and correction workflow | Pending publication | Transcript preparation | Prepared | Corrected transcripts and recording links pending |
-| [Launch-post draft](launch-post-draft.md) · `docs/launch-post-draft.md` | Public-facing academic project summary | Pending publication | AI-assisted draft | Unpublished | Student review and official requirements pending |
+| [Canonical launch-post draft](launch-post.md) · `docs/launch-post.md` | Academic project announcement | Pending publication | AI-assisted draft | Unpublished | Student review and confirmation pending |
 | [Submission placeholders](submission-manifest.md) · `docs/submission-manifest.md` | Blank links for pending submission artifacts | Pending publication | Placeholder | Pending | Confirm final links and record Brightspace receipt |
 
 [Permanent prediction lock](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc) · [Permanent results commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622)

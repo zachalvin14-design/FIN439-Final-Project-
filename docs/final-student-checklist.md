@@ -1,25 +1,29 @@
 # Student completion checklist
 
-Record evidence only after the action occurs. All completion and signature fields are blank. Use the original assignment and Brightspace instructions to confirm which materials are required and where to submit them.
+[Official checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md) · [Manifest](submission-manifest.md) · [Rubric audit](rubric-evidence-crosswalk.md)
 
-| Outstanding action | Responsible party | Required evidence | Completion or link |
+The academic submission requires the analyst's two-part recommendation. No live board or scheduled defense is required. The consultation studios carry no points. Keep Edition A and B for comparison, outside the submission attachments.
+
+## Resolve evidence and review the work
+
+| Priority and status | Owner | Evidence to supply | Completion |
 |---|---|---|---|
-| Reconcile original assignment and rubric | Student and instructor | Original prompt, detailed descriptors, and official deliverable checklist. Reconcile the [provisional crosswalk](rubric-evidence-crosswalk.md). | |
-| Retain instructor exception | Student and instructor | Original approval or instructor confirmation of the prediction-preparation exception, in an authorized location. | |
-| Confirm edition comparison and company transition | Student and instructor | Official Edition A/B rules, preserved dated edition and any receipt, permitted reuse, and direction on the Costco-to-Deere transition. [Provisional comparison](edition-comparison.md) | |
-| Obtain independent cold run | Classmate or external reviewer | Dated independent result with revision, exact commands, install/test/startup outcomes, navigation and usability feedback. [Blank guide](independent-cold-run-guide.md) | |
-| Obtain independent financial review | Independent financial reviewer | Original source tie-outs, model and optimizer judgments, material exceptions, and reviewer acceptance or qualifications. [Blank checklist](independent-financial-review-checklist.md) | |
-| Resolve student AI chronology challenge | Student | Source passages and fiscal-year comparison, student rationale, disposition, date, and student confirmation. [Blank worksheet](ai-challenge-review-worksheet.md) | |
-| Complete manual browser acceptance | Student | Desktop and narrow-width results across all six sections, accessibility observations and issues. [Blank checklist](student-dashboard-acceptance.md) | |
-| Review committee memorandum and executive brief | Student | Review disclosures, figures, financial reasoning and limitations. Record any revisions to the [memo](committee-decision-memorandum.md) and [brief](executive-decision-brief.md). | |
-| Accept or revise recommendation | Student | Student’s own investment and governance judgments, rationale, review date, and signature in the memorandum. | |
-| Record committee disposition | Committee or authorized reviewer | Decision, conditions, reviewer identity, date, and authorization if applicable. | |
-| Record required videos | Student | Original format and count confirmed. Review the provisional scripts and [recording guide](video-recording-guide.md), then make accessible recordings with the opening disclosure. | |
-| Prepare and correct transcripts | Student | One corrected transcript per required recording, checked against playback and tied to its link. [Transcript preparation](transcripts/README.md) | |
-| Draft launch post | Student | Review and personalize the [unpublished draft](launch-post-draft.md). Confirm disclosure, public link, demonstrated capabilities, and open limitations. | |
-| Verify final submission links | Student | Check public or instructor access, pin final revision, confirm every video and transcript pair, and complete the [manifest](submission-manifest.md). | |
-| Submit in Brightspace | Student | Official checklist completed, links and uploads entered, receipt or timestamp retained. | |
+| 1 · Confirm exception and edition boundary | Student and instructor | Original authorization or written confirmation and official rubric treatment of the AI-assisted lock. Verify the preserved edition boundary and company-switch context where relevant. Preserve all original records. | |
+| 2 · Cold check from README | Independent classmate or external reviewer | Dated [cold-run record](independent-cold-run-guide.md) with revision, first failure or success, resolution and figures. The AI-assisted run is already documented. | |
+| 3 · Resolve the student AI chronology challenge | Student | Original passages, student reasoning, disposition, date and personal confirmation. [Worksheet](ai-challenge-review-worksheet.md) | |
+| 4 · Recommended financial review | Independent reviewer | Source tie-outs, assumption and optimizer findings, and material exceptions. [Checklist](independent-financial-review-checklist.md) | |
+| 5 · Recommended manual browser acceptance | Student | Desktop and narrow-screen observations for all six views and logged-out evidence access. [Browser checklist](student-dashboard-acceptance.md) | |
+| 6 · Confirm ownership and recommendation | Student | Personally accept or revise the [decision memo](decision-memo.md), rationale, disclosure wording, and final education-use recommendation. | |
 
-Student name and completion date:
+## Official submission steps
 
-Student confirmation or signature:
+| Priority | Owner | Evidence to supply | Completion |
+|---|---|---|---|
+| 7 · Record the three official videos | Student | Face on camera, opening disclosures, and clips within 6:00, 10:00 and 8:00. Video 3 opens with the live system running. [Guide](video-recording-guide.md) | |
+| 8 · Correct actual transcripts | Student | Review against playback. Enable YouTube transcripts and attach or link corrected `transcript-video-1.txt`, `transcript-video-2.txt`, and `transcript-video-3.txt`. | |
+| 9 · Verify YouTube accessibility | Student | Unlisted or Public and playable while logged out. Record confirmation and actual duration for each. | |
+| 10 · Complete the official manifest | Student | Freeze the GitHub revision, verify artifact URLs, and record titles, durations, timestamp indices, access checks and YouTube links. Review the canonical [launch draft](launch-post.md). Social publication is optional. | |
+| 11 · Attach required Markdown in Brightspace | Student | Use the same canonical files, including `docs/decision-memo.md`, `docs/validation-and-ai-use.md` and `docs/launch-post.md`, and the official manifest and links. Verify the exact Brightspace fields. | |
+| 12 · Submit before the enforced deadline | Student | Verify the deadline in Brightspace, submit the complete package, and retain the successful receipt. | |
+
+Student name, date and confirmation:

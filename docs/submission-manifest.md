@@ -1,52 +1,48 @@
-# FIN 439 submission manifest
+# FIN 439 capstone submission manifest
 
-**Status · Working submission package with open requirements**
+**Working manifest.** Publication of the canonical Phase 7D documents and student submission remain pending. Project **Meridian Integrated Financial Intelligence** · Student **Zachary Alvin** · Course **FIN 439**. The capstone-specific opening of the official checklist supersedes its generic PDF and research-evolution rows. Editions A and B stay with the student. [Official checklist](https://raw.githubusercontent.com/CinderZhang/FIN43900-Fall2026/main/projects/major-project-student-checklist.md)
 
-OpenAI ChatGPT and Codex assisted with planning, code reuse, implementation, research, prediction preparation, documentation, validation, and drafting. The deterministic financial engine and formal AI-off experiment are documented separately from the guarded qualitative review. The student retains responsibility for the analysis and decisions. For education and not investment advice. Independent review and acceptance remain open.
+## Artifact locations
 
-| Field | Value |
-|---|---|
-| Project | Meridian Integrated Financial Intelligence |
-| Student | Zachary Alvin |
-| Course | FIN 439 — Integrated Financial Analysis System |
-| Public repository | [FIN439 Final Project](https://github.com/zachalvin14-design/FIN439-Final-Project-) |
-| Application | [app.py](../app.py) |
-| Installation and public tests | [README](../README.md#run-locally) |
-| Pinned reproduction target | [Audited Phase 6C application revision](https://github.com/zachalvin14-design/FIN439-Final-Project-/tree/e477f89d41d97722855918f07fab418c4267294d) |
-| Latest public evidence checked at assembly | [Phase 7B](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/3ca7f14cc48860021f38c1959558a57d2f32460a) |
-| Final submitted revision / Brightspace receipt | |
+GitHub URLs on `main` for Phase 7D additions or edits require anonymous verification after publication. Pin the final submitted revision once it is frozen. Leave video and actual transcript locations pending until verified. Optional deployment is unused.
 
-## Deliverables and statuses
-
-| Deliverable | Location | Status and remaining action |
+| Artifact | Location | Status |
 |---|---|---|
-| Financial models, assumptions and handoff | [Architecture](architecture.md), [financial assumptions](financial-assumptions.md), [integration](financial-integration.md) | Implemented. Independent source and model review remain open. |
-| Financial source verification and model review | [Source reconciliation](financial-source-verification.md), [assumption review](model-assumption-review.md) | AI-assisted review complete. Human tie-out and material assumption approval pending. |
-| Committee decision memorandum and executive brief | [Memorandum](committee-decision-memorandum.md), [brief](executive-decision-brief.md) | Published AI-assisted drafts. Student acceptance and committee disposition pending. |
-| Edition materials | [Provisional edition comparison](edition-comparison.md) | Genuine earlier artifacts and capstone history compared. Original instructions, edition provenance and company transition approval unresolved. |
-| Locked prediction | [Prediction document](experiments/LOCKED_PREDICTION.md), [permanent lock commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc) | Published before the formal run. Original instructor exception record pending. |
-| Formal experiment results | [Analysis](experiments/reference-price-results/ANALYSIS.md), [raw JSON](experiments/reference-price-results/results.json), [comparison](experiments/reference-price-results/comparison.md), [permanent results commit](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622) | Published, deterministic AI-off execution. Historical sensitivity did not cross the allocation gate. |
-| Guarded AI review and chronology | [Preserved evidence](../evidence/ai_reviews/README.md), [student worksheet](ai-challenge-review-worksheet.md) | Live evidence archived. Chronology challenge unresolved and worksheet unsigned. |
-| Tests and clean checkout | [Phase 6B validation](phase-6b-validation.md), [Phase 6D clean checkout](clean-checkout-validation.md) | 141 local and 112 public tests passed. The fresh install and six-view functional check were AI-assisted. |
-| Independent human cold run | [Reviewer guide and blank form](independent-cold-run-guide.md) | Prepared, reviewer result pending. |
-| Independent model and source review | [Independent financial reviewer checklist](independent-financial-review-checklist.md) | Prepared, reviewer findings and acceptance pending. |
-| Manual browser review | [Student dashboard acceptance](student-dashboard-acceptance.md) | Prepared, browser observations and acceptance pending. |
-| Navigation and requirements | [Evidence index](evidence-index.md), [provisional rubric crosswalk](rubric-evidence-crosswalk.md), [tracker](capstone-requirements.md), [student checklist](final-student-checklist.md) | Assembled, subject to original rubric and final link reconciliation. |
-| Presentation scripts | [Executive overview](video-scripts/video-1-executive-overview.md), [experiment and validation](video-scripts/video-2-experiment-and-validation.md), [AI and governance](video-scripts/video-3-ai-and-governance.md) | Provisional rehearsal drafts. Student review, official video instructions, and recording pending. |
-| Recording and transcripts | [Recording guide](video-recording-guide.md), [transcript preparation](transcripts/README.md) | Preparation complete. Actual recordings, URLs, and corrected transcripts pending. |
-| Professional launch post | [Launch-post draft](launch-post-draft.md) | Unpublished draft pending student review and official assignment reconciliation. |
+| Public repository | https://github.com/zachalvin14-design/FIN439-Final-Project- | Verified anonymously at Phase 7C |
+| README and test commands | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/README.md | Verify Phase 7D revision after publication |
+| Application entry point | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/app.py | Published |
+| Dependency lock | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/requirements-lock.txt | Published |
+| Optional provider configuration example | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/.env.example | Example only |
+| Visible executed output | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/dc6ae4616ea48546716fbdf4d938e4d8069b3622/docs/experiments/reference-price-results/comparison.md | Published, with historical input, date and decision evidence |
+| Decision memo | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/decision-memo.md | Student ownership confirmation and public link verification pending |
+| Validation, AI use and Locked Changed-Input Record | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/validation-and-ai-use.md | Verify Phase 7D revision after publication |
+| Original prediction lock | https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc | Public before execution. Student-reported exception still requires verification. |
+| Published experiment results | https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622 | Published and preserved |
+| AI component file · `invoke_purdue()`, `_request()`, `prepare_evidence()`, `prepare_case()`, `build_prompt()`, `validate_response()`, `derive_qualitative_gate()`, `evaluate_committee_gate()` | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/ai_risk_reviewer.py | Published. Optional live provider and guarded validation. |
+| AI UI · `render_ai_review()` | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/e0919b8ee3b28d1d9b4a3e46cd28f7c98751ea5e/ai_review_dashboard.py | Published. Provider and manual submission paths. |
+| Archived AI evidence | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md | Published. Student challenge disposition still open. |
+| Launch-post draft | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/launch-post.md | Draft only. Confirm wording and verify public artifact link after push. Publishing a social post is optional. |
+| Evidence index | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/main/docs/evidence-index.md | Supplemental navigation |
+| Clean-checkout report | https://github.com/zachalvin14-design/FIN439-Final-Project-/blob/66f4bb450dd2edef6cae2efe3cd043bb6df35278/docs/clean-checkout-validation.md | AI-assisted run passed. Independent human run pending. |
 
-## Pending submission locations
+## Videos and transcripts
 
-Record the required count, format and access rules from the original instructions. Add a row for each required recording when confirmed.
+YouTube URLs must be **Unlisted or Public**, with the student's face on camera and transcripts enabled. Video 3 opens with the app already running live. Verify access while logged out. Draft cue ranges below are preparation only. Replace them with the final recording's actual timestamps and duration.
 
-| Item | Final location or receipt |
-|---|---|
-| Video link(s) | |
-| Corrected transcript for each video | |
-| Approved launch-post draft or required submission location | |
-| Original assignment, rubric, edition and exception records in an authorized location | |
-| Final public repository revision and supporting links | |
-| Brightspace submission confirmation | |
+| Official video title | Maximum | YouTube URL | Actual duration | Timestamp index | Transcript GitHub URL | Logged-out access |
+|---|---:|---|---|---|---|---|
+| How I Built It With AI | 6:00 | Pending | Pending | Pending · opening, starting point, AI workflow, correction, lessons | Pending · expected `docs/transcripts/transcript-video-1.txt` | Pending |
+| Technical Overview | 10:00 | Pending | Pending | Pending · setup, valuation, integration, experiment, validation | Pending · expected `docs/transcripts/transcript-video-2.txt` | Pending |
+| Committee Presentation | 8:00 | Pending | Pending | Pending · live opening, financial findings, experiment, reversal, closing | Pending · expected `docs/transcripts/transcript-video-3.txt` | Pending |
 
-The underlying valuation is historical, independent verification and compatible Deere risk data remain outstanding, and the educational sleeve portfolio does not authorize an investment. The proposed decisions remain **DEFER / REVISE**. Complete the [student checklist](final-student-checklist.md) before recording any submission or reviewer approval.
+## Frozen-file and access checklist
+
+- [ ] Verify the final pinned GitHub revision and anonymously open the README, memo, validation record, visible execution output, launch draft and each transcript.
+- [ ] Confirm that titles, actual durations, timestamps and access checks match each of the three YouTube recordings.
+- [ ] Compare the memo, output, captions and transcripts for substantive consistency. Confirm no credentials or private details are visible.
+- [ ] Attach the same required Markdown files to Brightspace, with YouTube links and the manifest. Confirm submission field details and deadline in Brightspace.
+- [ ] Retain the final revision and successful Brightspace receipt.
+
+Final frozen GitHub revision:
+
+Brightspace receipt:

@@ -1,6 +1,6 @@
-OpenAI ChatGPT and Codex assisted with project planning, code reuse, software development, debugging, testing, and documentation. ChatGPT also assisted in drafting the recorded Phase 4 human challenge. Independent student source verification remains pending.
+OpenAI ChatGPT and Codex assisted with project planning, code reuse, development, research, testing, prediction preparation, validation and documentation. Purdue GenAI Studio supplied the guarded qualitative review. ChatGPT assisted in drafting the archived challenge.
 
-The analysis and final decisions are the student's responsibility. This project is for educational purposes and is not investment advice.
+The analysis and final decisions are the student's responsibility. This project is for education and is not investment advice. Personal acceptance of the final recommendation remains pending.
 
 # Meridian Integrated Financial Intelligence
 
@@ -8,11 +8,13 @@ The analysis and final decisions are the student's responsibility. This project 
 
 Meridian helps an investment committee assess a direct Deere position within a one-year, long-only portfolio. The historical Deere DCF determines an eligibility gate and a maximum direct allocation. The dashboard reports the investment action and system governance recommendation separately. A favorable, source-checked qualitative review is required before a financially eligible direct position can advance to committee consideration.
 
+The system reuses the Project 1 Deere forecast, DCF and equity bridge and Project 2 portfolio optimization, mandate checks and stress logic. The historical valuation and evidence/risk checks produce the effective Deere allocation bound consumed by the optimizer. [Architecture](docs/architecture.md) · [Reuse and provenance](docs/reuse-and-provenance.md)
+
 ## Run locally
 
 Phase 6B was tested with **CPython 3.9.6 on macOS 26.6.2 (Apple silicon, arm64)**. Other Python and operating-system versions have yet to be verified. Use a fresh checkout so the virtual environment and installed packages are independent of earlier project work.
 
-From the repository root, with Python 3.9.6 on your path:
+From the repository root, verify the executable reports Python 3.9.6. If `python3.9` is unavailable, check `/usr/bin/python3 --version`. The latter reported 3.9.6 in the tested Apple Command Line Tools environment. Use that path in place of `python3.9` for the setup below only if the version matches.
 
 ```sh
 python3.9 --version
@@ -23,6 +25,8 @@ env -i PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m streamli
 ```
 
 Open the loopback URL printed by Streamlit. Use the sidebar to move among the six sections and adjust the illustrative mandate. The financial views use bundled historical data and require no credential. The AI review is optional. For a credential-free cold run, leave the provider and manual submission controls unused.
+
+For a separately authorized Purdue session, configure `GENAI_API_KEY` in the local environment and consult the [supported model and fallback instructions](docs/ai-component.md). Keep real credentials out of commits and recordings. The credential-free command above clears the environment by design.
 
 The default view should show a historical Deere close of **$676.08**, **$283.93** base intrinsic value, and a **0.00%** effective direct Deere cap and actual direct weight. The illustrative gross mandate should pass with **6.50%** expected annual return, about **8.67%** annual volatility, and **22.18%** Treasury reserve. The decision remains **Defer the investment decision**, with **REVISE** system governance. The dashboard checks freshness against the current assessment date, while the completed experiment used September 1, 2026 for both cases.
 
@@ -45,10 +49,11 @@ The corporate snapshot is historical and its sources and material assumptions st
 ## Submission navigation
 
 - **Run and verify** · [Startup and public tests](#run-locally) · [Clean-checkout validation](docs/clean-checkout-validation.md) · [Known limitations](#known-limitations)
-- **Committee materials** · [Decision memorandum](docs/committee-decision-memorandum.md) · [Executive brief](docs/executive-decision-brief.md)
+- **Required written materials** · [Decision memo](docs/decision-memo.md) · [Validation and AI use with locked record](docs/validation-and-ai-use.md) · [Launch-post draft](docs/launch-post.md)
+- **Presentation preparation** · [Executive brief](docs/executive-decision-brief.md) · [Official video and transcript guide](docs/video-recording-guide.md)
 - **Financial and AI evidence** · [Source reconciliation](docs/financial-source-verification.md) · [Model assumptions](docs/model-assumption-review.md) · [Guarded AI evidence](evidence/ai_reviews/README.md)
 - **Locked experiment** · [Permanent prediction](https://github.com/zachalvin14-design/FIN439-Final-Project-/commit/aa1d8d3a890403522d68c405855706cc14be82dc) · [Published results](docs/experiments/reference-price-results/ANALYSIS.md)
-- **Submission package** · [Evidence index](docs/evidence-index.md) · [Working manifest](docs/submission-manifest.md) · [Provisional rubric crosswalk](docs/rubric-evidence-crosswalk.md) · [Student checklist](docs/final-student-checklist.md)
+- **Submission package** · [Evidence index](docs/evidence-index.md) · [Working manifest](docs/submission-manifest.md) · [Official rubric evidence audit](docs/rubric-evidence-crosswalk.md) · [Student checklist](docs/final-student-checklist.md)
 
 ## Dashboard sections
 
