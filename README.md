@@ -1,4 +1,4 @@
-OpenAI ChatGPT and Codex assisted with project planning, code reuse, software development, debugging, testing, and documentation. Additional AI usage will be disclosed as implemented.
+OpenAI ChatGPT and Codex assisted with project planning, code reuse, software development, debugging, testing, and documentation. ChatGPT also assisted in drafting the recorded Phase 4 human challenge. Independent student source verification remains pending.
 
 The analysis and final decisions are the student's responsibility. This project is for educational purposes and is not investment advice.
 
@@ -42,3 +42,5 @@ The dashboard uses bundled historical Deere inputs and independently constructed
 [Financial integration](docs/financial-integration.md) · [Assumptions](docs/financial-assumptions.md) · [Data dictionary](docs/data-dictionary.md) · [Phase 2 validation](docs/phase-2-validation.md) · [Phase 3 validation](docs/phase-3-validation.md)
 
 [AI reviewer setup and manual fallback](docs/ai-component.md) · [Phase 4 validation](docs/phase-4-validation.md) · [Independent AI challenge template](docs/validation-and-ai-use.md)
+
+The December 8 Purdue live review passed automated validation on its second completion under contract v2. Python derived **Material concerns**, and a recorded chronology challenge blocked advancement. The historical proposal remained financially blocked with zero direct Deere allocation. [Live audit evidence index](evidence/ai_reviews/README.md)
