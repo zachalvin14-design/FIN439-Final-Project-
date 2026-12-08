@@ -1,6 +1,6 @@
 # Student dashboard acceptance checklist
 
-Run the credential-free application from the audited release using the [reviewer guide](independent-cold-run-guide.md). Review at desktop and narrow widths. These checks await the student's browser review.
+Run the credential-free application from the audited release using the [reviewer guide](independent-cold-run-guide.md). Review at desktop and narrow widths. The student reported that all six dashboard sections were visually reviewed and baseline financial displays agreed with documented results. All six views underwent AI-assisted screenshot inspection. Independent human verification, complete interactive testing, narrow-screen acceptance and student sign-off remain open.
 
 - [ ] **Executive Command Center** — Confirm the date and freshness labels, historical close, permitted cap versus actual weight, and distinct investment and governance recommendations.
 - [ ] **Corporate Valuation** — Confirm the three scenario values, WACC, policy threshold labels and chart axes. Open the source links and read the formula explanations.

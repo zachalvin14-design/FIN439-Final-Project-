@@ -102,7 +102,7 @@ def history_caption(corporate):
 def historical_experiment():
     st.subheader("Formal historical sensitivity · Completed")
     st.write(
-        "The reference price fell from $676.08 to $540.86. Eight of eight grouped predictions were confirmed. "
+        r"The reference price fell from \$676.08 to \$540.86. Eight of eight grouped predictions were confirmed. "
         "The effective cap and actual direct Deere weight stayed at 0%. The investment action remained "
         "**Defer the investment decision** and system governance remained **REVISE**."
     )
@@ -399,8 +399,12 @@ def validation_page(corporate, assessment, policy):
     st.subheader("Evidence and requirements status")
     st.caption("Automated tests check implementation and reproducibility. Independent human reviewers verify sources, assumptions, and decisions.")
     rows = [
-        ("Automated validation", "Phase 6B suite", "Development", "2026-12-08",
-         "Record external reproduction", f"{REPOSITORY}/blob/main/docs/phase-6b-validation.md"),
+        ("Automated validation", "Phase 7D · 141 local / 112 public passed", "Development", "—",
+         "Obtain an independent human cold run",
+         f"{REPOSITORY}/commit/d68463403cd2087caae1eb427a0ef6795aa5fd37"),
+        ("Dashboard presentation", "Six views inspected via AI-assisted screenshots", "Student and AI assistance", "—",
+         "Interactive and narrow-screen checks and student sign-off remain open",
+         f"{REPOSITORY}/blob/main/docs/student-dashboard-acceptance.md"),
         ("Formal experiment", "Completed and published", "Student and development", "2026-12-08",
          "Retain the locked record", ANALYSIS_URL),
         ("AI chronology challenge", "Unresolved", "Student", "—",
@@ -410,16 +414,33 @@ def validation_page(corporate, assessment, policy):
          f"{REPOSITORY}/blob/{RESULTS_SHA}/docs/financial-assumptions.md"),
         ("External cold run", "Pending", "External reviewer", "—", "Install and run from the public README",
          f"{REPOSITORY}/blob/main/README.md"),
-        ("Assignment and instructor exception", "Original records pending", "Student and instructor", "—",
-         "Reconcile original rubric and retain exception evidence", PREDICTION_URL),
-        ("Decision and submission package", "Pending", "Student and committee", "—",
-         "Record student acceptance and committee disposition; finish memo, videos, transcripts, launch draft and manifest",
+        ("Official assignment, rubric and student checklist", "Obtained and reconciled in Phase 7D", "Student and development", "—",
+         "Complete the open items in the official submission checklist",
+         f"{REPOSITORY}/blob/main/docs/rubric-evidence-crosswalk.md"),
+        ("Original instructor exception evidence", "Pending", "Student and instructor", "—",
+         "Obtain original instructor authorization or confirmation and clarify rubric treatment", PREDICTION_URL),
+        ("Academic decision and submission package", "Drafts prepared", "Student", "—",
+         "Review and accept the recommendation; finish videos, transcripts and final submission links",
          f"{REPOSITORY}/blob/main/docs/capstone-requirements.md"),
     ]
     evidence = pd.DataFrame(rows, columns=["Activity", "Status", "Responsible party", "Date", "Remaining action", "Evidence"])
-    st.dataframe(evidence, width="stretch", hide_index=True,
-                 column_config={"Evidence": st.column_config.LinkColumn(display_text="Open evidence")})
+    st.dataframe(
+        evidence, width="stretch", hide_index=True,
+        column_config={
+            "Activity": st.column_config.TextColumn(width=290),
+            "Status": st.column_config.TextColumn(width=320),
+            "Responsible party": st.column_config.TextColumn(width=180),
+            "Date": st.column_config.TextColumn(width=105),
+            "Remaining action": st.column_config.TextColumn(width=420),
+            "Evidence": st.column_config.LinkColumn(width=125, display_text="Open evidence"),
+        },
+    )
+    st.caption("Scroll horizontally to the Evidence column to open source links.")
     st.caption(
-        "Phase 6B passed 141 local tests and 112 publicly runnable tests. Phase 6A passed 119 local and 90 public tests. "
-        "Both local totals include 29 ignored legacy cases. The validation record lists the public command."
+        "Phase 7D passed 141 local tests and 112 publicly runnable tests. "
+        "The local total includes 29 ignored legacy cases."
+    )
+    st.caption(
+        "Academic submission requires the student's two-part recommendation. No live board, committee signature "
+        "or scheduled defense is required. Explicit committee authorization is required before any real-world investment use."
     )

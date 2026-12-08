@@ -280,8 +280,21 @@ def test_assessment_date_and_financial_policy_table(dashboard):
 def test_completed_experiment_evidence(dashboard, section):
     select(dashboard, section)
     assert "Formal historical sensitivity · Completed" in [item.value for item in dashboard.subheader]
-    assert any("Eight of eight grouped predictions were confirmed" in item.value for item in dashboard.markdown)
+    summary = next(item.value for item in dashboard.markdown if "Eight of eight grouped predictions" in item.value)
+    assert r"The reference price fell from \$676.08 to \$540.86." in summary
     assert any("no binding allocation change" in item.value for item in dashboard.caption)
     links = next(item.value for item in dashboard.markdown if "Published results commit" in item.value)
     assert "/commit/aa1d8d3a890403522d68c405855706cc14be82dc" in links
     assert "/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622" in links
+
+
+def test_governance_evidence_status_and_links(dashboard):
+    select(dashboard, SECTIONS[5])
+    evidence = dashboard.dataframe[0].value.set_index("Activity")
+    assert evidence.loc["Official assignment, rubric and student checklist", "Status"] == "Obtained and reconciled in Phase 7D"
+    assert evidence.loc["Original instructor exception evidence", "Status"] == "Pending"
+    assert evidence.loc["Automated validation", "Status"] == "Phase 7D · 141 local / 112 public passed"
+    assert evidence.loc["Dashboard presentation", "Status"] == "Six views inspected via AI-assisted screenshots"
+    assert evidence["Evidence"].str.startswith("https://github.com/").all()
+    assert any("Scroll horizontally" in item.value for item in dashboard.caption)
+    assert any("No live board, committee signature" in item.value for item in dashboard.caption)
