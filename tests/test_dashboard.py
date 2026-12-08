@@ -1,4 +1,5 @@
 import json
+from datetime import date
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -48,8 +49,8 @@ def test_default_integrated_dashboard(dashboard):
     assert dashboard.header[0].value == SECTIONS[0]
     assert "Defer the investment decision" in [item.value for item in dashboard.subheader]
     assert "REVISE" in [item.value for item in dashboard.subheader]
-    assert metric(dashboard, "Permitted direct Deere cap") == "0.0%"
-    assert metric(dashboard, "Proposed direct Deere weight") == "0.0%"
+    assert metric(dashboard, "Permitted direct Deere cap") == "0.00%"
+    assert metric(dashboard, "Actual optimized Deere weight") == "0.00%"
     assert metric(dashboard, "Historical Deere close") == "$676.08"
     assert metric(dashboard, "Base intrinsic value") == "$283.93"
     assert metric(dashboard, "Base valuation gap") == "-58.00%"
@@ -81,7 +82,7 @@ def test_policy_controls_update_dependent_pages(dashboard):
     assert metric(dashboard, "Treasury Reserve") == "25.00%"
     select(dashboard, SECTIONS[2])
     assert metric(dashboard, "Treasury Reserve") == "25.00%"
-    assert metric(dashboard, "Proposed direct Deere weight") == "0.0%"
+    assert metric(dashboard, "Actual optimized Deere weight") == "0.00%"
     select(dashboard, SECTIONS[1])
     assert metric(dashboard, "Economic price ceiling at unchanged DCF scenarios") == "$241.34"
     margin = next(item for item in dashboard.number_input if item.label == "Minimum base margin of safety (%)")
@@ -96,8 +97,8 @@ def test_infeasible_mandate_leaves_no_direct_weight(dashboard):
     dashboard.run()
     assert not dashboard.exception
     assert any("Infeasible mandate" in item.value for item in dashboard.warning)
-    assert metric(dashboard, "Proposed direct Deere weight") == "0.0%"
-    assert metric(dashboard, "Expected Annual Return") == "Unavailable"
+    assert metric(dashboard, "Actual optimized Deere weight") == "Unavailable"
+    assert metric(dashboard, "Expected Gross Annual Return") == "Unavailable"
     select(dashboard, SECTIONS[2])
     assert not any("Portfolio Weight" in item.value for item in dashboard.dataframe)
 
@@ -113,7 +114,7 @@ def test_missing_corporate_source_defers(monkeypatch):
     assert not app.exception
     assert any("Corporate valuation unavailable" in error.value for error in app.error)
     assert "Defer the investment decision" in [item.value for item in app.subheader]
-    assert metric(app, "Permitted direct Deere cap") == "0.0%"
+    assert metric(app, "Permitted direct Deere cap") == "0.00%"
     select(app, SECTIONS[1])
     assert not app.dataframe
 
@@ -211,13 +212,76 @@ def test_review_and_attestation_in_dashboard(monkeypatch, route, finding_kind, g
         assert json.loads(downloads[-1])["prior_reviews"][0]["attempts"] == audit["attempts"]
     assert not app.exception
     assert any("Human evidence check pending" in item.value for item in app.markdown)
+    assert any("Source for TEST-OPERATIONS" in item.value for item in app.markdown)
+    next(item for item in app.text_input if item.label == "Reviewer name or identifier").set_value("Synthetic reviewer")
     next(item for item in app.radio if item.label == "Human source review").set_value("Claims supported")
     next(item for item in app.text_area if item.label.startswith("Your evidence check")).set_value("Synthetic fixture checked.")
     next(item for item in app.button if item.label == "Record human review").click().run()
     assert not app.exception
     assert any("deterministic financial gate blocks" in item.value for item in app.markdown)
+    event, = json.loads(downloads[-1])["human_review_events"]
+    assert event["reviewer"] == "Synthetic reviewer"
+    assert event["recorded_at_utc"].endswith("+00:00")
+    assert event["outcome"] == "Claims supported"
+
+    next(item for item in app.text_input if item.label == "Reviewer name or identifier").set_value("Synthetic reviewer")
+    next(item for item in app.radio if item.label == "Human source review").set_value("Challenge raised")
+    next(item for item in app.text_area if item.label.startswith("Your evidence check")).set_value("Check the source period.")
+    next(item for item in app.text_area if item.label.startswith("Challenge disposition")).set_value("Open pending source review.")
+    next(item for item in app.button if item.label == "Record human review").click().run()
+    challenged = json.loads(downloads[-1])
+    assert challenged["human_disputed"]
+    assert challenged["human_review_events"][-1]["disposition"] == "Open pending source review."
+    assert challenged["current_gate"]["status"] == "Human challenge pending resolution"
     select(app, SECTIONS[0])
     assert "Defer the investment decision" in [item.value for item in app.subheader]
-    assert metric(app, "Proposed direct Deere weight") == "0.0%"
+    assert metric(app, "Actual optimized Deere weight") == "0.00%"
     app.slider[1].set_value(10).run()
     assert any("Review outdated" in item.value for item in app.caption)
+
+def test_infeasible_portfolio_retains_positive_effective_cap(monkeypatch):
+    import integration
+
+    real_assess = integration.assess
+
+    def assess_qualifying_case(corporate, policy, decision_date, returns, covariance):
+        from dataclasses import replace
+
+        valuation = integration.Valuation(
+            decision_date, decision_date, 80.0, 0.09, 78.0, 110.0, 130.0,
+            ("Synthetic qualification",), True, True,
+        )
+        risk = integration.DeereRisk(
+            decision_date, 0.12, 0.20, (0.0,) * 4, "Synthetic orthogonal risk", True,
+        )
+        return real_assess(valuation, replace(policy, target=0.20), decision_date, returns, covariance, risk)
+
+    monkeypatch.setattr(integration, "assess", assess_qualifying_case)
+    app = AppTest.from_file("app.py").run()
+    assert not app.exception
+    assert any("eligibility **Eligible**" in item.value for item in app.markdown)
+    assert metric(app, "Permitted direct Deere cap") == "5.00%"
+    assert metric(app, "Actual optimized Deere weight") == "Unavailable"
+    assert metric(app, "Portfolio mandate") == "Infeasible"
+
+
+def test_assessment_date_and_financial_policy_table(dashboard):
+    assert any(f"Current assessment date **{date.today():%Y-%m-%d}**" in item.value for item in dashboard.markdown)
+    assert any("Historical valuation date 2026-09-01" in item.value for item in dashboard.caption)
+    assert any("Source verification **Unverified**" in item.value for item in dashboard.markdown)
+    select(dashboard, SECTIONS[1])
+    thresholds = dashboard.table[0].value.set_index("Check")
+    assert thresholds.loc["Base margin of safety", "Status"] == "Below minimum"
+    assert thresholds.loc["Modeled downside loss", "Status"] == "Above maximum"
+    assert thresholds.loc["Historical reference price", "Policy"] == "At most $241.34"
+
+
+@pytest.mark.parametrize("section", [SECTIONS[3], SECTIONS[5]])
+def test_completed_experiment_evidence(dashboard, section):
+    select(dashboard, section)
+    assert "Formal historical sensitivity · Completed" in [item.value for item in dashboard.subheader]
+    assert any("Eight of eight grouped predictions were confirmed" in item.value for item in dashboard.markdown)
+    assert any("no binding allocation change" in item.value for item in dashboard.caption)
+    links = next(item.value for item in dashboard.markdown if "Published results commit" in item.value)
+    assert "/commit/aa1d8d3a890403522d68c405855706cc14be82dc" in links
+    assert "/commit/dc6ae4616ea48546716fbdf4d938e4d8069b3622" in links

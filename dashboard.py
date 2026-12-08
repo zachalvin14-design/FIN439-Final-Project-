@@ -1,5 +1,6 @@
 """Presentation of valuations, portfolio results, and committee evidence."""
 from dataclasses import replace
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -14,6 +15,12 @@ from dashboard_style import GOLD, NAVY, SERIES, metrics, plot
 from part_two import assess_stress, committee_dashboard, signal_card, stress_dashboard
 
 REPOSITORY = "https://github.com/zachalvin14-design/FIN439-Final-Project-"
+PREDICTION_SHA = "aa1d8d3a890403522d68c405855706cc14be82dc"
+RESULTS_SHA = "dc6ae4616ea48546716fbdf4d938e4d8069b3622"
+PREDICTION_URL = f"{REPOSITORY}/commit/{PREDICTION_SHA}"
+RESULTS_URL = f"{REPOSITORY}/commit/{RESULTS_SHA}"
+ANALYSIS_URL = f"{REPOSITORY}/blob/{RESULTS_SHA}/docs/experiments/reference-price-results/ANALYSIS.md"
+AI_EVIDENCE_URL = f"{REPOSITORY}/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md"
 REFERENCE_WEIGHTS = np.array([0.10, 0.10, 0.30, 0.50, 0.0])
 REFERENCE_WEIGHTS.setflags(write=False)
 
@@ -65,21 +72,54 @@ def portfolio_warning(assessment):
 
 
 def deere_metrics(assessment):
-    allowed = assessment.gate.cap if assessment.portfolio.weights is not None else 0.0
-    metrics(("Permitted direct Deere cap", f"{allowed:.1%}"),
-            ("Proposed direct Deere weight", f"{assessment.proposed_weight:.1%}"))
+    portfolio = assessment.portfolio
+    actual = (f"{portfolio.weights[-1]:.2%}"
+              if portfolio.status == "Verified" and portfolio.weights is not None else "Unavailable")
+    metrics(("Permitted direct Deere cap", f"{assessment.gate.cap:.2%}"),
+            ("Actual optimized Deere weight", actual))
+
+
+def freshness_status(corporate, policy, decision_date):
+    dates = (corporate.as_of, corporate.price_as_of)
+    if any(type(value) is not date for value in dates):
+        return "Unavailable · missing or invalid date"
+    ages = [(decision_date - value).days for value in dates]
+    if min(ages) < 0:
+        return "Future-dated evidence"
+    oldest = max(ages)
+    status = "Within policy" if oldest <= policy.max_age_days else "Stale"
+    return f"{status} · oldest evidence {oldest} days; maximum {policy.max_age_days}"
 
 
 def history_caption(corporate):
     st.caption(
-        f"Historical close {corporate.price_as_of:%b %d, %Y} · DCF as of {corporate.as_of:%b %d, %Y} · "
+        f"Historical reference close {corporate.price_as_of:%Y-%m-%d} · "
+        f"Historical valuation date {corporate.as_of:%Y-%m-%d} · "
         "[ChartExchange historical prices](https://chartexchange.com/symbol/nyse-de/historical/)"
     )
 
 
-def executive(corporate, assessment, policy, review_gate):
+def historical_experiment():
+    st.subheader("Formal historical sensitivity · Completed")
+    st.write(
+        "The reference price fell from $676.08 to $540.86. Eight of eight grouped predictions were confirmed. "
+        "The effective cap and actual direct Deere weight stayed at 0%. The investment action remained "
+        "**Defer the investment decision** and system governance remained **REVISE**."
+    )
+    st.caption(
+        "The assessment date was fixed at September 1, 2026. The price change improved valuation diagnostics "
+        "while the allocation bound stayed fixed, so the historical run demonstrated no binding allocation change."
+    )
+    st.markdown(
+        f"[Prediction lock `{PREDICTION_SHA}`]({PREDICTION_URL}) · "
+        f"[Published results commit `{RESULTS_SHA}`]({RESULTS_URL}) · [Results and analysis]({ANALYSIS_URL})"
+    )
+
+
+def executive(corporate, assessment, policy, review_gate, decision_date):
     st.header("Executive Command Center")
     st.caption("One-year portfolio decision · Historical corporate evidence · Illustrative portfolio assumptions")
+    st.write(f"Current assessment date **{decision_date:%Y-%m-%d}**")
     left, right = st.columns(2)
     with left.container(border=True):
         st.caption("INVESTMENT ACTION")
@@ -96,10 +136,18 @@ def executive(corporate, assessment, policy, review_gate):
                 ("Base valuation gap", f"{gap[1]:+.2%}" if gap is not None else "Unavailable"),
                 ("WACC", f"{corporate.wacc:.4%}"))
         history_caption(corporate)
+        verification = "Verified" if corporate.source_verified else "Unverified"
+        st.write(f"Source verification **{verification}** · Data freshness **{freshness_status(corporate, policy, decision_date)}**")
+        st.caption(
+            "The dashboard tests freshness against the current assessment date. The completed historical experiment "
+            "used September 1, 2026 for both cases, so current assessments can add freshness warnings."
+        )
+    else:
+        st.write("Historical valuation, source verification, and data freshness are unavailable.")
     deere_metrics(assessment)
     weights = assessment.portfolio.weights
     row = portfolio_row("Optimized Portfolio", weights, assessment, policy, 0) if weights is not None else None
-    metrics(("Expected Annual Return", f"{row['Expected Return']:.2%}" if row else "Unavailable"),
+    metrics(("Expected Gross Annual Return", f"{row['Expected Return']:.2%}" if row else "Unavailable"),
             ("Annual Volatility", f"{row['Annual Volatility']:.2%}" if row else "Unavailable"),
             ("Treasury Reserve", f"{row['Treasury Reserve']:.2%}" if row else "Unavailable"),
             ("Portfolio mandate", row["Active Mandate Verdict (Gross)"] if row else assessment.portfolio.status))
@@ -116,7 +164,7 @@ def executive(corporate, assessment, policy, review_gate):
     )
 
 
-def corporate_page(corporate, gate, policy):
+def corporate_page(corporate, gate, policy, decision_date):
     st.header("Corporate Valuation")
     if corporate is None:
         st.info("Valuation analysis requires the historical source inputs.")
@@ -140,12 +188,37 @@ def corporate_page(corporate, gate, policy):
                   annotation_text=f"Historical close ${corporate.price:,.2f}", annotation_position="top left")
     plot(fig)
     st.dataframe(frame.style.format({"Intrinsic value ($/share)": "${:,.2f}"}), hide_index=True, width="stretch")
-    st.subheader("Economic eligibility")
-    st.write(f"Minimum base margin **{policy.margin_of_safety:.0%}** · "
-             f"Maximum modeled downside loss **{policy.downside_limit:.0%}**")
+    st.subheader("Financial policy thresholds")
+    st.caption(f"Assessment date {decision_date:%Y-%m-%d}")
     if gate.maximum_qualifying_price is not None:
         st.metric("Economic price ceiling at unchanged DCF scenarios", f"${gate.maximum_qualifying_price:,.2f}", border=True)
-    st.caption("Both economic thresholds must pass. Direct allocation also requires dated evidence, compatible risk inputs, and a feasible mandate.")
+    margin_failed = "Base margin of safety is below policy." in gate.reasons
+    downside_failed = "Modeled downside loss exceeds policy." in gate.reasons
+    price_ceiling = gate.maximum_qualifying_price
+    st.table(pd.DataFrame([
+        ("Base margin of safety", f"{gate.margin:.2%}" if gate.margin is not None else "Unavailable",
+         f"At least {policy.margin_of_safety:.2%}", ("Below minimum" if margin_failed else "Pass")
+         if gate.margin is not None else "Unavailable"),
+        ("Modeled downside loss", f"{gate.downside_loss:.2%}" if gate.downside_loss is not None else "Unavailable",
+         f"At most {policy.downside_limit:.2%}", ("Above maximum" if downside_failed else "Pass")
+         if gate.downside_loss is not None else "Unavailable"),
+        ("Historical reference price", f"${corporate.price:,.2f}",
+         f"At most ${price_ceiling:,.2f}" if price_ceiling is not None else "Unavailable",
+         ("Above ceiling" if corporate.price > price_ceiling else "Within ceiling")
+         if price_ceiling is not None else "Unavailable"),
+        ("Source verification", "Verified" if corporate.source_verified else "Unverified", "Verified sources",
+         "Pass" if corporate.source_verified else "Evidence required"),
+        ("Data freshness", freshness_status(corporate, policy, decision_date),
+         f"Both dates within {policy.max_age_days} calendar days", "See observed status"),
+    ], columns=["Check", "Observed", "Policy", "Status"]))
+    with st.expander("How the valuation metrics are calculated"):
+        st.markdown(
+            "- **Scenario valuation gap** = (scenario intrinsic value − price) ÷ price.\n"
+            "- **Base margin of safety** = (base intrinsic value − price) ÷ base intrinsic value.\n"
+            "- **Modeled downside loss** = max(0, (price − downside intrinsic value) ÷ price). "
+            "It measures loss under the downside valuation scenario.\n\n"
+            "Direct allocation also requires dated evidence, compatible risk inputs, and a feasible portfolio."
+        )
     st.write(" · ".join(corporate.assumptions))
     try:
         bridge, sensitivity = historical_valuation_details()
@@ -195,7 +268,7 @@ def portfolio_page(assessment, policy, assets, risk_free, portfolio_value):
     vol = np.sqrt(np.diag(assessment.covariance))
     inverse = 1 / vol[:-1]
     portfolios = {
-        "Benchmark": REFERENCE_WEIGHTS,
+        "Illustrative reference allocation": REFERENCE_WEIGHTS,
         "Equal Weight": np.array([0.25, 0.25, 0.25, 0.25, 0.0]),
         "Inverse Volatility": np.append(inverse / inverse.sum(), 0.0),
     }
@@ -203,7 +276,7 @@ def portfolio_page(assessment, policy, assets, risk_free, portfolio_value):
     if weights is not None:
         portfolios["Optimized Portfolio"] = weights
         active = portfolio_row("Optimized Portfolio", weights, assessment, policy, risk_free)
-        metrics(("Expected Annual Return", f"{active['Expected Return']:.2%}"),
+        metrics(("Expected Gross Annual Return", f"{active['Expected Return']:.2%}"),
                 ("Annual Volatility", f"{active['Annual Volatility']:.2%}"),
                 ("Sharpe Ratio", f"{active['Sharpe Ratio']:.3f}"),
                 ("Treasury Reserve", f"{active['Treasury Reserve']:.2%}"))
@@ -218,6 +291,16 @@ def portfolio_page(assessment, policy, assets, risk_free, portfolio_value):
         plot(fig)
         st.dataframe(allocation.style.format({"Portfolio Weight": "{:.2%}", "Dollar Allocation": "${:,.2f}"}),
                      hide_index=True, width="stretch")
+    st.write(
+        "The reserve counts Treasury Bills and Treasury 10-Year Notes. Bills have short maturities. "
+        "The 10-year sleeve carries duration exposure and can lose market value when yields rise. "
+        "Reserve eligibility is a portfolio rule, while liquidity and price stability depend on the instrument."
+    )
+    st.caption(
+        "Portfolio feasibility means the modeled weights satisfy the active gross mandate. "
+        "Net first-year stress results include modeled trading costs and appear in Integrated Scenario Analysis. "
+        "Investment authorization requires the separate committee process."
+    )
     st.caption("A zero direct Deere weight can coexist with indirect exposure through diversified holdings.")
 
     st.subheader("Reference portfolios and mandate checks")
@@ -226,7 +309,7 @@ def portfolio_page(assessment, policy, assets, risk_free, portfolio_value):
                                         "Sharpe Ratio": "{:.3f}", "Treasury Reserve": "{:.2%}"}, na_rep="—"),
                  width="stretch", hide_index=True)
     st.caption(f"Sharpe uses the modeled gross annual excess return over a {risk_free:.2%} annual risk-free rate, "
-               "divided by annual volatility. The benchmark is an illustrative reference using the same sleeve assumptions.")
+               "divided by annual volatility. The reference allocation uses the same illustrative inputs and has no observed benchmark return series.")
     risk_chart = px.scatter(comparison, x="Annual Volatility", y="Expected Return", color="Portfolio",
                             color_discrete_sequence=SERIES, title="Risk and expected return",
                             hover_data={"Annual Volatility": ":.2%", "Expected Return": ":.2%"})
@@ -264,10 +347,17 @@ def scenario_page(assessment, policy, assets, portfolio_value, review_gate):
     )
     deere_metrics(assessment)
     st.write(f"Portfolio optimization **{assessment.portfolio.status}** · "
-             f"Investment action **{investment_action(assessment, review_gate)}**")
+             f"Investment action **{investment_action(assessment, review_gate)}** · "
+             f"System governance **{assessment.governance_action}**")
     st.caption("Use the sidebar policy controls to reassess the active mandate. "
                "Changing policy thresholds alone cannot clear missing Deere evidence.")
+    historical_experiment()
     st.subheader("Synthetic cross-component validation")
+    st.write(
+        "Valuation thresholds and source checks determine corporate eligibility. Compatible Deere risk evidence "
+        "is also required before the optimizer can receive a positive direct Deere upper bound. "
+        "The synthetic 9.2% case demonstrates a binding feasible-set response and a positive optimized weight."
+    )
     st.caption("Previously executed software tests using synthetic risk and return inputs. These cases do not describe Deere forecasts.")
     cases = pd.DataFrame([
         ("9.2% target · Deere prohibited", "0% direct cap", "Infeasible"),
@@ -276,7 +366,9 @@ def scenario_page(assessment, policy, assets, portfolio_value, review_gate):
         ("Incompatible Deere covariance", "Non-positive-semidefinite covariance", "Evidence required · cap 0%"),
     ], columns=["Known-answer case", "Input or constraint", "Verified result"])
     st.dataframe(cases, width="stretch", hide_index=True)
-    st.caption("The formal Locked Changed-Input Record remains pending the student's committed AI-off prediction.")
+    st.subheader("Portfolio stress diagnostics")
+    st.caption("These modeled scenarios apply the active allocation bound and show first-year trading-cost effects. "
+               "Stress readiness is separate from the investment action and system governance recommendation.")
 
     signal = signal_card()
     vol = np.sqrt(np.diag(assessment.covariance))
@@ -303,29 +395,31 @@ def validation_page(corporate, assessment, policy):
         "DCF direction and terminal boundaries. The optimizer verifies full investment, long-only weights, "
         "Treasury reserve, expected return, and the direct Deere cap."
     )
-    st.subheader("Recorded Phase 2 evidence")
-    st.write("The standalone Phase 2 export passed 32 tests. The original Meridian regression suite passed 32 tests, "
-             "and the original Deere suite passed seven. The integrated feasibility and risk contradictions are shown in Integrated Scenario Analysis.")
-    st.subheader("Data provenance and reuse")
-    st.write(
-        "Project 1 supplies the corporate forecast, dated DCF, and equity bridge. Project 2 supplies the "
-        "minimum-variance optimizer, mandate checks, and scenario stress engine. Deere valuation evidence is historical. "
-        "Portfolio inputs are educational and lack empirical estimates for a direct Deere position."
+    historical_experiment()
+    st.subheader("Evidence and requirements status")
+    st.caption("Automated tests check implementation and reproducibility. Independent human reviewers verify sources, assumptions, and decisions.")
+    rows = [
+        ("Automated validation", "Phase 6B suite", "Development", "2026-12-08",
+         "Record external reproduction", f"{REPOSITORY}/blob/main/docs/phase-6b-validation.md"),
+        ("Formal experiment", "Completed and published", "Student and development", "2026-12-08",
+         "Retain the locked record", ANALYSIS_URL),
+        ("AI chronology challenge", "Unresolved", "Student", "—",
+         "Verify the source passages and record disposition", AI_EVIDENCE_URL),
+        ("Independent sources and model", "Pending", "Independent reviewer", "—",
+         "Tie out filings and price; review assumptions and benchmark optimization",
+         f"{REPOSITORY}/blob/{RESULTS_SHA}/docs/financial-assumptions.md"),
+        ("External cold run", "Pending", "External reviewer", "—", "Install and run from the public README",
+         f"{REPOSITORY}/blob/main/README.md"),
+        ("Assignment and instructor exception", "Original records pending", "Student and instructor", "—",
+         "Reconcile original rubric and retain exception evidence", PREDICTION_URL),
+        ("Decision and submission package", "Pending", "Student and committee", "—",
+         "Record student acceptance and committee disposition; finish memo, videos, transcripts, launch draft and manifest",
+         f"{REPOSITORY}/blob/main/docs/capstone-requirements.md"),
+    ]
+    evidence = pd.DataFrame(rows, columns=["Activity", "Status", "Responsible party", "Date", "Remaining action", "Evidence"])
+    st.dataframe(evidence, width="stretch", hide_index=True,
+                 column_config={"Evidence": st.column_config.LinkColumn(display_text="Open evidence")})
+    st.caption(
+        "Phase 6B passed 141 local tests and 112 publicly runnable tests. Phase 6A passed 119 local and 90 public tests. "
+        "Both local totals include 29 ignored legacy cases. The validation record lists the public command."
     )
-    st.subheader("Conditions for decision-use approval")
-    st.markdown(
-        """
-        - Verify corporate source inputs and obtain dated, compatible price, return, and risk evidence.
-        - Complete independent benchmark validation and a partner cold run.
-        - Record the student's AI-off prediction on GitHub before executing the formal Locked Changed-Input test.
-        - Verify a genuine guarded AI review and record the student’s independent challenge. Obtain human committee approval.
-        """
-    )
-    for title, file in (
-        ("Phase 2 baseline evidence", "phase-2-validation.md"),
-        ("Phase 3 dashboard validation", "phase-3-validation.md"),
-        ("Reuse and source provenance", "reuse-and-provenance.md"),
-        ("Financial assumptions", "financial-assumptions.md"),
-        ("Official capstone requirements", "capstone-requirements.md"),
-    ):
-        st.markdown(f"[{title}]({REPOSITORY}/blob/main/docs/{file})")

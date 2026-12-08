@@ -44,7 +44,7 @@ The optimized weights remain 0.00% Treasury bills, 22.18% Treasury notes, 44.50%
 
 A temporary export of the 36 publication files included the Streamlit theme and omitted the virtual environment, local course fixtures, historical source-project records, caches, and generated artifacts. Using the existing pinned environment from the temporary directory, `python -m pytest -q` passed **39 tests** and the Deere CLI exited 0 with the same values. This was a standalone source-file check using the installed environment. A fresh install and independent partner cold run remain pending.
 
-Browser automation was unavailable and native Chrome reported that computer-use permissions were not granted. Visual inspection, narrow-screen verification, and screenshots remain pending. AppTest verified rendering and local HTTP verified launch. Corporate evidence is historical, no actionable Deere risk dataset is available, and the guarded AI review and formal experiment remain pending.
+Browser automation was unavailable and native Chrome reported that computer-use permissions were not granted. Visual inspection, narrow-screen verification, and screenshots remain pending. AppTest verified rendering and local HTTP verified launch. Corporate evidence is historical and no actionable Deere risk dataset is available. The guarded AI review and formal experiment were completed after this Phase 3 check. [AI review evidence](../evidence/ai_reviews/README.md) · [Experiment analysis](experiments/reference-price-results/ANALYSIS.md)
 
 ## Publication review
 

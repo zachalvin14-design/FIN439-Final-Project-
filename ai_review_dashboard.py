@@ -1,6 +1,7 @@
 """Streamlit presentation and session-bound evidence attestation."""
 import os
 from dataclasses import asdict
+from datetime import datetime, timezone
 
 import streamlit as st
 
@@ -37,7 +38,7 @@ def _store_review(case, review):
     st.session_state["qualitative_review"] = {
         "review": review, "prompt": review.attempts[0].prompt if review.attempts else build_prompt(case),
         "submitted_case": asdict(case),
-        "human_note": "", "human_disputed": False,
+        "human_note": "", "human_disputed": False, "human_review_events": [],
     }
 
 
@@ -60,6 +61,7 @@ def _audit_record(record, gate):
         "original_review": attempts[0]["review"] if attempts else final_review,
         "final_review": final_review, "attempts": attempts, "human_note": record["human_note"],
         "human_disputed": record["human_disputed"], "current_gate": asdict(gate),
+        "human_review_events": record.get("human_review_events", []),
     }
 
 
@@ -76,6 +78,18 @@ def render_ai_review(case):
         f"Purdue runs one model-access check and up to {MAX_COMPLETION_ATTEMPTS} completion requests "
         f"(one initial request and up to two corrections). Network timeout: {REQUEST_TIMEOUT_SECONDS} seconds per request."
     )
+    with st.expander("December 8, 2026 · archived review chronology"):
+        st.markdown(
+            "- **17:13 and 17:27 UTC** · Rejected for citation validation.\n"
+            "- **17:38–17:39 UTC** · Rejected initial response and two corrections.\n"
+            "- **17:49–17:50 UTC** · Quantitative-claim rejection followed by a validated correction. "
+            "Python derived Material concerns.\n"
+            "- **Human challenge** · Chronology disputed. Independent student verification and resolution remain open. "
+            "The archived export has no separate challenge timestamp."
+        )
+        st.markdown("[Archived Phase 4 review evidence](https://github.com/zachalvin14-design/"
+                    "FIN439-Final-Project-/blob/65a84f50e862f82bd8c99e4ec9498073901d94ec/evidence/ai_reviews/README.md)")
+    st.caption(f"Assessment date · {case.financial_snapshot['decision_date']}")
     st.caption(f"Evidence version · {case.evidence_version[:12]} · Case · {case.case_id[:12]}")
     financial_status = {
         "eligible_candidate": "Eligible financial candidate",
@@ -120,6 +134,9 @@ def render_ai_review(case):
     if record:
         review = record["review"]
         st.subheader("AI-generated qualitative analysis")
+        submitted = record["submitted_case"]
+        st.caption(f"Reviewed case date · {submitted['financial_snapshot']['decision_date']} "
+                   f"· Evidence version · {submitted['evidence_version'][:12]}")
         st.caption(f"{review.source} · {review.model} · received {review.timestamp} "
                    f"· response contract v{review.response_contract_version}")
         st.write(f"Automated validation status: {review.status.replace('_', ' ')}")
@@ -136,6 +153,7 @@ def render_ai_review(case):
             st.write("Python-derived qualitative gate: Not available")
         if review.output:
             output = review.output
+            sources = {item["id"]: item for item in submitted["evidence"]}
             st.text(output["thesis_assessment"])
             for finding in output["findings"]:
                 material = " · material" if finding["material"] else ""
@@ -143,6 +161,8 @@ def render_ai_review(case):
                 st.text(finding["claim"])
                 for citation in finding["citations"]:
                     st.text(f"{citation['evidence_id']} · {citation['passage']}")
+                    source = sources[citation["evidence_id"]]
+                    st.markdown(f"[Source for {source['id']} · {source['published']}]({source['url']})")
             st.write("**Human follow-up**")
             st.text(output["human_follow_up"])
             st.write("**Conditions for reconsideration**")
@@ -151,7 +171,8 @@ def render_ai_review(case):
             with st.expander("Purdue attempt history"):
                 for index, attempt in enumerate(review.attempts, start=1):
                     result = attempt.review
-                    st.text(f"Attempt {index} · {result.model} · {result.timestamp} · {result.status}"
+                    stage = "Initial" if index == 1 else "Correction"
+                    st.text(f"Attempt {index} · {stage} · {result.model} · {result.timestamp} · {result.status}"
                             f" · contract v{result.response_contract_version}")
                     for issue in result.issues:
                         st.text(issue)
@@ -163,20 +184,39 @@ def render_ai_review(case):
         if (review.case_id == case.case_id and review.response_contract_version == RESPONSE_CONTRACT_VERSION
                 and review.raw):
             with st.form(f"evidence_check_{review.timestamp}", clear_on_submit=True):
+                reviewer = st.text_input("Reviewer name or identifier", max_chars=120)
+                disposition = st.text_area(
+                    "Challenge disposition or next action", max_chars=1000,
+                    help="Required when raising or closing a challenge. Cite the evidence or identify the outstanding check.",
+                )
                 note = st.text_area("Your evidence check or independent challenge", max_chars=3000)
                 outcome = st.radio("Human source review", ["Pending", "Claims supported", "Challenge raised"])
                 if st.form_submit_button("Record human review"):
                     secret = os.getenv("GENAI_API_KEY", "").strip()
-                    if outcome == "Pending" or not note.strip() or (secret and secret in note):
-                        st.error("Select an outcome and explain your source check without including credentials.")
+                    if (outcome == "Pending" or not reviewer.strip() or not note.strip()
+                            or (secret and any(secret in value for value in (reviewer, note, disposition)))):
+                        st.error("Enter a reviewer identifier, select an outcome, and explain the source check without credentials.")
+                    elif (outcome == "Challenge raised" or record["human_disputed"]) and not disposition.strip():
+                        st.error("Record the challenge disposition or next action.")
                     elif outcome == "Claims supported" and review.status != "Validated":
                         st.error("Resolve the automated validation errors before confirming claim support.")
                     else:
                         record["human_note"] = note.strip()
                         record["human_disputed"] = outcome == "Challenge raised"
+                        record.setdefault("human_review_events", []).append({
+                            "reviewer": reviewer.strip(), "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                            "outcome": outcome, "source_check": note.strip(), "disposition": disposition.strip(),
+                        })
             if record["human_note"]:
                 st.caption("Recorded analyst challenge" if record["human_disputed"] else "Recorded human evidence check")
                 st.text(record["human_note"])
+        if record.get("human_review_events"):
+            with st.expander("Human review timeline"):
+                for event in record["human_review_events"]:
+                    st.text(f"{event['recorded_at_utc']} · {event['reviewer']} · {event['outcome']}")
+                    st.text(event["source_check"])
+                    if event["disposition"]:
+                        st.text(event["disposition"])
         result = current_review_gate(case)
         record["gate"] = result
         audit = _audit_record(record, result)

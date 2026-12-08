@@ -30,6 +30,7 @@ def brand():
         <style>
         .block-container {max-width: 1320px; padding-top: 2.6rem;}
         [data-testid="stMetricLabel"] {color: #425975;}
+        [data-testid="stMetricLabel"] p {white-space: normal;}
         [data-testid="stMetricValue"] {color: #17304C; font-variant-numeric: tabular-nums;}
         [data-testid="stMetric"] {border-color: #DCE4ED; min-width: 0;}
         .meridian-brand {background: #142B45; border-radius: 14px; padding: 1.4rem 1.7rem;
@@ -39,7 +40,8 @@ def brand():
         .meridian-brand p {color: #E5CC91; margin: 0;}
         @media (max-width: 700px) {
           [data-testid="stHorizontalBlock"] {flex-wrap: wrap;}
-          [data-testid="stColumn"] {min-width: min(100%, 11rem);}
+          [data-testid="stColumn"] {min-width: min(100%, 12rem);}
+          [data-testid="stMetricValue"] {font-size: clamp(1.2rem, 4.5vw, 1.8rem);}
           .meridian-brand {padding: 1rem;}
         }
         </style>

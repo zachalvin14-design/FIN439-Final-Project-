@@ -56,9 +56,9 @@ if section in (SECTIONS[0], SECTIONS[3], SECTIONS[4]):
     review_gate = current_review_gate(case)
 
 if section == SECTIONS[0]:
-    executive(corporate, assessment, policy, review_gate)
+    executive(corporate, assessment, policy, review_gate, decision_date)
 elif section == SECTIONS[1]:
-    corporate_page(corporate, assessment.gate, policy)
+    corporate_page(corporate, assessment.gate, policy, decision_date)
 elif section == SECTIONS[2]:
     portfolio_page(assessment, policy, assets, risk_free, portfolio_value)
 elif section == SECTIONS[3]:

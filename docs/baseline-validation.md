@@ -31,7 +31,7 @@ Reference values come from the saved Deere v4 output at `../deere_project_v4/out
 | Base, USD/share | 283.93 | 283.933593274313 | +0.003593274313 |
 | Upside, USD/share | 345.51 | 345.505870385809 | −0.004129614191 |
 
-The raw results are under the ignored `artifacts/deere-baseline/` directory. The execution reproduces the inherited assumptions and metrics. Independent source verification, a partner cold run, and the capstone Locked Changed-Input experiment remain pending.
+The raw results are under the ignored `artifacts/deere-baseline/` directory. The execution reproduces the inherited assumptions and metrics. Independent source verification and a partner cold run remain pending. The formal experiment was completed in Phase 5. [Published experiment analysis](experiments/reference-price-results/ANALYSIS.md)
 
 ## Local commit recheck
 
